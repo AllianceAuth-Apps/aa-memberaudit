@@ -563,12 +563,9 @@ class Character(models.Model):  # pylint: disable=too-many-public-methods
         except Exception as ex:
             error_message = f"{type(ex).__name__}: {str(ex)}"
             is_token_error = isinstance(ex, (TokenError))
-            logger.error(
-                "%s: %s: Error occurred: %s",
-                self,
-                section.label,
-                error_message,
-                exc_info=not is_token_error,  # hide details when token error
+            # additional logging to ensure character details are in the logs
+            logger.warning(
+                "%s: %s: Error occurred: %s", self, section.label, error_message
             )
             self.update_status_set.update_or_create(
                 character=self,

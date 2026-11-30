@@ -477,6 +477,27 @@ class TestCharacter_PerformUpdateWithErrorLogging(NoSocketsTestCase):
         self.assertIn("RuntimeError", status.error_message)
         self.assertTrue(status.run_finished_at)
 
+    @patch(MODULE_PATH + ".logger")
+    def test_should_log_warning_without_traceback(self, mock_logger):
+        # given
+        def my_method():
+            raise RuntimeError("Test exception")
+
+        character = CharacterFactory()
+        section = Character.UpdateSection.LOCATION
+
+        # when
+        with self.assertRaises(RuntimeError):
+            character.perform_update_with_error_logging(
+                section=section, method=my_method
+            )
+
+        # then
+        self.assertTrue(mock_logger.warning.called)
+        _, kwargs = mock_logger.warning.call_args
+        self.assertNotIn("exc_info", kwargs)
+        self.assertFalse(mock_logger.error.called)
+
     def test_should_mark_section_as_failed_when_token_error_is_raised(self):
         # given
         def my_method():
