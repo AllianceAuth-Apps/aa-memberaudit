@@ -13,6 +13,7 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Set
 
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
@@ -20,7 +21,7 @@ from django.db.models import Prefetch
 from django.utils.functional import cached_property
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
-from esi.errors import TokenError
+from esi.errors import IncompleteResponseError, TokenError
 from esi.exceptions import HTTPServerError
 from esi.models import Token
 from eveuniverse.models import EveEntity
@@ -54,7 +55,16 @@ from memberaudit.models._helpers import (
 if TYPE_CHECKING:
     from memberaudit.models import CharacterSkillSetCheck
 
+try:
+    from esi.errors import SSOUnavailableError  # pylint: disable=ungrouped-imports
+except ImportError:
+    # django-esi < 10: SSO outages are reported as IncompleteResponseError
+    SSOUnavailableError = IncompleteResponseError
+
 logger = get_extension_logger(__name__)
+
+_SSO_UNAVAILABLE_CACHE_KEY = "memberaudit-sso-unavailable"
+_SSO_UNAVAILABLE_CACHE_TIMEOUT = 60
 
 
 @dataclass(frozen=True)
@@ -553,12 +563,9 @@ class Character(models.Model):  # pylint: disable=too-many-public-methods
         except Exception as ex:
             error_message = f"{type(ex).__name__}: {str(ex)}"
             is_token_error = isinstance(ex, (TokenError))
-            logger.error(
-                "%s: %s: Error occurred: %s",
-                self,
-                section.label,
-                error_message,
-                exc_info=not is_token_error,  # hide details when token error
+            # additional logging to ensure character details are in the logs
+            logger.warning(
+                "%s: %s: Error occurred: %s", self, section.label, error_message
             )
             self.update_status_set.update_or_create(
                 character=self,
@@ -589,40 +596,66 @@ class Character(models.Model):  # pylint: disable=too-many-public-methods
         Exceptions:
             - TokenDoesNotExist: If no matching token is found
             - TokenError: Various token errors
+            - SSOUnavailableError: If SSO is unavailable and a token needed a refresh
+            - IncompleteResponseError: If SSO returned an unusable response
         """
         if self.is_orphan:
             raise TokenError(f"Orphaned characters have no token: {self}") from None
 
-        token = (
+        # deleting the last token also deletes the character ownership,
+        # so we need to remember the user for the notification
+        user = self.user
+        required_scopes = scopes if scopes else self.esi_scopes()
+        tokens = list(
             Token.objects.prefetch_related("scopes")
-            .filter(user=self.user, character_id=self.eve_character.character_id)
-            .require_scopes(scopes if scopes else self.esi_scopes())
-            .require_valid()
-            .first()
+            .filter(user=user, character_id=self.eve_character.character_id)
+            .require_scopes(required_scopes)
+            .order_by("pk")
         )
-        if not token:
-            if (
-                MEMBERAUDIT_NOTIFY_TOKEN_ERRORS
-                and self.user
-                and not self.token_error_notified_at
-            ):
-                title = (
-                    f"{__title__}: Invalid or missing token for {self.eve_character}"
+        # prefer tokens which do not need a refresh
+        tokens.sort(key=lambda t: t.expired)
+        for token in tokens:
+            if not token.expired:
+                return token
+            if cache.get(_SSO_UNAVAILABLE_CACHE_KEY):
+                # avoid hitting SSO again while it is known to be down
+                raise SSOUnavailableError("SSO is currently marked as unavailable")
+            try:
+                token.refresh()
+            except SSOUnavailableError:
+                cache.set(
+                    _SSO_UNAVAILABLE_CACHE_KEY,
+                    True,
+                    timeout=_SSO_UNAVAILABLE_CACHE_TIMEOUT,
                 )
-                message = (
-                    f"{MEMBERAUDIT_APP_NAME} could not find a valid token for your "
-                    f"character {self.eve_character}.\n"
-                    f"Please re-add that character to {MEMBERAUDIT_APP_NAME} "
-                    "at your earliest convenience to update your token."
-                )
-                notify.danger(user=self.user, title=title, message=message)
-                self.token_error_notified_at = now()
-                self.save(update_fields=["token_error_notified_at"])
+                raise
+            except TokenError:
+                # token was rejected by SSO and is permanently invalid
+                logger.info("%s: Refresh failed for %r. Deleting.", self, token)
+                token.delete()
+                continue
+            return token
 
-            raise TokenDoesNotExist(
-                f"Could not find a matching token for {self} with scopes: {scopes}."
+        if (
+            MEMBERAUDIT_NOTIFY_TOKEN_ERRORS
+            and user
+            and not self.token_error_notified_at
+        ):
+            title = f"{__title__}: Invalid or missing token for {self.eve_character}"
+            message = (
+                f"{MEMBERAUDIT_APP_NAME} could not find a valid token for your "
+                f"character {self.eve_character}.\n"
+                f"Please re-add that character to {MEMBERAUDIT_APP_NAME} "
+                "at your earliest convenience to update your token."
             )
-        return token
+            notify.danger(user=user, title=title, message=message)
+            self.token_error_notified_at = now()
+            self.save(update_fields=["token_error_notified_at"])
+
+        raise TokenDoesNotExist(
+            f"Could not find a matching token for {self} "
+            f"with scopes: {required_scopes}."
+        )
 
     def assets_build_list_from_esi(self, force_update=False) -> UpdateSectionResult:
         """Fetch character's assets from ESI and return it.

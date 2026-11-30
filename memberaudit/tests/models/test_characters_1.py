@@ -4,7 +4,7 @@ import json
 from unittest.mock import patch
 
 from django.utils.timezone import now
-from esi.errors import TokenError
+from esi.errors import IncompleteResponseError, TokenError, TokenInvalidError
 from esi.models import Token
 from eveuniverse.tests.testdata.factories_2 import (
     EveSolarSystemFactory,
@@ -13,7 +13,7 @@ from eveuniverse.tests.testdata.factories_2 import (
 )
 
 from app_utils.testdata_factories import UserMainFactory
-from app_utils.testing import NoSocketsTestCase
+from app_utils.testing import CacheFake, NoSocketsTestCase
 
 from memberaudit.errors import TokenDoesNotExist
 from memberaudit.models import (
@@ -23,6 +23,7 @@ from memberaudit.models import (
     characters,
     enabled_sections_by_stale_minutes,
 )
+from memberaudit.models.characters import SSOUnavailableError
 from memberaudit.tests.testdata.constants import EveGroupId
 from memberaudit.tests.testdata.factories_2 import (
     CharacterFactory,
@@ -282,6 +283,151 @@ class TestCharacter_FetchToken2(NoSocketsTestCase):
             character.fetch_token("invalid_scope")
         # then
         self.assertFalse(mock_notify_danger.called)
+
+
+def _character_tokens(character: Character):
+    return Token.objects.filter(character_id=character.character_id)
+
+
+def _expire_tokens(character: Character):
+    _character_tokens(character).update(
+        refresh_token="dummy-refresh-token", created=now() - dt.timedelta(hours=1)
+    )
+
+
+@patch(MODELS_PATH + ".MEMBERAUDIT_NOTIFY_TOKEN_ERRORS", True)
+@patch(MODELS_PATH + ".notify.danger")
+class TestCharacter_FetchToken3(NoSocketsTestCase):
+    def setUp(self) -> None:
+        patcher = patch(MODELS_PATH + ".cache", new_callable=CacheFake)
+        self.cache: CacheFake = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_refresh_and_return_expired_token(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _expire_tokens(character)
+        expired_token = _character_tokens(character).get()
+        # when
+        token = character.fetch_token()
+        # then
+        self.assertEqual(token, expired_token)
+        self.assertTrue(mock_refresh.called)
+        self.assertFalse(mock_notify_danger.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_prefer_valid_token_over_expired_token(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _expire_tokens(character)
+        expired_token = _character_tokens(character).get()
+        valid_token = _character_tokens(character).get()
+        valid_token.pk = None
+        valid_token.created = now()
+        valid_token.save()
+        valid_token.scopes.set(expired_token.scopes.all())
+        # when
+        token = character.fetch_token()
+        # then
+        self.assertEqual(token, valid_token)
+        self.assertFalse(mock_refresh.called)
+        self.assertFalse(mock_notify_danger.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_delete_rejected_token_and_raise_exception_and_notify_user(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _expire_tokens(character)
+        mock_refresh.side_effect = TokenInvalidError
+        # when
+        with self.assertRaises(TokenDoesNotExist):
+            character.fetch_token()
+        # then
+        self.assertFalse(_character_tokens(character).exists())
+        self.assertTrue(mock_notify_danger.called)
+
+    def test_should_delete_not_refreshable_token_and_raise_exception_and_notify_user(
+        self, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _character_tokens(character).update(
+            refresh_token=None, created=now() - dt.timedelta(hours=1)
+        )
+        # when
+        with self.assertRaises(TokenDoesNotExist):
+            character.fetch_token()
+        # then
+        self.assertFalse(_character_tokens(character).exists())
+        self.assertTrue(mock_notify_danger.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_raise_sso_errors_and_keep_token_and_not_notify_user(
+        self, mock_refresh, mock_notify_danger
+    ):
+        for exception in [SSOUnavailableError, IncompleteResponseError]:
+            with self.subTest(exception=exception.__name__):
+                # given
+                self.cache.clear()
+                character = CharacterFactory()
+                _expire_tokens(character)
+                mock_refresh.side_effect = exception
+                # when
+                with self.assertRaises(exception):
+                    character.fetch_token()
+                # then
+                self.assertTrue(_character_tokens(character).exists())
+                self.assertFalse(mock_notify_danger.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_raise_error_without_refresh_when_sso_marked_unavailable(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _expire_tokens(character)
+        self.cache.set(characters._SSO_UNAVAILABLE_CACHE_KEY, True)
+        # when
+        with self.assertRaises(SSOUnavailableError):
+            character.fetch_token()
+        # then
+        self.assertFalse(mock_refresh.called)
+        self.assertTrue(_character_tokens(character).exists())
+        self.assertFalse(mock_notify_danger.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_return_valid_token_when_sso_marked_unavailable(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        self.cache.set(characters._SSO_UNAVAILABLE_CACHE_KEY, True)
+        # when
+        token = character.fetch_token()
+        # then
+        self.assertEqual(token, _character_tokens(character).get())
+        self.assertFalse(mock_refresh.called)
+
+    @patch("esi.models.Token.refresh", autospec=True)
+    def test_should_mark_sso_unavailable_when_refresh_fails_with_sso_error(
+        self, mock_refresh, mock_notify_danger
+    ):
+        # given
+        character = CharacterFactory()
+        _expire_tokens(character)
+        mock_refresh.side_effect = SSOUnavailableError
+        # when
+        with self.assertRaises(SSOUnavailableError):
+            character.fetch_token()
+        # then
+        self.assertTrue(self.cache.get(characters._SSO_UNAVAILABLE_CACHE_KEY))
 
 
 class TestCharacter_IsUpdateStatusOk(NoSocketsTestCase):

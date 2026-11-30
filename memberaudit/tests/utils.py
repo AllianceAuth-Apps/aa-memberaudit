@@ -3,10 +3,11 @@
 import json
 import logging
 from http import HTTPStatus
-from typing import Any, Set, Tuple
+from typing import Any, Optional, Set, Tuple
 
 from typing_extensions import deprecated
 
+import esi
 from django.contrib.auth.models import Permission, User
 from django.core.cache import cache
 from django.db.models import QuerySet
@@ -26,6 +27,22 @@ from memberaudit.models import Character
 from memberaudit.tests.testdata.factories import create_character
 
 logger = logging.getLogger(__name__)
+
+
+def is_django_esi_10_or_higher(version: Optional[str]) -> bool:
+    """Return True if the given django-esi version is 10 or higher,
+    False if it is lower or can not be determined.
+    """
+    try:
+        major = int(str(version).split(".", maxsplit=1)[0])
+    except ValueError:
+        return False
+    return major >= 10
+
+
+IS_DJANGO_ESI_10_OR_HIGHER = is_django_esi_10_or_higher(
+    getattr(esi, "__version__", None)
+)
 
 
 @deprecated("Replaced by `app_utils.testdata_factories.UserMainFactory`")
