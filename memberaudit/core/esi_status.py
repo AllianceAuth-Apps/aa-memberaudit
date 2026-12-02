@@ -1,13 +1,14 @@
 """Determine which character sections are currently reported as unavailable by ESI."""
 
 import dataclasses
+import posixpath
 import random
 from http import HTTPStatus
 from time import sleep
 from typing import Any, Dict, List, Optional, Set
 
 import requests
-from redis.exceptions import LockError
+from redis.exceptions import LockError, LockNotOwnedError
 from requests.exceptions import RequestException
 
 from django.conf import settings
@@ -22,6 +23,8 @@ logger = get_extension_logger(__name__)
 
 _CACHE_KEY = "memberaudit-esi-status"
 _CACHE_TIMEOUT = 120
+_CACHE_TIMEOUT_FAILURE = 15
+_CACHED_FAILURE = "failed"  # sentinel
 _ESI_STATUS_JSON_URL = "https://esi.evetech.net/meta/status"
 _COMPATIBILITY_DATE = "2025-12-16"
 _MAX_RETRIES = 3
@@ -30,7 +33,7 @@ _LOCK_TIMEOUT = 150  # auto-expiry, so a dead holder can't block forever
 _LOCK_BLOCKING_TIMEOUT = 100  # < _LOCK_TIMEOUT, so waiters give up first
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class _Endpoint:
     """A ESI endpoint."""
 
@@ -38,13 +41,21 @@ class _Endpoint:
     path: str
 
     def __post_init__(self):
-        if not self.method or not self.path or self.method not in {"GET", "POST"}:
+        if (
+            not self.method
+            or not self.path
+            or not isinstance(self.method, str)
+            or not isinstance(self.path, str)
+        ):
             raise ValueError(f"invalid: {self}")
+        object.__setattr__(self, "method", self.method.upper())
+        object.__setattr__(self, "path", _normalize_path(self.path))
 
-    @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "_Endpoint":
-        """Create a new object from a dict."""
-        return cls(method=d["method"], path=d["path"])
+
+def _normalize_path(path: str) -> str:
+    """Return a normalized ESI path, e.g. '/Characters//{id}/assets/' -> '/characters/{id}/assets'."""
+    path = posixpath.normpath(path.strip())
+    return path.lower()
 
 
 _REQUIRED_ENDPOINTS_FOR_SECTIONS = {
@@ -60,6 +71,7 @@ _REQUIRED_ENDPOINTS_FOR_SECTIONS = {
     ],
     Character.UpdateSection.CONTACTS: [
         _Endpoint("GET", "/characters/{character_id}/contacts"),
+        _Endpoint("GET", "/characters/{character_id}/contacts/labels"),
     ],
     Character.UpdateSection.CONTRACTS: [
         _Endpoint("GET", "/characters/{character_id}/contracts"),
@@ -138,45 +150,69 @@ def unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
 
     Results are cached.
     """
+    sections = cache.get(_CACHE_KEY)  # fast path: no lock on a cache hit
+    if sections is not None:
+        return _from_cache(sections)
+
     try:
         with cache.lock(
             "memberaudit-esi-status-lock",
             timeout=_LOCK_TIMEOUT,
             blocking_timeout=_LOCK_BLOCKING_TIMEOUT,
         ):
-            return cache.get_or_set(
-                _CACHE_KEY,
-                _fetch_unavailable_sections,
-                timeout=_CACHE_TIMEOUT,
-            )
+            # cache may have changed while waiting for lock
+            sections = cache.get(_CACHE_KEY)
+            if sections is not None:
+                return _from_cache(sections)
+
+            sections = _fetch_unavailable_sections()
+            if sections is None:
+                # remember failure briefly, so waiters don't all refetch in turn
+                cache.set(_CACHE_KEY, _CACHED_FAILURE, timeout=_CACHE_TIMEOUT_FAILURE)
+                return None
+            cache.set(_CACHE_KEY, sections, timeout=_CACHE_TIMEOUT)
+            return sections
+
+    except LockNotOwnedError:
+        logger.warning("ESI status lock expired before it was released.")
+        return _from_cache(sections)
+
     except LockError:
         logger.warning("Failed to acquire ESI status lock in time.")
-        return None
+        # cache may have changed while waiting for lock
+        return _from_cache(cache.get(_CACHE_KEY))
+
+
+def _from_cache(value) -> Optional[Set[Character.UpdateSection]]:
+    return None if value == _CACHED_FAILURE else value
 
 
 def _fetch_unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
-    status = _fetch_status()
-    if status is None:
+    route_status = _fetch_route_status()
+    if route_status is None:
         return None
 
-    sections = _determine_unavailable_sections(status)
-    return sections
+    return _determine_unavailable_sections(route_status)
 
 
-def _fetch_status() -> Optional[Dict[str, Any]]:
+def _fetch_route_status() -> Optional[Dict[str, Any]]:
     try:
-        r = _get_esi_status()
+        r = _get_route_status()
         r.raise_for_status()
-        status = r.json()
+        route_status = r.json()
     except RequestException as exc:
         logger.warning("Failed to get ESI status. Error: %s", exc)
         return None
 
-    return status
+    if not isinstance(route_status, dict):
+        logger.warning("Received invalid ESI status: %s", route_status)
+        return None
+
+    return route_status
 
 
-def _get_esi_status() -> requests.Response:
-    """Fetch current ESI status. Retry on common HTTP errors."""
+def _get_route_status() -> requests.Response:
+    """Fetch status for routes from ESI. Retry on common HTTP errors."""
     email = getattr(settings, "ESI_USER_CONTACT_EMAIL", "kalkoken87@gmail.com")
 
     retry_count = 0
@@ -220,30 +256,54 @@ def _get_esi_status() -> requests.Response:
 
 
 def _determine_unavailable_sections(
-    status: Dict[str, List[Dict[str, Any]]],
+    route_status: Dict[str, List[Dict[str, Any]]],
 ) -> Optional[Set[Character.UpdateSection]]:
-    routes = status.get("routes", [])
-    if not routes:
+    routes = route_status.get("routes")
+    if not isinstance(routes, list) or not routes:
+        logger.warning("ESI status contains no valid routes: %s", route_status)
         return None
 
-    red_endpoints = [_Endpoint.from_dict(ep) for ep in routes if ep["status"] == "Down"]
+    red_endpoints: Set[_Endpoint] = set()
+    malformed_count = 0
+    for r in routes:
+        if not isinstance(r, dict):
+            malformed_count += 1
+            continue
+        method = _str_value(r, "method")
+        path = _str_value(r, "path")
+        status = _str_value(r, "status")
+        if not method or not path or not status:
+            malformed_count += 1
+            continue
+        if status.lower() != "down":
+            continue
+        try:
+            red_endpoints.add(_Endpoint(method, path))
+        except ValueError:
+            malformed_count += 1
+
+    if malformed_count == len(routes):
+        logger.warning("ESI status contains only malformed routes.")
+        return None
+
+    if malformed_count:
+        logger.warning(
+            "Ignored %d of %d malformed routes in ESI status.",
+            malformed_count,
+            len(routes),
+        )
+
+    if not red_endpoints:
+        return set()
+
     sections: Set[Character.UpdateSection] = set()
-    for section, ep in _REQUIRED_ENDPOINTS_FOR_SECTIONS.items():
-        if _is_section_broken(ep, red_endpoints):
+    for section, endpoints in _REQUIRED_ENDPOINTS_FOR_SECTIONS.items():
+        if any(ep in red_endpoints for ep in endpoints):
             sections.add(section)
     return sections
 
 
-def _is_section_broken(
-    section_endpoints: List[_Endpoint], red_endpoints: List[_Endpoint]
-) -> bool:
-    for sep in section_endpoints:
-        for rep in red_endpoints:
-            if rep.method == sep.method and rep.path == sep.path:
-                return True
-    return False
-
-
-def clear_cache():
-    """Clear cache."""
-    cache.delete(_CACHE_KEY)
+def _str_value(d: dict, k: str) -> str:
+    """Return d[k] if it is a str, else an empty string."""
+    v = d.get(k)
+    return v if isinstance(v, str) else ""
