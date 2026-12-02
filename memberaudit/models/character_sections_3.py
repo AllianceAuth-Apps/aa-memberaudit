@@ -446,26 +446,28 @@ class CharacterSkillqueueEntry(AddGenericReprMixin, models.Model):
         return f"{self.character}-{self.skill_display()}"
 
     def completion_percent(self) -> float:
-        """Return current training progress for a skill."""
+        """Return current training progress for a skill.
+
+        Falls back to progress based on time only, when SP data is missing or invalid.
+        """
         duration = self.total_duration()
         if duration is None:
             raise ValueError("insufficient data to calculate")
 
         now_ = now()
-        if self.finish_date < now_:
+        if self.finish_date <= now_:
             return 1
-        if self.start_date > now_:
+        if self.start_date >= now_:
             return 0
-        # if duration.total_seconds() == 0:
-        #     return 1
+        remaining = self.finish_date - now_
+        c = remaining.total_seconds() / duration.total_seconds()
         if (
             self.level_start_sp is None
             or self.level_end_sp is None
             or self.training_start_sp is None
+            or not (self.level_start_sp <= self.training_start_sp < self.level_end_sp)
         ):
-            raise ValueError("insufficient data to calculate")
-        remaining = self.finish_date - now_
-        c = remaining.total_seconds() / duration.total_seconds()
+            return 1 - c
         base = (self.level_end_sp - self.training_start_sp) / (
             self.level_end_sp - self.level_start_sp
         )
@@ -482,17 +484,16 @@ class CharacterSkillqueueEntry(AddGenericReprMixin, models.Model):
 
     def is_completed(self) -> bool:
         """Reports whether a skill has completed training."""
+        if not self.start_date or not self.finish_date:
+            return False
         return self.completion_percent() == 1
 
     def remaining_duration(self) -> Optional[dt.timedelta]:
         """Return remaining duration to train a skill."""
         if not self.start_date or not self.finish_date:
             return None
-        duration = self.total_duration()
-        if duration is None:
-            return None
-        remaining_percent = 1 - self.completion_percent()
-        return duration * remaining_percent
+        remaining = self.finish_date - max(self.start_date, now())
+        return max(remaining, dt.timedelta(0))
 
     def skill_display(self) -> str:
         """Return skill for display."""

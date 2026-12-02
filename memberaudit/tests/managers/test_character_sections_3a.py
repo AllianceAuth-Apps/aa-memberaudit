@@ -690,7 +690,7 @@ class TestCharacter_UpdateSkillQueue(TestCaseWithClearCache):
 
 
 class TestCharacterSkillqueueEntryManager(NoSocketsTestCase):
-    def test_return_skills_when_training_is_active(self):
+    def test_active_skills_should_return_skills_when_training_is_active(self):
         # given
         character = CharacterFactory()
         CharacterSkillqueueEntryFactory(
@@ -706,12 +706,14 @@ class TestCharacterSkillqueueEntryManager(NoSocketsTestCase):
         # then
         self.assertEqual(got.count(), 1)
 
-    def test_should_return_empty_when_training_not_active(self):
+    def test_active_skills_should_return_empty_when_queue_paused(self):
         # given
         character = CharacterFactory()
         CharacterSkillqueueEntryFactory(
+            character=character,
             finished_level=4,
-            start_date=now() - dt.timedelta(days=1),
+            start_date=None,
+            finish_date=None,
         )
 
         # when
@@ -719,3 +721,80 @@ class TestCharacterSkillqueueEntryManager(NoSocketsTestCase):
 
         # then
         self.assertEqual(got.count(), 0)
+
+    def test_skill_in_training_should_return_skill_when_training_is_active(self):
+        # given
+        character = CharacterFactory()
+        CharacterSkillqueueEntryFactory(
+            character=character,
+            finish_date=now() + dt.timedelta(days=1),
+            finished_level=4,
+            start_date=now() - dt.timedelta(days=1),
+        )
+
+        # when
+        got = character.skillqueue.skill_in_training()
+
+        # then
+        self.assertEqual(got.count(), 1)
+
+    def test_skill_in_training_should_return_empty_when_queue_paused(self):
+        # given
+        character = CharacterFactory()
+        CharacterSkillqueueEntryFactory(
+            character=character,
+            finished_level=4,
+            start_date=None,
+            finish_date=None,
+        )
+
+        # when
+        got = character.skillqueue.skill_in_training()
+
+        # then
+        self.assertEqual(got.count(), 0)
+
+    def test_is_training_should_return_true_when_a_skill_finishes_in_future(self):
+        # given
+        character = CharacterFactory()
+        CharacterSkillqueueEntryFactory(
+            character=character,
+            start_date=now() + dt.timedelta(minutes=1),
+            finish_date=now() + dt.timedelta(hours=1),
+        )
+        # when
+        got = character.skillqueue.is_training()
+        # then
+        self.assertTrue(got)
+
+    def test_is_training_should_return_false_when_all_skills_finished(self):
+        # given
+        character = CharacterFactory()
+        CharacterSkillqueueEntryFactory(
+            character=character,
+            start_date=now() - dt.timedelta(hours=2),
+            finish_date=now() - dt.timedelta(hours=1),
+        )
+        # when
+        got = character.skillqueue.is_training()
+        # then
+        self.assertFalse(got)
+
+    def test_is_training_should_return_false_when_queue_paused(self):
+        # given
+        character = CharacterFactory()
+        CharacterSkillqueueEntryFactory(
+            character=character, start_date=None, finish_date=None
+        )
+        # when
+        got = character.skillqueue.is_training()
+        # then
+        self.assertFalse(got)
+
+    def test_is_training_should_return_false_when_queue_empty(self):
+        # given
+        character = CharacterFactory()
+        # when
+        got = character.skillqueue.is_training()
+        # then
+        self.assertFalse(got)

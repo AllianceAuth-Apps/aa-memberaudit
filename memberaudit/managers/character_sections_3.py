@@ -344,20 +344,23 @@ class CharacterSkillqueueEntryQuerySet(models.QuerySet):
         """Return skills from an active training queue.
         Returns empty queryset when training is not active.
         """
-        return self.filter(
-            finish_date__isnull=False,
-            start_date__isnull=False,
-        )
+        return self.filter(finish_date__isnull=False, start_date__isnull=False)
 
     def skill_in_training(self):
         """Return current skill in training.
         Returns empty queryset when training is not active.
         """
         now_ = now()
-        return self.active_skills().filter(
-            start_date__lt=now_,
-            finish_date__gt=now_,
-        )
+        return self.filter(start_date__lt=now_, finish_date__gt=now_)
+
+    def is_training(self) -> bool:
+        """Report whether training is active, i.e. at least one skill
+        has not yet finished training. An empty or paused queue is reported as inactive.
+
+        Only the finish date is checked, because ESI omits start and finish date
+        together when the queue is paused.
+        """
+        return self.filter(finish_date__gt=now()).exists()
 
 
 class CharacterSkillqueueEntryManagerBase(models.Manager):
