@@ -688,9 +688,9 @@
             ],
             createdRow: function (row, data, dataIndex) {
                 if (data['is_completed']) {
-                    $(row).addClass('text-muted');
+                    $('td', row).addClass('text-body-tertiary');
                 } else if (data['is_active']) {
-                    $(row).addClass('info');
+                    $(row).addClass('table-primary');
                 }
             },
             paging: false,
