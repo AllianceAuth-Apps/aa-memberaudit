@@ -110,6 +110,12 @@ def character_viewer(request, character_pk: int, character: Character) -> HttpRe
     page_title = _page_title_for_character(request, character)
 
     sqe: CharacterSkillqueueEntry = character.skillqueue.skill_in_training().first()
+    if sqe is None:  # fallback when there is a gap in the queue at the current time
+        sqe = (
+            character.skillqueue.filter(finish_date__gt=now())
+            .order_by("queue_position")
+            .first()
+        )
     if sqe is None:
         skill_in_training = ""
     else:
@@ -124,7 +130,8 @@ def character_viewer(request, character_pk: int, character: Character) -> HttpRe
         "connection_skills_differ": connection_skills_differ,
         "enabled_sections": Character.UpdateSection.enabled_sections(),
         "has_implants": character.implants.exists(),
-        "is_training": character.skillqueue.skill_in_training().exists(),
+        "has_skillqueue": character.skillqueue.exists(),
+        "is_training": character.skillqueue.is_training(),
         "mail_labels": mail_labels,
         "mailing_lists": mailing_lists,
         "main_character_id": main_character_id,

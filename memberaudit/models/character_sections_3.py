@@ -482,6 +482,8 @@ class CharacterSkillqueueEntry(AddGenericReprMixin, models.Model):
 
     def is_completed(self) -> bool:
         """Reports whether a skill has completed training."""
+        if not self.start_date or not self.finish_date:
+            return False
         return self.completion_percent() == 1
 
     def remaining_duration(self) -> Optional[dt.timedelta]:

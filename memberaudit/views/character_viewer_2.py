@@ -374,23 +374,24 @@ def character_skillqueue_data(
     data = []
     try:
         sqe: CharacterSkillqueueEntry
-        for sqe in (
-            character.skillqueue.active_skills()
-            .order_by("queue_position")
-            .select_related("eve_type")
+        for sqe in character.skillqueue.order_by("queue_position").select_related(
+            "eve_type"
         ):
             skill_html = format_html(
                 '<span class="text-tooltip" title="{}">{}</span>',
                 sqe.eve_type.description,
                 sqe.skill_display(),
             )
-            if sqe.is_completed():
+            remaining = sqe.remaining_duration()
+            if remaining is None:
+                remaining_html = "Paused"
+            elif sqe.is_completed():
                 remaining_html = "Completed"
             else:
-                remaining_html = humanize.naturaldelta(sqe.remaining_duration())
+                remaining_html = humanize.naturaldelta(remaining)
             remaining_html = format_html(
                 '<span class="text-tooltip" title="{}">{}</span>',
-                sqe.finish_date,
+                sqe.finish_date or "",
                 remaining_html,
             )
             data.append(
