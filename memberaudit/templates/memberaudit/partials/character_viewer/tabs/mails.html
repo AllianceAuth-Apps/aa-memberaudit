@@ -7,13 +7,13 @@
     <div class="row">
         <!-- Mail Labels -->
         <div class="col-md-2">
-            <ul class="nav nav-pills nav-stacked">
+            <ul class="nav nav-pills flex-column">
                 {% for item in mail_labels|dictsort:"label_id" %}
-                    <li class="nav-item pillMailLabel{% if item.label_id == 1%} active{% endif %}" data-label-id="{{ item.label_id }}" role="presentation">
-                        <button class="nav-link" data-bs-target="#" onclick="return false;">
+                    <li class="nav-item pillMailLabel" data-label-id="{{ item.label_id }}" role="presentation">
+                        <button class="nav-link{% if item.label_id == 1 %} active{% endif %}" data-bs-target="#" onclick="return false;">
                             {{ item.name }}
                             {% if item.unread_count_2 %}
-                                <span class="badge">{{ item.unread_count_2 }}</span>
+                                <span class="badge rounded-pill text-bg-secondary">{{ item.unread_count_2 }}</span>
                             {% endif %}
                         </button>
                     </li>
@@ -26,7 +26,7 @@
                             <button class="nav-link" data-bs-target="#" onclick="return false;">
                                 {{ item.name_plus }}
                                 {% if item.unread_count %}
-                                    <span class="badge">{{ item.unread_count }}</span>
+                                    <span class="badge rounded-pill text-bg-secondary">{{ item.unread_count }}</span>
                                 {% endif %}
                             </button>
                         </li>

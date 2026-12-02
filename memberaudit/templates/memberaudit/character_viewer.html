@@ -497,7 +497,7 @@
             ],
             createdRow: function (row, data, dataIndex) {
                 if (!data['is_read']) {
-                    $(row).addClass('info');
+                    $(row).addClass('fw-bold');
                 }
             }
         });
@@ -517,8 +517,8 @@
 
             // remove active class from all pills
             // and make current pill active
-            $(".pillMailLabel").removeClass("active");
-            element.addClass("active");
+            $(".pillMailLabel .nav-link").removeClass("active");
+            element.find(".nav-link").addClass("active");
 
             // reactive loader
             $("#div_mails_main").hide();
