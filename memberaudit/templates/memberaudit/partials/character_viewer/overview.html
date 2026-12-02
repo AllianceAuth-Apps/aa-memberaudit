@@ -88,7 +88,7 @@
             <div class="character-summary-info">
                 <div class="row">
                     <div class="col-md-6 col-lg-4">
-                        <dl class="dl-horizontal">
+                        <dl>
                             <dt>{% translate 'Character:' %}</dt>
                             <dd class="nowrap">
                                 {% include 'memberaudit/partials/character_name.html' %}
@@ -132,7 +132,7 @@
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <dl class="dl-horizontal">
+                        <dl>
                             <dt>{% translate 'Born:' %}</dt>
                             {% if character_details %}
                                 <dd>{{ character_details.birthday|naturaltime }}</dd>
@@ -174,7 +174,7 @@
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <dl class="dl-horizontal">
+                        <dl>
                             <dt>{% translate 'Location:' %}</dt>
                             {% if character.location %}
                                 <dd>{{ character.location.location.name_plus }}</dd>
