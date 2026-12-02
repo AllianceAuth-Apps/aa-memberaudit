@@ -14,18 +14,13 @@
     }
 }
 
+/* app_utils still renders Bootstrap 3 avatar classes
+----------------------------------------------------------------------------------------------------------------------*/
+.img-circle {
+    border-radius: 50%;
+}
+
 @media all {
-    /* Bootstrap Tabs */
-    .template-light-mode .nav-tabs > li.active > a {
-        background-color: rgb(236, 240, 241) !important;
-        color: rgb(0, 0, 0) !important;
-    }
-
-    .template-dark-mode .nav-tabs > li.active > a {
-        background-color: rgb(70, 69, 69) !important;
-        color: rgb(255, 255, 255) !important;
-    }
-
     .card-tabs {
         border-top: none;
         border-top-left-radius: 0%;

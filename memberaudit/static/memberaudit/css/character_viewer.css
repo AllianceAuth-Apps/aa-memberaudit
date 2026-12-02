@@ -26,25 +26,18 @@
 
     /* dl styling */
     dl {
-        width: 100%;
-        overflow: hidden;
-        padding: 0;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        column-gap: 0.5rem;
     }
 
     dt {
-        float: left;
-        width: 30%;
-        /* adjust the width; make sure the total of both is 100% */
-        padding: 0;
-        /*margin-bottom: 1em;*/
+        white-space: nowrap;
     }
 
     dd {
-        float: left;
-        width: 70%;
-        /* adjust the width; make sure the total of both is 100% */
-        padding: 0;
-        /*margin-bottom: 1em;*/
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     /* Assets Tab */

@@ -4,10 +4,10 @@
 <div class="character-summary-flex">
 
     {% if faction_logo_url %}
-        <div class="character-summary-image hidden-xs">
+        <div class="character-summary-image d-none d-sm-block">
             <p class="text-center">
                 <a href="{{ fw_stats.faction.profile_url }}" target="_blank">
-                    <img width="108" height="108" class="img-rounded"
+                    <img width="108" height="108" class="rounded"
                         src="{{ faction_logo_url }}" />
                 </a>
             </p>
@@ -18,7 +18,7 @@
         <div class="row">
             <div class="col-md-4">
                 <h4>{% translate "Status" %}</h4>
-                <dl class="dl-horizontal">
+                <dl>
                     <dt>{% translate "Faction" %}</dt>
                     <dd>
                         {% if fw_stats.faction %}
@@ -40,7 +40,7 @@
 
             <div class="col-md-4">
                 <h4>{% translate "Kills" %}</h4>
-                <dl class="dl-horizontal">
+                <dl>
                     <dt>{% translate "Yesterday" %}</dt>
                     <dd>{{ fw_stats.kills_yesterday|intcomma|default:"-" }}</dd>
                     <dt>{% translate "Last week" %}</dt>
@@ -52,7 +52,7 @@
 
             <div class="col-md-4">
                 <h4>{% translate "Victory Points" %}</h4>
-                <dl class="dl-horizontal">
+                <dl>
                     <dt>{% translate "Yesterday" %}</dt>
                     <dd>{{ fw_stats.victory_points_yesterday|intcomma|default:"-" }}</dd>
                     <dt>{% translate "Last week" %}</dt>

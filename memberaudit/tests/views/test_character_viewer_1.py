@@ -567,6 +567,25 @@ class TestCharacterDataViewsOther(NoSocketsTestCase):
         self.assertEqual(row["is_blocked"], False)
         self.assertEqual(row["group_name"], "Excellent Standing")
 
+    def test_should_mark_npc_contact_with_bootstrap_5_badge(self):
+        # given
+        npc_corporation = EveEntityCorporationFactory(id=1000125, name="CONCORD")
+        CharacterContactFactory(
+            character=self.character, eve_entity=npc_corporation, standing=5
+        )
+        request = self.factory.get(
+            reverse("memberaudit:character_contacts_data", args=[self.character.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_contacts_data(request, self.character.pk)
+
+        # then
+        data = json_response_to_dict_2(response)
+        name_html = data[1000125]["name"]["display"]
+        self.assertIn('<span class="badge text-bg-info">NPC</span>', name_html)
+
     def test_character_loyalty_data(self):
         # given
         CharacterLoyaltyEntryFactory(

@@ -2,7 +2,7 @@
 {% load static %}
 
 <div class="row">
-    <div class="col-xs-12 col-lg-4">
+    <div class="col-12 col-lg-4">
         <table class="table table-striped table-width-fix">
             <tr>
                 <td>
@@ -10,7 +10,7 @@
                     {% translate 'Perception' %}
                 </td>
                 <td style="vertical-align: middle;">
-                    <span class="badge">{{ character_attributes.perception }}&nbsp;{% translate 'points' %}</span>
+                    <span class="badge text-bg-secondary">{{ character_attributes.perception }}&nbsp;{% translate 'points' %}</span>
                 </td>
             </tr>
             <tr>
@@ -19,7 +19,7 @@
                     {% translate 'Memory' %}
                 </td>
                 <td style="vertical-align: middle;">
-                    <span class="badge ">{{ character_attributes.memory }}&nbsp;{% translate 'points' %}</span>
+                    <span class="badge text-bg-secondary">{{ character_attributes.memory }}&nbsp;{% translate 'points' %}</span>
                 </td>
             </tr>
             <tr>
@@ -28,7 +28,7 @@
                     {% translate 'Willpower' %}
                 </td>
                 <td style="vertical-align: middle;">
-                    <span class="badge">{{ character_attributes.willpower }}&nbsp;{% translate 'points' %}</span>
+                    <span class="badge text-bg-secondary">{{ character_attributes.willpower }}&nbsp;{% translate 'points' %}</span>
                 </td>
             </tr>
             <tr>
@@ -37,7 +37,7 @@
                     {% translate 'Intelligence' %}
                 </td>
                 <td style="vertical-align: middle;">
-                    <span class="badge">{{ character_attributes.intelligence }}&nbsp;{% translate 'points' %}</span>
+                    <span class="badge text-bg-secondary">{{ character_attributes.intelligence }}&nbsp;{% translate 'points' %}</span>
                 </td>
             </tr>
             <tr>
@@ -46,14 +46,14 @@
                     {% translate 'Charisma' %}
                 </td>
                 <td style="vertical-align: middle;">
-                    <span class="badge">{{ character_attributes.charisma }}&nbsp;{% translate 'points' %}</span>
+                    <span class="badge text-bg-secondary">{{ character_attributes.charisma }}&nbsp;{% translate 'points' %}</span>
                 </td>
             </tr>
 
         </table>
     </div>
 
-    <div class="col-xs-12 col-lg-8">
+    <div class="col-12 col-lg-8">
         <p>
             <b>{% translate 'Neural Remap Available:' %}</b>&nbsp;&nbsp;&nbsp;{{ character_attributes.last_remap_date|date:'F d, Y' }}
         </p>

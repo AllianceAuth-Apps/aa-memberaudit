@@ -20,11 +20,7 @@ from eveuniverse.models import EveType
 from allianceauth.eveonline.models import EveCharacter
 from allianceauth.services.hooks import get_extension_logger
 from app_utils.helpers import humanize_number
-from app_utils.views import (
-    bootstrap_icon_plus_name_html,
-    bootstrap_label_html,
-    yesno_str,
-)
+from app_utils.views import bootstrap_icon_plus_name_html, yesno_str
 
 from memberaudit.constants import (
     DEFAULT_ICON_SIZE,
@@ -44,7 +40,7 @@ from memberaudit.models import (
     CharacterSkillqueueEntry,
     Location,
 )
-from memberaudit.views._common import add_common_context
+from memberaudit.views._common import add_common_context, bootstrap5_badge_html
 
 logger = get_extension_logger(__name__)
 
@@ -496,7 +492,7 @@ def character_contacts_data(
 
         is_npc = eve_entity.is_npc
         if is_npc:
-            name_plus = format_html("{} {}", name, bootstrap_label_html("NPC", "info"))
+            name_plus = format_html("{} {}", name, bootstrap5_badge_html("NPC", "info"))
         else:
             name_plus = name
 

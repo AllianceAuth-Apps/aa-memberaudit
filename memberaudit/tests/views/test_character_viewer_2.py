@@ -507,6 +507,9 @@ class TestSkillSetsData(NoSocketsTestCase):
         self.assertEqual(row["skill_set_name"], "Ship 2")
         self.assertFalse(row["has_required"])
         self.assertIn("Caldari Carrier&nbsp;III", row["failed_required_skills"])
+        self.assertIn(
+            '<span class="badge text-bg-secondary">', row["failed_required_skills"]
+        )
         url = reverse(
             "memberaudit:character_skill_set_details",
             args=[character.pk, ship_2.id],

@@ -10,7 +10,7 @@
         {% if error %}
             <p class="text-danger">{{ error }}</p>
         {% else %}
-            <dl class="dl-horizontal">
+            <dl>
                 <dt>{% translate 'Info by Issuer:' %}</dt> <dd>{{ contract.title|default:"(None)" }}</dd>
                 <dt>{% translate 'Type:' %}</dt> <dd>{{ contract.get_contract_type_display|title }}</dd>
                 <dt>{% translate 'Issued By:' %}</dt> <dd>{{ contract.issuer.name }}</dd>
