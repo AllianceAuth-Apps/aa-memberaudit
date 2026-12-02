@@ -384,9 +384,9 @@ def character_skillqueue_data(
             )
             remaining = sqe.remaining_duration()
             if remaining is None:
-                remaining_html = "Paused"
+                remaining_html = _("Paused")
             elif sqe.is_completed():
-                remaining_html = "Completed"
+                remaining_html = _("Completed")
             else:
                 remaining_html = humanize.naturaldelta(remaining)
             remaining_html = format_html(
