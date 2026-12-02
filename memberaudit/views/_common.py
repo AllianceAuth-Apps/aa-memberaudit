@@ -30,6 +30,14 @@ def add_common_context(request, context: dict) -> dict:
     return new_context
 
 
+def bootstrap5_badge_html(text: str, style: str = "secondary") -> str:
+    """Return HTML for a Bootstrap 5 badge.
+
+    Replaces bootstrap_label_html from app_utils, which renders Bootstrap 3 labels.
+    """
+    return format_html('<span class="badge text-bg-{}">{}</span>', style, text)
+
+
 def eve_solar_system_to_html(solar_system: EveSolarSystem, show_region=True) -> str:
     """Convert solar system to HTML."""
     if solar_system.is_high_sec:
