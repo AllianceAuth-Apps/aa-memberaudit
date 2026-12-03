@@ -502,7 +502,9 @@ class TestDashboardPanel(NoSocketsTestCase):
         not_this_month = now().date() - dt.timedelta(days=40)
         CharacterMiningLedgerEntryFactory(character=character, date=not_this_month)
         CharacterWalletJournalEntryFactory(
-            character=character, ref_type="bounty_prizes", date=not_this_month
+            character=character,
+            ref_type="bounty_prizes",
+            date=now() - dt.timedelta(days=40),
         )
 
         request = self.factory.get("/")

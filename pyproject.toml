@@ -30,7 +30,7 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dependencies = [
-    "allianceauth-app-utils>=1.33.2",
+    "allianceauth-app-utils>=1.34.0",
     "allianceauth>=4,<6",
     "django-esi>=8,<11",
     "bleach",
