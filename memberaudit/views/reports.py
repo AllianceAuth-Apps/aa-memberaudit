@@ -1,7 +1,7 @@
 """Report views."""
 
 from collections import defaultdict
-from typing import Dict, List, Sequence
+from collections.abc import Sequence
 
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import ObjectDoesNotExist
@@ -31,6 +31,9 @@ from memberaudit.models import (
 from memberaudit.views._common import UNGROUPED_SKILL_SET, add_common_context
 
 logger = get_extension_logger(__name__)
+
+FULLY_COMPLIANT_PERCENT = 100
+PARTLY_COMPLIANT_PERCENT = 85
 
 
 def create_organization_html(eve_character: EveCharacter) -> str:
@@ -190,16 +193,10 @@ def corporation_compliance_report_data(request) -> JsonResponse:
         alliance_name = (
             corporation["alliance_name"] if corporation["alliance_name"] else ""
         )
-        compliance_p = (
-            round(
-                (corporation["characters_count"] - corporation["unregistered_count"])
-                / corporation["characters_count"]
-                * 100
-            )
-            if corporation["characters_count"] > 0
-            else 0
-        )
-        is_compliant = compliance_p == 100
+        total = corporation["characters_count"]
+        unregistered = corporation["unregistered_count"]
+        compliance_p = round((total - unregistered) / total * 100) if total > 0 else 0
+        is_compliant = compliance_p == FULLY_COMPLIANT_PERCENT
         data.append(
             {
                 "id": corporation["corporation_id"],
@@ -220,7 +217,7 @@ def corporation_compliance_report_data(request) -> JsonResponse:
                 "unregistered_count": corporation["unregistered_count"],
                 "compliance_percent": compliance_p,
                 "is_compliant": is_compliant,
-                "is_partly_compliant": compliance_p >= 85,
+                "is_partly_compliant": compliance_p >= PARTLY_COMPLIANT_PERCENT,
                 "is_compliant_str": yesno_str(is_compliant),
             }
         )
@@ -251,12 +248,12 @@ def skill_sets_report_data(request) -> JsonResponse:
         )
         .annotate(has_skills=~Exists(failed_required_skills_qs))
     )
-    character_skill_checks: Dict[int, List[CharacterSkillSetCheck]] = defaultdict(list)
+    character_skill_checks: dict[int, list[CharacterSkillSetCheck]] = defaultdict(list)
     for skill_set_check in skill_set_checks_qs:
         character_skill_checks[skill_set_check.skill_set.pk].append(skill_set_check)
 
     data = []
-    groups_map: Dict[int, str] = SkillSet.objects.compile_groups_map()
+    groups_map: dict[int, str] = SkillSet.objects.compile_groups_map()
     for group_map in groups_map.values():
         group: SkillSetGroup = group_map["group"]
         characters_map = {}
@@ -273,12 +270,12 @@ def skill_sets_report_data(request) -> JsonResponse:
                     characters_map[character.pk]["skill_sets"].append(
                         skill_check.skill_set
                     )
-        for character_map in characters_map.values():
-            data.append(
-                _build_skill_set_report_row(
-                    group, character_map["character"], character_map["skill_sets"]
-                )
+        data.extend(
+            _build_skill_set_report_row(
+                group, character_map["character"], character_map["skill_sets"]
             )
+            for character_map in characters_map.values()
+        )
     return JsonResponse({"data": data})
 
 

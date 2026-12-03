@@ -5,9 +5,10 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Set
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import override
 
@@ -70,14 +71,14 @@ _SSO_UNAVAILABLE_CACHE_TIMEOUT = 60
 class _CharacterNeedsUpdate:
     """An object which knows what character sections need to be updated."""
 
-    section_map: Dict["Character.UpdateSection", bool]
-    character: "Character"
+    section_map: dict[Character.UpdateSection, bool]
+    character: Character
 
     def is_update_needed(self) -> bool:
         """Return True if any section needs to be updated, else False."""
         return any(self.section_map.values())
 
-    def for_section(self, section: "Character.UpdateSection") -> bool:
+    def for_section(self, section: Character.UpdateSection) -> bool:
         """Return True if the given section needs to be updated, else False."""
         return self.section_map[Character.UpdateSection(section)]
 
@@ -122,7 +123,7 @@ class Character(models.Model):  # noqa: PLR0904
             return f"update_{self.value}"
 
         @classmethod
-        def enabled_sections(cls) -> Set["Character.UpdateSection"]:
+        def enabled_sections(cls) -> set[Character.UpdateSection]:
             """Return enabled sections."""
             sections = set(Character.UpdateSection)
             if not MEMBERAUDIT_FEATURE_ROLES_ENABLED:
@@ -132,12 +133,11 @@ class Character(models.Model):  # noqa: PLR0904
         @classmethod
         def time_until_section_updates_are_stale(
             cls,
-        ) -> Dict["Character.UpdateSection", int]:
+        ) -> dict[Character.UpdateSection, int]:
             """Return map of each section and their time until an update is stale."""
-            config = {
-                section: MEMBERAUDIT_SECTION_STALE_MINUTES_GLOBAL_DEFAULT
-                for section in cls
-            }
+            config = dict.fromkeys(
+                cls, MEMBERAUDIT_SECTION_STALE_MINUTES_GLOBAL_DEFAULT
+            )
 
             section_defaults = MEMBERAUDIT_SECTION_STALE_MINUTES_SECTION_DEFAULTS
             for key, value in section_defaults.items():
@@ -273,7 +273,7 @@ class Character(models.Model):  # noqa: PLR0904
         return str(self.eve_character.character_name)
 
     @cached_property
-    def character_ownership(self) -> Optional[CharacterOwnership]:
+    def character_ownership(self) -> CharacterOwnership | None:
         """Return the character ownership object of this character."""
         try:
             return self.eve_character.character_ownership
@@ -281,7 +281,7 @@ class Character(models.Model):  # noqa: PLR0904
             return None
 
     @cached_property
-    def user(self) -> Optional[User]:
+    def user(self) -> User | None:
         """Return the user this character belongs to or None."""
         try:
             return self.character_ownership.user
@@ -289,7 +289,7 @@ class Character(models.Model):  # noqa: PLR0904
             return None
 
     @cached_property
-    def main_character(self) -> Optional[EveCharacter]:
+    def main_character(self) -> EveCharacter | None:
         """Return the main character related to this character or None."""
         try:
             return self.character_ownership.user.profile.main_character
@@ -359,10 +359,10 @@ class Character(models.Model):  # noqa: PLR0904
             return self.TotalUpdateStatus.DISABLED
 
         qs = Character.objects.filter(pk=self.pk).annotate_total_update_status()
-        total_update_status = list(qs.values_list("total_update_status", flat=True))[0]
+        total_update_status = qs.values_list("total_update_status", flat=True).get()
         return self.TotalUpdateStatus(total_update_status)
 
-    def is_update_status_ok(self) -> Optional[bool]:
+    def is_update_status_ok(self) -> bool | None:
         """Return summary status of last update for this character.
 
         Returns:
@@ -379,17 +379,19 @@ class Character(models.Model):  # noqa: PLR0904
 
     def reset_token_error_notified_if_status_ok(self):
         """Reset last notification on token error when update is OK again."""
-        if self.token_error_notified_at:
-            if self.calc_total_update_status() == Character.TotalUpdateStatus.OK:
-                self.token_error_notified_at = None
-                self.save(update_fields=["token_error_notified_at"])
+        if (
+            self.token_error_notified_at
+            and self.calc_total_update_status() == Character.TotalUpdateStatus.OK
+        ):
+            self.token_error_notified_at = None
+            self.save(update_fields=["token_error_notified_at"])
 
     def calc_update_needed(self) -> _CharacterNeedsUpdate:
         """Return map of section with information which need to be updated."""
-        sections_needs_update = {
-            section: True for section in self.UpdateSection.enabled_sections()
-        }
-        status_all: List[CharacterUpdateStatus] = self.update_status_set.all()
+        sections_needs_update = dict.fromkeys(
+            self.UpdateSection.enabled_sections(), True
+        )
+        status_all: list[CharacterUpdateStatus] = self.update_status_set.all()
         sections_current = {
             obj.section: obj.is_update_needed()
             for obj in status_all
@@ -400,8 +402,8 @@ class Character(models.Model):  # noqa: PLR0904
 
     def update_status_for_section(
         self, section: UpdateSection
-    ) -> Optional["CharacterUpdateStatus"]:
-        "Return update status for a section when it exists or None."
+    ) -> CharacterUpdateStatus | None:
+        """Return update status for a section when it exists or None."""
         section = self.UpdateSection(section)
         try:
             return self.update_status_set.get(section=section)
@@ -437,7 +439,7 @@ class Character(models.Model):  # noqa: PLR0904
         )[0]
         section_obj.update_content_hash(content=content, hash_num=hash_num)
 
-    def reset_update_section(self, section: UpdateSection) -> "CharacterUpdateStatus":
+    def reset_update_section(self, section: UpdateSection) -> CharacterUpdateStatus:
         """Reset status of given update section and returns it."""
         update_status_obj: CharacterUpdateStatus = self.update_status_set.get_or_create(
             section=section
@@ -445,7 +447,7 @@ class Character(models.Model):  # noqa: PLR0904
         update_status_obj.reset()
         return update_status_obj
 
-    def update_status_as_dict(self) -> Dict[str, Any]:
+    def update_status_as_dict(self) -> dict[str, Any]:
         """Return current update status for this character as dict."""
         return {obj.section: obj for obj in self.update_status_set.all()}
 
@@ -453,7 +455,7 @@ class Character(models.Model):  # noqa: PLR0904
         self,
         section: UpdateSection,
         fetch_func: Callable,
-        store_func: Optional[Callable],
+        store_func: Callable | None,
         force_update: bool = False,
         hash_num: int = 1,
     ) -> UpdateSectionResult:
@@ -531,7 +533,7 @@ class Character(models.Model):  # noqa: PLR0904
         section: UpdateSection,
         is_success: bool,
         is_updated: bool = False,
-        error_message: str = None,
+        error_message: str | None = None,
     ) -> None:
         """Log update result for a character's section."""
         error_message = error_message if error_message else ""
@@ -561,7 +563,7 @@ class Character(models.Model):  # noqa: PLR0904
         try:
             result = method(*args, **kwargs)
         except Exception as ex:
-            error_message = f"{type(ex).__name__}: {str(ex)}"
+            error_message = f"{type(ex).__name__}: {ex!s}"
             is_token_error = isinstance(ex, (TokenError))
             # additional logging to ensure character details are in the logs
             logger.warning(
@@ -825,7 +827,7 @@ class Character(models.Model):  # noqa: PLR0904
                 self,
             )
 
-    def generate_asset_from_current_ship_and_location(self) -> Optional[dict]:
+    def generate_asset_from_current_ship_and_location(self) -> dict | None:
         """Return generated asset item record from current ship and location
         or None it can not be generated.
         """
@@ -902,7 +904,7 @@ class Character(models.Model):  # noqa: PLR0904
         return checks_plus
 
     @staticmethod
-    def esi_scopes() -> List[str]:
+    def esi_scopes() -> list[str]:
         """Return all enabled ESI scopes required to update this character."""
         scopes = [
             "esi-assets.read_assets.v1",
@@ -1018,19 +1020,23 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
 
         return self.run_started_at is not None and self.run_finished_at is None
 
+    @staticmethod
+    def _content_hash_field(hash_num: int) -> str:
+        """Return name of the content hash field for a hash number.
+
+        Falls back to the first field for unknown numbers.
+        """
+        if hash_num in {2, 3}:
+            return f"content_hash_{hash_num}"
+        return "content_hash_1"
+
     def has_changed(self, content: Any, hash_num: int = 1) -> bool:
         """Return True when given content is not the same as previous one, else False.
 
         Specify optionally which sub section to update via the hash_num (1, 2 or 3).
         """
         new_hash = self._calculate_hash(content)
-        if hash_num == 2:
-            content_hash = self.content_hash_2
-        elif hash_num == 3:
-            content_hash = self.content_hash_3
-        else:
-            content_hash = self.content_hash_1
-
+        content_hash = getattr(self, self._content_hash_field(hash_num))
         result = new_hash != content_hash
         return result
 
@@ -1040,12 +1046,7 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
         Specify optionally which sub section to update via the hash_num (1, 2 or 3).
         """
         new_hash = self._calculate_hash(content)
-        if hash_num == 2:
-            self.content_hash_2 = new_hash
-        elif hash_num == 3:
-            self.content_hash_3 = new_hash
-        else:
-            self.content_hash_1 = new_hash
+        setattr(self, self._content_hash_field(hash_num), new_hash)
 
         self.save()
 
@@ -1074,7 +1075,8 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
     @staticmethod
     def _calculate_hash(content: Any) -> str:
         return hashlib.md5(
-            json.dumps(content, cls=DjangoJSONEncoder).encode("utf-8")
+            json.dumps(content, cls=DjangoJSONEncoder).encode("utf-8"),
+            usedforsecurity=False,
         ).hexdigest()
 
     def reset(self) -> None:
@@ -1094,7 +1096,7 @@ section_time_until_stale = (
 """Mapping of all sections with effective stale minutes."""
 
 
-def enabled_sections_by_stale_minutes() -> List[Character.UpdateSection]:
+def enabled_sections_by_stale_minutes() -> list[Character.UpdateSection]:
     """Return list of enabled sections, ordered by stale minutes ascending."""
     sections_and_minutes = {
         section: value

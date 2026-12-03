@@ -57,9 +57,8 @@ class TestEndpoint(NoSocketsTestCase):
             ("GET", ["/characters/{character_id}"]),
         ]
         for method, path in cases:
-            with self.subTest(method=method, path=path):
-                with self.assertRaises(ValueError):
-                    esi_status._Endpoint(method, path)
+            with self.subTest(method=method, path=path), self.assertRaises(ValueError):
+                esi_status._Endpoint(method, path)
 
 
 class CacheFake2(CacheFake):

@@ -16,16 +16,16 @@ class Standing(models.IntegerChoices):
     @classmethod
     def from_value(cls, value: float) -> "Standing":
         """Create new objects from standing number."""
-        if value > 5:
+        if value > cls.GOOD:
             return cls.EXCELLENT
 
-        if 5 >= value > 0:
+        if cls.GOOD >= value > cls.NEUTRAL:
             return cls.GOOD
 
-        if value == 0:
+        if value == cls.NEUTRAL:
             return cls.NEUTRAL
 
-        if 0 > value >= -5:
+        if cls.NEUTRAL > value >= cls.BAD:
             return cls.BAD
 
         return cls.TERRIBLE

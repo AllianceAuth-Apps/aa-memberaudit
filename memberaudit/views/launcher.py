@@ -60,8 +60,10 @@ def _dashboard_panel(request: HttpRequest) -> dict:
         character__in=characters
     ).aggregate(Sum("total"))["total__sum"]
 
+    # current month is determined in EVE time (UTC)
+    today = now().date()
+    first_of_month = dt.datetime(today.year, today.month, 1, tzinfo=dt.timezone.utc)
     mining_entries = CharacterMiningLedgerEntry.objects.filter(character__in=characters)
-    today = dt.date.today()
     total_mined_isk = (
         mining_entries.filter(date__year=today.year, date__month=today.month)
         .annotate_pricing()
@@ -72,12 +74,10 @@ def _dashboard_panel(request: HttpRequest) -> dict:
     wallet_entries = CharacterWalletJournalEntry.objects.filter(
         character__in=characters
     )
-    today = dt.date.today()
     total_ratted_isk = (
         wallet_entries.filter(
             ref_type="bounty_prizes",
-            date__year=today.year,
-            date__month=today.month,
+            date__gte=first_of_month,
         ).aggregate(Sum("amount"))["amount__sum"]
         or 0
     )
@@ -132,14 +132,14 @@ def _characters_panel(request: HttpRequest) -> dict:
         except AttributeError:
             unregistered_chars.append(eve_character.character_name)
         else:
+            needs_refresh = character.is_disabled or character.has_token_issue()
             auth_characters.append(
                 {
                     "character_id": eve_character.character_id,
                     "character_name": eve_character.character_name,
                     "character": character,
                     "total_update_status": character.calc_total_update_status(),
-                    "needs_refresh": character.is_disabled
-                    or character.has_token_issue(),
+                    "needs_refresh": needs_refresh,
                     "alliance_id": eve_character.alliance_id,
                     "alliance_name": eve_character.alliance_name,
                     "corporation_id": eve_character.corporation_id,

@@ -1,7 +1,5 @@
 """Character viewer views (1/2)."""
 
-from typing import Optional, Tuple
-
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
@@ -43,7 +41,7 @@ from memberaudit.views._common import add_common_context, bootstrap5_badge_html
 logger = get_extension_logger(__name__)
 
 
-def item_icon_plus_name_html(item, size=DEFAULT_ICON_SIZE) -> Tuple[str, str]:
+def item_icon_plus_name_html(item, size=DEFAULT_ICON_SIZE) -> tuple[str, str]:
     """Return generated HTML with name and icon for asset and contract items."""
     if item.is_blueprint_copy:
         variant = item.eve_type.IconVariant.BPC
@@ -208,10 +206,10 @@ def _mail_labels_for_character(character, mailing_lists):
         )
     )
     total_unread_count = sum(
-        (obj["unread_count_2"] for obj in mail_labels if obj["unread_count_2"])
+        obj["unread_count_2"] for obj in mail_labels if obj["unread_count_2"]
     )
     total_unread_count += sum(
-        (obj["unread_count"] for obj in mailing_lists if obj["unread_count"])
+        obj["unread_count"] for obj in mailing_lists if obj["unread_count"]
     )
     mail_labels.append(
         {
@@ -264,9 +262,7 @@ def _identify_user_characters(request, character):
     all_characters = [
         {
             **obj,
-            **{
-                "has_access": (obj["memberaudit_character_pk"] in accessible_characters)
-            },
+            "has_access": (obj["memberaudit_character_pk"] in accessible_characters),
         }
         for obj in all_characters
     ]
@@ -740,7 +736,7 @@ def character_fw_stats(
 ) -> HttpResponse:
     """Render view for character FW stats."""
     try:
-        fw_stats: Optional[CharacterFwStats] = character.fw_stats
+        fw_stats: CharacterFwStats | None = character.fw_stats
     except ObjectDoesNotExist:
         fw_stats = None
     if fw_stats:

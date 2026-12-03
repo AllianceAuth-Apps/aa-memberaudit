@@ -60,39 +60,51 @@ exclude = ["**/migrations/**"]
 preview = true
 explicit-preview-rules = true
 select = [
-    "E",      # pycodestyle
-    "W",      # pycodestyle
-    "F",      # pyflakes
-    "I",      # isort
-    "PL",     # pylint
-    "PLR0904", # too-many-public-methods (preview)
-    "PLR0914", # too-many-locals (preview)
-    "PLR0917", # too-many-positional-arguments (preview)
-    "PLR1702", # too-many-nested-blocks (preview)
-    "PLW1514", # unspecified-encoding (preview)
-    "ARG",    # unused-argument
-    "A",      # flake8-builtins
-    "N",      # invalid-name
-    "BLE",    # broad-exception-caught
-    "B",      # flake8-bugbear
-    "RET505", # no-else-return
-    "RET506", # no-else-raise
-    "RET508", # no-else-break
-    "UP031",  # consider-using-f-string
-    "G",      # logging-*-interpolation
-    "D100",   # missing-module-docstring
-    "D101",   # missing-class-docstring
-    "D102",   # missing-function-docstring (methods)
-    "D103",   # missing-function-docstring
-    "DJ",     # flake8-django
-    "PGH004", # blanket-noqa
+    "E",   # pycodestyle
+    "W",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "PL",  # pylint
+    "ARG", # flake8-unused-arguments
+    "A",   # flake8-builtins
+    "N",   # pep8-naming
+    "BLE", # flake8-blind-except
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "RET", # flake8-return
+    "RSE", # flake8-raise
+    "RUF", # ruff-specific rules
+    "S",   # flake8-bandit
+    "SIM", # flake8-simplify
+    "T20", # flake8-print
+    "UP",  # pyupgrade
+    "G",   # flake8-logging-format
+    "D1",  # pydocstyle: missing docstrings
+    "D3",  # pydocstyle: quotes
+    "DJ",  # flake8-django
+    "DTZ", # flake8-datetimez
+    "PERF", # perflint
+    "PGH", # pygrep-hooks
+    "PIE", # flake8-pie
+    # preview rules
+    "PLR0904", # too-many-public-methods
+    "PLR0914", # too-many-locals
+    "PLR0917", # too-many-positional-arguments
+    "PLR1702", # too-many-nested-blocks
+    "PLW1514", # unspecified-encoding
 ]
 ignore = [
+    "D105",    # missing docstring in magic method
+    "D106",    # missing docstring in public nested class
     "N818",    # exception names without Error suffix
+    "PERF203", # try-except-in-loop
+    "PGH003",  # blanket type: ignore (no type checker configured)
     "PLC0415", # import-outside-toplevel
     "PLR0911", # too-many-return-statements
     "PLR0913", # too-many-arguments
-    "PLR2004", # magic-value-comparison
+    "RET504",  # unnecessary assignment before return
+    "RUF012",  # mutable-class-default
+    "SIM108",  # if-else-block-instead-of-if-exp
 ]
 
 [tool.ruff.lint.flake8-builtins]
@@ -121,8 +133,9 @@ django = ["django", "django_webtest", "esi", "eveuniverse"]
 allianceauth = ["allianceauth", "app_utils"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["PLR0914", "PLR0915", "D", "ARG", "N"]
-"testauth/**" = ["D", "PGH004"]
+"**/tests/**" = ["PLR0914", "PLR0915", "PLR2004", "D", "ARG", "N", "S", "T20"]
+"testauth/**" = ["D", "PGH004", "S"]
 "docs/conf.py" = ["A"]
 "memberaudit/views/*.py" = ["ARG001"]
 "memberaudit/managers/*.py" = ["D101"]
+"memberaudit/tools/*.py" = ["T20"]

@@ -59,7 +59,7 @@ class TestDataExport(NoSocketsTestCase):
         with TemporaryDirectory() as tmp_dir_name:
             # given
             contract_item_file = Path(tmp_dir_name) / "memberaudit_contract-item.zip"
-            with contract_item_file.open(mode="w") as _:
+            with contract_item_file.open(mode="w", encoding="utf-8") as _:
                 pass
             mock_default_destination.return_value = Path(tmp_dir_name)
             request = self.factory.get(

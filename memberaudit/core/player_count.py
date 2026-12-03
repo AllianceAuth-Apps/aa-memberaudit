@@ -1,7 +1,5 @@
 """Provide cached access to the current player count of the Eve server."""
 
-from typing import Optional
-
 from django.core.cache import cache
 from esi.exceptions import HTTPError
 
@@ -15,7 +13,7 @@ _CACHE_KEY = "memberaudit-player-count"
 _TIMEOUT = 1 * 60
 
 
-def get() -> Optional[int]:
+def get() -> int | None:
     """Return cached player count from ESI or None if offline."""
     return cache.get_or_set(
         key=_CACHE_KEY, default=_fetch_player_count, timeout=_TIMEOUT
@@ -27,7 +25,7 @@ def clear_cache():
     cache.delete(_CACHE_KEY)
 
 
-def _fetch_player_count() -> Optional[int]:
+def _fetch_player_count() -> int | None:
     try:
         status = esi.client.Status.GetStatus().result(use_etag=False)
     except HTTPError:

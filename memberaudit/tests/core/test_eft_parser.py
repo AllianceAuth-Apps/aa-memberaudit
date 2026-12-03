@@ -164,10 +164,12 @@ class TestEftParser(NoSocketsTestCase):
         # given
         fitting_text = create_fitting_text("fitting_unknown_ship_type.txt")
         # when
-        with self.assertRaises(UnknownShipTypeError):
-            with patch(MODULE_PATH + "._load_eve_types") as m:
-                m.return_value = _EveTypes(), {"Unknown"}
-                create_fitting_from_eft(fitting_text)
+        with (
+            self.assertRaises(UnknownShipTypeError),
+            patch(MODULE_PATH + "._load_eve_types") as m,
+        ):
+            m.return_value = _EveTypes(), {"Unknown"}
+            create_fitting_from_eft(fitting_text)
 
     def test_should_report_unknown_types(self):
         # given

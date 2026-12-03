@@ -430,7 +430,7 @@ class TestDashboardPanel(NoSocketsTestCase):
             character=character_1,
             eve_type=ore_type,
             quantity=4,
-            date=today - dt.timedelta(days=1),
+            date=today.replace(day=1),
         )
         CharacterMiningLedgerEntryFactory(
             character=character_1, eve_type=ore_type, quantity=3, date=today
@@ -514,6 +514,49 @@ class TestDashboardPanel(NoSocketsTestCase):
         # then
         self.assertEqual(context["total_ratted_isk"], 0)
         self.assertEqual(context["total_mined_isk"], 0)
+
+    @override_settings(TIME_ZONE="America/New_York")
+    def test_should_use_eve_time_for_current_month(self):
+        # given
+        user = UserMainBasicAccessFactory()
+        character = CharacterFactory(user=user)
+        ore_type = EveTypeFactory(name="Veldspar")
+        EveMarketPriceFactory(eve_type=ore_type, average_price=100)
+        CharacterMiningLedgerEntryFactory(
+            character=character,
+            eve_type=ore_type,
+            quantity=3,
+            date=dt.date(2026, 12, 1),
+        )
+        CharacterMiningLedgerEntryFactory(
+            character=character,
+            eve_type=ore_type,
+            quantity=2,
+            date=dt.date(2026, 11, 30),
+        )
+        CharacterWalletJournalEntryFactory(
+            character=character,
+            amount=4_000,
+            ref_type="bounty_prizes",
+            date=dt.datetime(2026, 12, 1, 0, 30, tzinfo=dt.timezone.utc),
+        )
+        CharacterWalletJournalEntryFactory(
+            character=character,
+            amount=2_000,
+            ref_type="bounty_prizes",
+            date=dt.datetime(2026, 11, 30, 23, 30, tzinfo=dt.timezone.utc),
+        )
+        request = self.factory.get("/")
+        request.user = user
+        eve_time = dt.datetime(2026, 12, 1, 1, 0, tzinfo=dt.timezone.utc)
+
+        # when
+        with patch(MODULE_PATH + ".now", lambda: eve_time):
+            context = _dashboard_panel(request)
+
+        # then
+        self.assertEqual(context["total_mined_isk"], 300.0)
+        self.assertEqual(context["total_ratted_isk"], 4_000)
 
 
 @patch(MODULE_PATH + ".player_count.get", spec=True)

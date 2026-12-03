@@ -2,8 +2,8 @@
 
 import datetime as dt
 import random
+from collections.abc import Iterable
 from itertools import count
-from typing import Iterable
 
 from typing_extensions import deprecated
 
@@ -377,8 +377,8 @@ def create_character_loyalty_entry(
 @deprecated("Replaced by `CharacterMailFactory`")
 def create_character_mail(
     character: Character,
-    recipients: Iterable[MailEntity] = None,
-    labels: Iterable[CharacterMailLabel] = None,
+    recipients: Iterable[MailEntity] | None = None,
+    labels: Iterable[CharacterMailLabel] | None = None,
     **kwargs,
 ) -> CharacterMail:
     timestamp = kwargs.get("timestamp") or now()
@@ -640,7 +640,7 @@ def create_character_wallet_transaction(
 
 
 @deprecated("Replaced by `ComplianceGroupFactory`")
-def create_compliance_group(states: Iterable[State] = None, **kwargs) -> Group:
+def create_compliance_group(states: Iterable[State] | None = None, **kwargs) -> Group:
     group = create_authgroup(states, internal=True, **kwargs)
     create_compliance_group_designation(group)
     return group

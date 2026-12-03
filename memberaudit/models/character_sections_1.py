@@ -2,8 +2,6 @@
 Character sections models
 """
 
-from typing import Optional
-
 from django.db import models
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
@@ -11,6 +9,10 @@ from eveuniverse.models import EveEntity, EveType
 
 from allianceauth.services.hooks import get_extension_logger
 
+from memberaudit.constants import (
+    BLUEPRINT_COPY_RAW_QUANTITY,
+    BLUEPRINT_ORIGINAL_RAW_QUANTITY,
+)
 from memberaudit.helpers import EveEntityIdsMixin
 from memberaudit.managers.character_sections_1 import (
     CharacterAssetManager,
@@ -402,7 +404,7 @@ class CharacterContract(EveEntityIdsMixin, AddGenericReprMixin, models.Model):
         return self.date_expired < now()
 
     @property
-    def hours_issued_2_completed(self) -> Optional[float]:
+    def hours_issued_2_completed(self) -> float | None:
         """Return amount of hours between issued and completed.
         Or return None if still pending.
         """
@@ -475,12 +477,12 @@ class CharacterContractItem(AddGenericReprMixin, models.Model):
     @property
     def is_blueprint_original(self) -> bool:
         """Return True if item is an original blueprint, else False."""
-        return self.raw_quantity == -1
+        return self.raw_quantity == BLUEPRINT_ORIGINAL_RAW_QUANTITY
 
     @property
     def is_blueprint_copy(self) -> bool:
         """Return True if item is a blueprint copy, else False."""
-        return self.raw_quantity == -2
+        return self.raw_quantity == BLUEPRINT_COPY_RAW_QUANTITY
 
     @property
     def is_blueprint(self) -> bool:

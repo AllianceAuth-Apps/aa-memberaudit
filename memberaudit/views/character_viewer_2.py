@@ -2,7 +2,7 @@
 
 import enum
 from collections import defaultdict
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 import humanize
 
@@ -454,8 +454,8 @@ def _create_skill_set_data_row(
         return group.name_plus if group.is_active else group.name + " [Not active]"
 
     def _compile_failed_skills(
-        skill_set_skills: List[SkillSetSkill], level_name: str
-    ) -> List[str]:
+        skill_set_skills: list[SkillSetSkill], level_name: str
+    ) -> list[str]:
         skills = []
         for obj in skill_set_skills:
             row = {
@@ -474,7 +474,7 @@ def _create_skill_set_data_row(
             rows.append(bootstrap5_badge_html(text))
         return rows
 
-    def _format_failed_skills(skills: List[str]) -> str:
+    def _format_failed_skills(skills: list[str]) -> str:
         return " ".join(skills) if skills else "-"
 
     failed_required_skills = list(skill_check.failed_required_skills_prefetched)
@@ -550,7 +550,7 @@ def character_skill_set_details(
 
 def _calc_skill_set_details_skills(
     character: Character, skill_set: SkillSet
-) -> Tuple[Dict[str, Any], List[str], bool]:
+) -> tuple[dict[str, Any], list[str], bool]:
     try:
         check: CharacterSkillSetCheck = character.skill_set_checks.get(
             skill_set=skill_set
@@ -571,15 +571,15 @@ def _calc_skill_set_details_skills(
         )
     }
 
-    character_skills: Dict[int, Optional[CharacterSkill]] = {
+    character_skills: dict[int, CharacterSkill | None] = {
         obj.eve_type.id: obj
         for obj in character.skills.select_related("eve_type").filter(
             eve_type_id__in=skill_set_skills.keys()
         )
     }
 
-    skills: List[Dict[str, Any]] = []
-    missing_skills: List[str] = []
+    skills: list[dict[str, Any]] = []
+    missing_skills: list[str] = []
     met_all_required = True
     for skill_id, skill in skill_set_skills.items():
         character_skill = character_skills.get(skill_id)
@@ -604,8 +604,8 @@ def _compile_skill_set_details_row(
     character_skill: CharacterSkill,
     skill: SkillSetSkill,
     has_check: bool,
-    failed_required: Set[SkillSetSkill],
-    failed_recommended: Set[SkillSetSkill],
+    failed_required: set[SkillSetSkill],
+    failed_recommended: set[SkillSetSkill],
 ):
 
     if has_check:
@@ -649,8 +649,8 @@ def _compile_skill_set_details_row(
 
 def _calc_skill_set_details_row_result(
     skill: SkillSetSkill,
-    failed_required: Set[SkillSetSkill],
-    failed_recommended: Set[SkillSetSkill],
+    failed_required: set[SkillSetSkill],
+    failed_recommended: set[SkillSetSkill],
 ) -> SkillSetMatchLevel:
     if skill.required_level and skill.recommended_level:
         if skill not in failed_required and skill not in failed_recommended:

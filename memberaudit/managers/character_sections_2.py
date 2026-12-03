@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import ast
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, Dict, List, Set
+from typing import TYPE_CHECKING, Any
 
 from django.db import models, transaction
 from esi.exceptions import HTTPClientError
@@ -45,6 +45,9 @@ if TYPE_CHECKING:
 
 logger = get_extension_logger(__name__)
 
+ESI_MAIL_HEADERS_PAGE_SIZE = 50
+"""Max number of mail headers ESI returns per request."""
+
 
 class CharacterCorporationHistoryManager(GenericUpdateComplexObjMixin, models.Manager):
     def update_or_create_esi(
@@ -59,7 +62,7 @@ class CharacterCorporationHistoryManager(GenericUpdateComplexObjMixin, models.Ma
             force_update=force_update,
         )
 
-    def _fetch_data_from_esi(self, character: Character) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character) -> list[dict]:
         logger.info("%s: Fetching corporation history from ESI", character)
         history = esi.client.Character.GetCharactersCharacterIdCorporationhistory(
             character_id=character.eve_character.character_id,
@@ -67,8 +70,8 @@ class CharacterCorporationHistoryManager(GenericUpdateComplexObjMixin, models.Ma
         return [obj.model_dump() for obj in history]
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character: Character, entry: dict):
             corporation = get_or_create_or_none("corporation_id", entry, EveEntity)
             obj = self.model(
@@ -103,14 +106,14 @@ class CharacterDetailsManager(models.Manager):
             force_update=force_update,
         )
 
-    def _fetch_data_from_esi(self, character: Character) -> Dict[str, Any]:
+    def _fetch_data_from_esi(self, character: Character) -> dict[str, Any]:
         logger.info("%s: Fetching character details from ESI", character)
         details = esi.client.Character.GetCharactersCharacterId(
             character_id=character.eve_character.character_id,
         ).result(use_etag=False)
         return details.model_dump()
 
-    def _update_or_create_objs(self, character: Character, details) -> Set[int]:
+    def _update_or_create_objs(self, character: Character, details) -> set[int]:
         description = details.get("description") or ""
 
         # TODO: remove when fixed
@@ -219,7 +222,7 @@ class CharacterImplantManager(models.Manager):
         )
 
     @fetch_token_for_character("esi-clones.read_implants.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[int]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[int]:
         logger.info("%s: Fetching implants from ESI", character)
         implant_type_ids = esi.client.Clones.GetCharactersCharacterIdImplants(
             character_id=character.eve_character.character_id,
@@ -227,7 +230,7 @@ class CharacterImplantManager(models.Manager):
         ).result(use_etag=False)
         return implant_type_ids
 
-    def _update_or_create_objs(self, character: Character, implant_type_ids: List[int]):
+    def _update_or_create_objs(self, character: Character, implant_type_ids: list[int]):
         if not implant_type_ids:
             self.filter(character=character).delete()
             logger.info("%s: Character has no implants", character)
@@ -432,7 +435,7 @@ class CharacterLoyaltyEntryManager(GenericUpdateSimpleObjMixin, models.Manager):
         )
 
     @fetch_token_for_character("esi-characters.read_loyalty.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[dict]:
         logger.info("%s: Fetching loyalty entries from ESI", character)
         loyalty_entries = esi.client.Loyalty.GetCharactersCharacterIdLoyaltyPoints(
             character_id=character.eve_character.character_id,
@@ -441,8 +444,8 @@ class CharacterLoyaltyEntryManager(GenericUpdateSimpleObjMixin, models.Manager):
         return [obj.model_dump() for obj in loyalty_entries]
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character, key, value):
             obj = self.model(
                 character=character,
@@ -493,10 +496,13 @@ class CharacterMailManager(models.Manager):
 
             mail_headers = [obj.model_dump() for obj in headers]
             mail_headers_all += mail_headers
-            if len(mail_headers) < 50 or len(mail_headers_all) >= MEMBERAUDIT_MAX_MAILS:
+            if (
+                len(mail_headers) < ESI_MAIL_HEADERS_PAGE_SIZE
+                or len(mail_headers_all) >= MEMBERAUDIT_MAX_MAILS
+            ):
                 break
 
-            last_mail_id = min((mail["mail_id"] for mail in mail_headers))
+            last_mail_id = min(mail["mail_id"] for mail in mail_headers)
             page += 1
 
         cutoff_datetime = data_retention_cutoff()
@@ -645,7 +651,7 @@ class CharacterMailManager(models.Manager):
                 )
 
     def _update_labels_of_mail(
-        self, character: Character, mail, label_ids: List[int], labels: list
+        self, character: Character, mail, label_ids: list[int], labels: list
     ) -> None:
         """Update the labels of a mail object from a dict."""
         mail.labels.clear()
@@ -739,7 +745,7 @@ class CharacterMailManager(models.Manager):
 
 
 class CharacterMailLabelManager(models.Manager):
-    def get_all_labels(self) -> Dict[int, Any]:
+    def get_all_labels(self) -> dict[int, Any]:
         """Return all label objects as dict by label_id."""
         label_pks = self.values_list("pk", flat=True)
         return {label.label_id: label for label in self.in_bulk(label_pks).values()}
@@ -759,7 +765,7 @@ class CharacterMailLabelManager(models.Manager):
     @fetch_token_for_character("esi-mail.read_mail.v1")
     def _fetch_data_from_esi(
         self, character: Character, token: Token
-    ) -> Dict[int, dict]:
+    ) -> dict[int, dict]:
         from memberaudit.models import CharacterMailUnreadCount
 
         logger.info("%s: Fetching mail labels from ESI", character)

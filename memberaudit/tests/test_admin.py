@@ -41,7 +41,7 @@ from memberaudit.tests.testdata.factories_2 import (
 ADMIN_PATH = "memberaudit.admin"
 
 
-class MockRequest(object):
+class MockRequest:
     def __init__(self, user=None, post=None):
         self.user = user
         self.POST = post

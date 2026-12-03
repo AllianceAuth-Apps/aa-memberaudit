@@ -1,8 +1,9 @@
 """Define admin site for Member Audit."""
 
+import contextlib
 import datetime as dt
 import functools
-from typing import Any, List, Optional
+from typing import Any
 
 from humanize.time import naturaldelta, naturaltime
 from typing_extensions import override
@@ -87,13 +88,12 @@ class ComplianceGroupDesignationForm(forms.ModelForm):
         fields = ("group",)
 
     def __init__(self, *args, **kwargs):
+        """Limit group choices to internal groups not yet designated."""
         super().__init__(*args, **kwargs)
-        try:
+        with contextlib.suppress(KeyError):
             self.fields["group"].queryset = Group.objects.filter(
                 authgroup__internal=True, compliancegroupdesignation__isnull=True
             ).order_by("name")
-        except KeyError:
-            pass
 
 
 @admin.register(ComplianceGroupDesignation)
@@ -166,14 +166,10 @@ class EveUniverseEntityModelAdmin(admin.ModelAdmin):
 class EveShipTypeAdmin(EveUniverseEntityModelAdmin):
     """Admin for ship types."""
 
-    pass
-
 
 @admin.register(EveSkillType)
 class EveSkillTypeAdmin(EveUniverseEntityModelAdmin):
     """Admin for skill types."""
-
-    pass
 
 
 class CharacterUpdateStatusAdminInline(admin.TabularInline):
@@ -253,9 +249,10 @@ class CharacterUpdateStatusListFilter(admin.SimpleListFilter):
     @override
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
-        counts = []
-        for status in Character.TotalUpdateStatus:
-            counts.append((status, qs.filter(total_update_status=status.value).count()))
+        counts = [
+            (status, qs.filter(total_update_status=status.value).count())
+            for status in Character.TotalUpdateStatus
+        ]
         result = tuple(
             (
                 (status.value, status.label.title() + f" ({count:,})")
@@ -280,6 +277,7 @@ class CharacterStateListFilter(admin.SimpleListFilter):
     _NO_MAIN_KEY = "_NO_MAIN"
 
     def __init__(self, *args, **kwargs) -> None:
+        """Load state names ordered by priority."""
         self._states = State.objects.order_by("-priority").values_list(
             "name", flat=True
         )
@@ -288,16 +286,15 @@ class CharacterStateListFilter(admin.SimpleListFilter):
     @override
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
-        counts = []
-        for name in self._states:
-            counts.append(
-                (
-                    name,
-                    qs.filter(
-                        eve_character__character_ownership__user__profile__state__name=name
-                    ).count(),
-                )
+        counts = [
+            (
+                name,
+                qs.filter(
+                    eve_character__character_ownership__user__profile__state__name=name
+                ).count(),
             )
+            for name in self._states
+        ]
         result = [(name, name + f" ({count:,})") for name, count in counts]
         count_no_main = qs.filter(
             eve_character__character_ownership__isnull=True
@@ -422,7 +419,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         which can be updated through single task.
         """
         actions: dict = super().get_actions(request)
-        sections = sorted(list(Character.UpdateSection.enabled_sections()))
+        sections = sorted(Character.UpdateSection.enabled_sections())
         for section in sections:
             action_name = f"update_section_{section}"
             func = functools.partial(generic_action_update_section, section=section)
@@ -454,7 +451,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__main_character",
         description=_("main"),
     )
-    def _main(self, obj: Character) -> Optional[str]:
+    def _main(self, obj: Character) -> str | None:
         try:
             name = obj.main_character.character_name
         except AttributeError:
@@ -465,7 +462,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__state__name",
         description=_("state"),
     )
-    def _state(self, obj: Character) -> Optional[str]:
+    def _state(self, obj: Character) -> str | None:
         try:
             return str(obj.user.profile.state)
         except AttributeError:
@@ -475,7 +472,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__main_character__corporation_name",
         description=_("organization"),
     )
-    def _organization(self, obj: Character) -> Optional[str]:
+    def _organization(self, obj: Character) -> str | None:
         if not obj.main_character:
             return None
         result = obj.main_character.corporation_name
@@ -831,7 +828,7 @@ class SkillSetAdmin(AddDeleteObjects, admin.ModelAdmin):
             skills.append(f"{skill_name} {required_level} {recommended_level}")
         return skills
 
-    def _groups(self, obj) -> Optional[List[str]]:
+    def _groups(self, obj) -> list[str] | None:
         groups = [f"{group.name}" for group in obj.groups_ordered]
         return groups if groups else None
 

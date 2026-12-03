@@ -40,7 +40,7 @@ class TestStoreCharacterData(NoSocketsTestCase):
         # then
         self.assertTrue(result.exists())
 
-        with result.open("r") as file:
+        with result.open("r", encoding="utf-8") as file:
             data_2 = json.load(file)
 
         self.assertEqual(data, data_2)

@@ -1,9 +1,12 @@
 """Parser for fitting in EFT Format"""
 
+from __future__ import annotations
+
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from http import HTTPStatus
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any
 
 from esi.exceptions import HTTPClientError
 from eveuniverse.models import EveEntity, EveType
@@ -36,9 +39,9 @@ class MissingSectionsError(EftParserError):
 class _EveTypes:
     """Container with EveType objects to enable quick name to object resolution."""
 
-    objs_by_name: Dict[str, EveType] = field(default_factory=dict)
+    objs_by_name: dict[str, EveType] = field(default_factory=dict)
 
-    def from_name(self, type_name: Optional[str]) -> Optional[EveType]:
+    def from_name(self, type_name: str | None) -> EveType | None:
         """Resolve given type name into EveType object.
 
         Returns ``None`` if it can not be resolved.
@@ -48,9 +51,7 @@ class _EveTypes:
         return self.objs_by_name.get(str(type_name))
 
     @classmethod
-    def create_from_names(
-        cls, type_names: Iterable[str]
-    ) -> Tuple["_EveTypes", Set[str]]:
+    def create_from_names(cls, type_names: Iterable[str]) -> tuple[_EveTypes, set[str]]:
         """Create new object from list of type names.
 
         Will try to fetch types from DB first and load missing types from ESI.
@@ -74,7 +75,7 @@ class _EveTypes:
         return cls(eve_types), missing_type_names_2
 
     @classmethod
-    def _fetch_types_from_db(cls, type_names: Iterable[str]) -> Dict[str, EveType]:
+    def _fetch_types_from_db(cls, type_names: Iterable[str]) -> dict[str, EveType]:
         eve_types_query = (
             EveType.objects.select_related("eve_group")
             .prefetch_related("dogma_effects")
@@ -89,10 +90,10 @@ class _EveTypes:
     @classmethod
     def _fetch_missing_types_from_esi(
         cls,
-        missing_type_names: Set[str],
-    ) -> Tuple[Dict[str, EveType], Set[str]]:
+        missing_type_names: set[str],
+    ) -> tuple[dict[str, EveType], set[str]]:
         def type_names_str(type_names: Iterable) -> str:
-            return ", ".join(sorted(list(type_names)))
+            return ", ".join(sorted(type_names))
 
         logger.info(
             "EFT parser: trying to fetch unknown types from ESI: %s",
@@ -113,7 +114,7 @@ class _EveTypes:
         return eve_types, missing_type_names_2
 
     @staticmethod
-    def _fetch_types_from_esi(entity_ids) -> Dict[str, EveType]:
+    def _fetch_types_from_esi(entity_ids) -> dict[str, EveType]:
         eve_types = {}
         for entity_id in entity_ids:
             try:
@@ -166,13 +167,13 @@ class _EftSlotType(Enum):
 class _EftTextItem:
     """Text item of an EFT fitting used for parsing."""
 
-    item_type: Optional[str] = None
-    charge_type: Optional[str] = None
-    quantity: Optional[int] = None
+    item_type: str | None = None
+    charge_type: str | None = None
+    quantity: int | None = None
     is_offline: bool = False
     slot_type: _EftSlotType = _EftSlotType.NONE
 
-    def type_names(self) -> Set[str]:
+    def type_names(self) -> set[str]:
         """Return types used in the item."""
         types = set()
         if self.item_type:
@@ -182,7 +183,7 @@ class _EftTextItem:
         return types
 
     @classmethod
-    def create_from_line(cls, line: str) -> "_EftTextItem":
+    def create_from_line(cls, line: str) -> _EftTextItem:
         """Create new object from text line."""
         empty_line_parsed = line.strip("[]").lower()
         if "empty " in empty_line_parsed:
@@ -220,9 +221,9 @@ class _EftTextItem:
 class _EftTextSection:
     """Text section of an EFT fitting used for parsing."""
 
-    items: List[_EftTextItem] = field(default_factory=list)
+    items: list[_EftTextItem] = field(default_factory=list)
 
-    def type_names(self) -> Set[str]:
+    def type_names(self) -> set[str]:
         """Return types used in the section."""
         types = set()
         for item in self.items:
@@ -230,7 +231,7 @@ class _EftTextSection:
         return types
 
     @classmethod
-    def create_from_lines(cls, lines: Iterable[str]) -> "_EftTextSection":
+    def create_from_lines(cls, lines: Iterable[str]) -> _EftTextSection:
         """Create new object from lines."""
         items = [_EftTextItem.create_from_line(line) for line in lines]
         return cls(items=items)
@@ -240,9 +241,9 @@ class _EftTextSection:
 class _EftItem:
     """Item of an EFT fitting used for parsing."""
 
-    item_type: Optional[EveType] = None
-    charge_type: Optional[EveType] = None
-    quantity: Optional[int] = None
+    item_type: EveType | None = None
+    charge_type: EveType | None = None
+    quantity: int | None = None
     is_offline: bool = False
     slot_type: _EftSlotType = _EftSlotType.NONE
 
@@ -347,12 +348,12 @@ class _EftItem:
         }
         return EveDogmaEffectId.SUB_SYSTEM in effect_ids
 
-    def _item_category_id(self) -> Optional[int]:
+    def _item_category_id(self) -> int | None:
         if self.is_empty:
             return None
         return self.item_type.eve_group.eve_category_id
 
-    def _item_group_id(self) -> Optional[int]:
+    def _item_group_id(self) -> int | None:
         if self.is_empty:
             return None
         return self.item_type.eve_group_id
@@ -360,7 +361,7 @@ class _EftItem:
     @classmethod
     def create_from_text_item(
         cls, text_item: _EftTextItem, eve_types: _EveTypes
-    ) -> "_EftItem":
+    ) -> _EftItem:
         """Create new item from text."""
         return cls(
             item_type=eve_types.from_name(text_item.item_type),
@@ -400,15 +401,15 @@ class _EftSection:
                 self.RIG_SLOTS,
             }
 
-    items: List[_EftItem] = field(default_factory=list)
+    items: list[_EftItem] = field(default_factory=list)
     category: Category = Category.UNKNOWN
 
     @property
     def is_slots(self) -> bool:
         """Return True if this any item has slots."""
-        return any((item.is_slot for item in self.items))
+        return any(item.is_slot for item in self.items)
 
-    def _matched_categories(self) -> Set["_EftSection.Category"]:
+    def _matched_categories(self) -> set[_EftSection.Category]:
         """Return all categories that at least one item in this section matches."""
         predicates = [
             (_EftItem.is_booster, self.Category.BOOSTERS),
@@ -427,7 +428,7 @@ class _EftSection:
             if any(predicate(item) for item in self.items)
         }
 
-    def guess_category(self) -> Optional["_EftSection.Category"]:
+    def guess_category(self) -> _EftSection.Category | None:
         """Try to guess the category of this section based on it's items.
 
         Returns ``None`` if the guess fails or the items indicate more than
@@ -446,7 +447,7 @@ class _EftSection:
         """
         return len(self._matched_categories()) > 1
 
-    def to_modules(self) -> List[Module]:
+    def to_modules(self) -> list[Module]:
         """Convert eft items into fitting modules.
 
         Types from modules that can not be resolved will result in an empty slot.
@@ -462,7 +463,7 @@ class _EftSection:
                 objs.append(Module(**params))
         return objs
 
-    def to_items(self) -> List[Item]:
+    def to_items(self) -> list[Item]:
         """Convert eft items into fitting items.
 
         Items with an unresolved type are dropped.
@@ -471,7 +472,7 @@ class _EftSection:
         for item in self.items:
             if item.is_empty:
                 continue
-            params: Dict[str, Any] = {"item_type": item.item_type}
+            params: dict[str, Any] = {"item_type": item.item_type}
             if item.quantity:
                 params["quantity"] = item.quantity
             objs.append(Item(**params))
@@ -480,7 +481,7 @@ class _EftSection:
     @classmethod
     def create_from_eft_text_section(
         cls, text_section: _EftTextSection, eve_types: _EveTypes
-    ) -> "_EftSection":
+    ) -> _EftSection:
         """Create new object from an EFT text section."""
         items = [
             _EftItem.create_from_text_item(item, eve_types)
@@ -489,7 +490,7 @@ class _EftSection:
         return cls(items=items)
 
 
-def create_fitting_from_eft(eft_text: str) -> Tuple[Fitting, List[str]]:
+def create_fitting_from_eft(eft_text: str) -> tuple[Fitting, list[str]]:
     """Create new object from fitting in EFT format."""
     lines = _text_to_lines(eft_text)
     text_sections = _lines_to_text_sections(lines)
@@ -511,7 +512,7 @@ def create_fitting_from_eft(eft_text: str) -> Tuple[Fitting, List[str]]:
     return fitting, errors
 
 
-def _text_to_lines(eft_text: str) -> List[str]:
+def _text_to_lines(eft_text: str) -> list[str]:
     """Convert text into lines."""
     lines = eft_text.strip().splitlines()
     if not lines:
@@ -519,7 +520,7 @@ def _text_to_lines(eft_text: str) -> List[str]:
     return lines
 
 
-def _lines_to_text_sections(lines: List[str]) -> List[List[str]]:
+def _lines_to_text_sections(lines: list[str]) -> list[list[str]]:
     """Split lines into text sections."""
     text_sections = []
     section_lines = []
@@ -534,7 +535,7 @@ def _lines_to_text_sections(lines: List[str]) -> List[List[str]]:
     return text_sections
 
 
-def _parse_title(lines: List[str]) -> Tuple[str, str]:
+def _parse_title(lines: list[str]) -> tuple[str, str]:
     """Try to parse title from lines."""
     if not lines:
         raise MissingSectionsError("Text is empty")
@@ -546,8 +547,8 @@ def _parse_title(lines: List[str]) -> Tuple[str, str]:
 
 
 def _load_eve_types(
-    ship_type_name: str, sections: List[_EftTextSection]
-) -> Tuple["_EveTypes", Set[str]]:
+    ship_type_name: str, sections: list[_EftTextSection]
+) -> tuple[_EveTypes, set[str]]:
     """Load all EveType objects used in this fitting."""
     type_names = {ship_type_name}
     for section in sections:
@@ -555,7 +556,7 @@ def _load_eve_types(
     return _EveTypes.create_from_names(type_names)
 
 
-def _try_to_identify_sections(sections: List[_EftSection]) -> List[_EftSection]:
+def _try_to_identify_sections(sections: list[_EftSection]) -> list[_EftSection]:
     """Identify sections if possible."""
     for section in sections:
         category = section.guess_category()
@@ -576,7 +577,7 @@ def _try_to_identify_sections(sections: List[_EftSection]) -> List[_EftSection]:
 
 
 def _create_fitting_from_sections(
-    fitting_name: str, ship_type: EveType, sections: List[_EftSection]
+    fitting_name: str, ship_type: EveType, sections: list[_EftSection]
 ) -> Fitting:
     """Create fitting object from input."""
     params = {"name": fitting_name, "ship_type": ship_type}
@@ -604,9 +605,9 @@ def _create_fitting_from_sections(
     return Fitting(**params)
 
 
-def _unknown_types_to_errors(unknown_types: Set[str]) -> List[str]:
+def _unknown_types_to_errors(unknown_types: set[str]) -> list[str]:
     errors = []
     if unknown_types:
-        names = ", ".join(sorted(list(unknown_types)))
+        names = ", ".join(sorted(unknown_types))
         errors.append(f"Ignored modules/items with unknown types: {names}")
     return errors

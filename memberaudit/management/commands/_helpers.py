@@ -1,7 +1,7 @@
 """Helpers for commands."""
 
 from enum import Enum
-from typing import Any, Dict, List, Tuple, Union
+from typing import Any
 
 from django.core.management.base import OutputWrapper
 
@@ -29,12 +29,12 @@ class Table:
             raise NotImplementedError("Invalid alignment")
 
     def __init__(self, default_alignment="left") -> None:
-        self._rows: List[Tuple[str, ...]] = []
-        self._column_width: Tuple[int, ...] = tuple()
-        self._alignment: List[Table.Alignment] = []
+        self._rows: list[tuple[str, ...]] = []
+        self._column_widths: tuple[int, ...] = ()
+        self._alignment: list[Table.Alignment] = []
         self._default_alignment = self.Alignment(default_alignment)
 
-    def set_data(self, data: List[Dict[str, Any]]):
+    def set_data(self, data: list[dict[str, Any]]):
         """Set data of this table."""
         self._rows = self._convert_to_table(data)
         self._column_widths = self._calculate_column_width()
@@ -45,8 +45,8 @@ class Table:
         """Return number of columns."""
         return len(self._rows[0])
 
-    def _convert_to_table(self, data: List[dict]) -> List[Tuple[str, ...]]:
-        table = [tuple(self._format_head(v) for v in data[0].keys())]
+    def _convert_to_table(self, data: list[dict]) -> list[tuple[str, ...]]:
+        table = [tuple(self._format_head(v) for v in data[0])]
         table += [tuple(self._format_value(v) for v in o.values()) for o in data]
         return table
 
@@ -65,7 +65,7 @@ class Table:
 
         return str(value)
 
-    def _calculate_column_width(self) -> Tuple[int, ...]:
+    def _calculate_column_width(self) -> tuple[int, ...]:
         widths = [[] for _ in self._rows[0]]
         for row in self._rows:
             for col_num, column in enumerate(row):
@@ -77,7 +77,7 @@ class Table:
     def _reset_alignment(self):
         self._alignment = [self._default_alignment for _ in range(self.columns_count)]
 
-    def set_alignment(self, column: int, alignment: Union[Alignment, str]):
+    def set_alignment(self, column: int, alignment: Alignment | str):
         """Set alignment for a column."""
         self._alignment[column] = self.Alignment(alignment)
 

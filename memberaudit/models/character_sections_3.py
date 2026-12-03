@@ -1,7 +1,6 @@
 """Character sections models."""
 
 import datetime as dt
-from typing import Optional
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
@@ -493,7 +492,7 @@ class CharacterSkillqueueEntry(AddGenericReprMixin, models.Model):
             return False
         return self.completion_percent() == 1
 
-    def remaining_duration(self) -> Optional[dt.timedelta]:
+    def remaining_duration(self) -> dt.timedelta | None:
         """Return remaining duration to train a skill."""
         if not self.start_date or not self.finish_date:
             return None
@@ -510,7 +509,7 @@ class CharacterSkillqueueEntry(AddGenericReprMixin, models.Model):
         name += f" ({completion:.0f}%)"
         return name
 
-    def total_duration(self) -> Optional[dt.timedelta]:
+    def total_duration(self) -> dt.timedelta | None:
         """Return duration from start to finish for training a skill."""
         if not self.start_date or not self.finish_date:
             return None

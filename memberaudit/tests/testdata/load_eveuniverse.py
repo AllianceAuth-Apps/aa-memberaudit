@@ -10,7 +10,7 @@ from memberaudit.tests.testdata import eveuniverse_test_data_filename
 
 
 def _load_eveuniverse_from_file():
-    with open(eveuniverse_test_data_filename(), "r", encoding="utf-8") as f:
+    with open(eveuniverse_test_data_filename(), encoding="utf-8") as f:
         data = json.load(f)
 
     return data

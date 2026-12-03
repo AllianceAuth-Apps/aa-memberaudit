@@ -1,11 +1,12 @@
 """Eve Online skill plans."""
 
 from dataclasses import dataclass
-from typing import List, Tuple
 
 from eveuniverse.models import EveType
 
 from memberaudit.core.skills import Skill, compress_skills
+
+MAX_SKILL_LEVEL = 5
 
 
 class SkillPlanError(Exception):
@@ -21,12 +22,12 @@ class SkillPlan:
     """A skill plan."""
 
     name: str
-    skills: List[Skill]
+    skills: list[Skill]
 
     @classmethod
     def create_from_plain_text(
         cls, name: str, text: str
-    ) -> Tuple["SkillPlan", List[str]]:
+    ) -> tuple["SkillPlan", list[str]]:
         """Create new object from a skill plan in plain text format.
 
         Can understand Skill names with levels in roman and arabic numbers.
@@ -56,7 +57,7 @@ class SkillPlan:
             if skill_level is None:
                 issues.append(f"Could not identify skill level. Ignored line: {line}")
                 continue
-            if skill_level < 1 or skill_level > 5:
+            if skill_level < 1 or skill_level > MAX_SKILL_LEVEL:
                 issues.append(f"Invalid skill level. Ignored line: {line}")
                 continue
             skill_name = " ".join(words)

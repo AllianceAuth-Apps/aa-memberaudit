@@ -105,7 +105,7 @@ class BaseMetaFactory(Generic[T], factory.base.FactoryMetaClass):
 def create_fitting_text(file_name: str) -> str:
     testdata_folder = Path(__file__).parent / "fittings"
     fitting_file = testdata_folder / file_name
-    with fitting_file.open("r") as file:
+    with fitting_file.open("r", encoding="utf-8") as file:
         return file.read()
 
 

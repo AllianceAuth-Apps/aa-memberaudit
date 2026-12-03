@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Set
+from typing import TYPE_CHECKING
 
 from django.db import models, transaction
 from django.db.models import ExpressionWrapper, F
@@ -273,7 +273,7 @@ class CharacterPlanetManager(GenericUpdateComplexObjMixin, models.Manager):
         )
 
     @fetch_token_for_character("esi-planets.manage_planets.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[dict]:
         logger.info("%s: Fetching planets from ESI", character)
         planets_data = esi.client.Planetary_Interaction.GetCharactersCharacterIdPlanets(
             character_id=character.eve_character.character_id,
@@ -282,8 +282,8 @@ class CharacterPlanetManager(GenericUpdateComplexObjMixin, models.Manager):
         return [obj.model_dump() for obj in planets_data]
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character: Character, entry: dict):
             eve_planet = EvePlanet.objects.get_or_create_esi(id=entry["planet_id"])[0]
             obj = self.model(
@@ -374,7 +374,7 @@ class CharacterSkillqueueEntryManagerBase(models.Manager):
         )
 
     @fetch_token_for_character("esi-skills.read_skillqueue.v1")
-    def _fetch_data_from_esi(self, character: Character, token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token) -> list[dict]:
         logger.info("%s: Fetching skill queue from ESI", character)
         skillqueue = esi.client.Skills.GetCharactersCharacterIdSkillqueue(
             character_id=character.eve_character.character_id,
@@ -382,11 +382,11 @@ class CharacterSkillqueueEntryManagerBase(models.Manager):
         ).result(use_etag=False)
         return [obj.model_dump() for obj in skillqueue]
 
-    def _update_or_create_objs(self, character: Character, skillqueue: List[dict]):
+    def _update_or_create_objs(self, character: Character, skillqueue: list[dict]):
         entries = self._compile_objs(character, skillqueue)
         self._write_objs(character, entries)
 
-    def _compile_objs(self, character: Character, skillqueue: List[dict]):
+    def _compile_objs(self, character: Character, skillqueue: list[dict]):
         if not skillqueue:
             return []
 
@@ -408,7 +408,7 @@ class CharacterSkillqueueEntryManagerBase(models.Manager):
 
     @transaction.atomic()
     def _write_objs(
-        self, character: Character, entries: List[CharacterSkillqueueEntry]
+        self, character: Character, entries: list[CharacterSkillqueueEntry]
     ):
         self.filter(character=character).delete()
         if not entries:
@@ -642,7 +642,7 @@ class CharacterStandingManager(GenericUpdateSimpleObjMixin, models.Manager):
         )
 
     @fetch_token_for_character("esi-characters.read_standings.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[dict]:
         logger.info("%s: Fetching character standings from ESI", character)
         standings = esi.client.Character.GetCharactersCharacterIdStandings(
             character_id=character.eve_character.character_id,
@@ -651,8 +651,8 @@ class CharacterStandingManager(GenericUpdateSimpleObjMixin, models.Manager):
         return [obj.model_dump() for obj in standings]
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character, key, value):
             obj = self.model(
                 character=character,
@@ -685,7 +685,7 @@ class CharacterTitleManager(GenericUpdateSimpleObjMixin, models.Manager):
         )
 
     @fetch_token_for_character("esi-characters.read_titles.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[dict]:
         """Fetch character title from ESI."""
 
         logger.info("%s: Fetching titles from ESI", character)
@@ -708,8 +708,8 @@ class CharacterTitleManager(GenericUpdateSimpleObjMixin, models.Manager):
         return titles_data
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character, key, value):
             obj = self.model(character=character, title_id=key, name=value)
             return obj
@@ -848,7 +848,7 @@ class CharacterWalletTransactionManager(models.Manager):
     @fetch_token_for_character("esi-universe.read_structures.v1")
     def _update_or_create_objs(
         self, character: Character, token: Token, transactions
-    ) -> Set[int]:
+    ) -> set[int]:
         from memberaudit.models import Location
 
         cutoff_datetime = data_retention_cutoff()
@@ -873,7 +873,7 @@ class CharacterWalletTransactionManager(models.Manager):
     @transaction.atomic()
     def _bulk_update_or_create(
         self, character: Character, transaction_list
-    ) -> Set[int]:
+    ) -> set[int]:
         from memberaudit.models import Location
 
         incoming_ids = set(transaction_list.keys())

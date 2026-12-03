@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Sequence, Set
+from collections.abc import Callable, Iterable, Sequence
+from typing import TYPE_CHECKING, Any
 
 from allianceauth.services.hooks import get_extension_logger
 
@@ -26,13 +27,13 @@ class GenericUpdateSimpleObjMixin:
     def _update_or_create_objs_generic(
         self,
         character: Character,
-        esi_data: List[Dict[str, Any]],
+        esi_data: list[dict[str, Any]],
         *,
         esi_fields: Sequence[str],
         model_fields: Sequence[str],
         make_obj_from_esi_entry: Callable,
         return_new_eve_entities: bool = False,
-    ) -> Set[int]:
+    ) -> set[int]:
         """Update or create objs from esi data.
 
         Optionally returns EveEntity IDs from new objs,
@@ -71,7 +72,7 @@ class GenericUpdateSimpleObjMixin:
         current_entries: dict,
         incoming_entries: dict,
         make_obj_from_esi_entry: Callable,
-    ) -> Set[int]:
+    ) -> set[int]:
         """Create new objects. Returns keys from new objects."""
         new_entries = {
             entity_id: standing
@@ -163,13 +164,13 @@ class GenericUpdateComplexObjMixin:
     def _update_or_create_objs_generic(
         self,
         character: Character,
-        esi_data: List[Dict[str, Any]],
+        esi_data: list[dict[str, Any]],
         *,
         model_key_field: str,
         fields_for_update: Iterable[str],
         make_obj_from_esi_entry: Callable,
         return_new_eve_entities: bool = False,
-    ) -> Set[int]:
+    ) -> set[int]:
         """Update or create objs from esi data."""
         if not esi_data:
             self.filter(character=character).delete()
@@ -206,7 +207,7 @@ class GenericUpdateComplexObjMixin:
         current_objs: dict,
         incoming_objs: dict,
         return_new_eve_entities: bool,
-    ) -> Set[int]:
+    ) -> set[int]:
         new_objs = [
             obj for key, obj in incoming_objs.items() if key not in current_objs
         ]
@@ -231,7 +232,7 @@ class GenericUpdateComplexObjMixin:
         character: Character,
         current_objs: dict,
         incoming_objs: dict,
-        fields_for_update: List[str],
+        fields_for_update: list[str],
     ) -> None:
         modified_objs = []
         for key, incoming_obj in incoming_objs.items():
