@@ -13,7 +13,7 @@ If you are on Windows or Linux you can use the [AA guide for setting up a dev en
 
 ## Coding style
 
-Our project follow the same coding style as the Django project: [Django Coding Style](https://docs.djangoproject.com/en/4.2/internals/contributing/writing-code/coding-style/). We use [ruff](https://docs.astral.sh/ruff/) for formatting and linting, which runs as part of our [pre-commit](https://pre-commit.com/) checks. The ruff configuration is in `pyproject.toml`.
+Our project follow the same coding style as the Django project: [Django Coding Style](https://docs.djangoproject.com/en/stable/internals/contributing/writing-code/coding-style/). We use [ruff](https://docs.astral.sh/ruff/) for formatting and linting, which runs as part of our [pre-commit](https://pre-commit.com/) checks. The ruff configuration is in `pyproject.toml`.
 
 ## Branching
 
