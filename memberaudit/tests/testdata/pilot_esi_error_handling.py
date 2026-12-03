@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa: E402
 """
 This is a standalone scripts that creates invalid structure ids
 in order to test the ESI error rate limit handling for structures

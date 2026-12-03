@@ -1,7 +1,5 @@
 """Managers for character section models (3/3)."""
 
-# pylint: disable=missing-class-docstring,not-callable
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Set
@@ -164,7 +162,7 @@ class CharacterRoleManager(models.Manager):
     def _update_or_create_objs(self, character: Character, roles_data: dict):
         from memberaudit.models import CharacterRole
 
-        Role = CharacterRole.Role
+        Role = CharacterRole.Role  # noqa: N806
         roles_map = {
             "Account_Take_1": Role.ACCOUNT_TAKE_1,
             "Account_Take_2": Role.ACCOUNT_TAKE_2,
@@ -219,9 +217,9 @@ class CharacterRoleManager(models.Manager):
             "Starbase_Defense_Operator": Role.STARBASE_DEFENSE_OPERATOR,
             "Starbase_Fuel_Technician": Role.STARBASE_FUEL_TECHNICIAN,
             "Station_Manager": Role.STATION_MANAGER,
-            "Trader": Role.TRADER,  #
+            "Trader": Role.TRADER,
         }
-        Location = CharacterRole.Location
+        Location = CharacterRole.Location  # noqa: N806
         location_map = {
             "roles": Location.UNIVERSAL,
             "roles_at_base": Location.BASE,

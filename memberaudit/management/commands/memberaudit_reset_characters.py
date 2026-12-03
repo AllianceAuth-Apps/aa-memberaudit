@@ -1,6 +1,7 @@
 """Delete all character section data."""
 
 from tqdm import tqdm
+from typing_extensions import override
 
 from django.core.management.base import BaseCommand
 
@@ -16,8 +17,11 @@ logger = get_extension_logger(__name__)
 
 
 class Command(BaseCommand):
+    """Delete all character section data."""
+
     help = str(__doc__)
 
+    @override
     def add_arguments(self, parser):
         parser.add_argument(
             "--reload",
@@ -39,6 +43,7 @@ class Command(BaseCommand):
             help="Do NOT prompt the user for input of any kind.",
         )
 
+    @override
     def handle(self, *args, **options):
         if options["all"]:
             characters_query = Character.objects.all()

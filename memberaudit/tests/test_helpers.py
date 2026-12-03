@@ -112,7 +112,7 @@ class TestArabicNumberToRoman(NoSocketsTestCase):
             (-1, "-"),
             ("wrong", "-"),
         ]
-        for input, expected_result in cases:
-            with self.subTest(input=input):
+        for number, expected_result in cases:
+            with self.subTest(number=number):
                 # when/then
-                self.assertEqual(arabic_number_to_roman(input), expected_result)
+                self.assertEqual(arabic_number_to_roman(number), expected_result)

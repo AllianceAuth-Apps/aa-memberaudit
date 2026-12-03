@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa: E402
 """This is a standalone scripts shows which models have permissions."""
 
 import inspect

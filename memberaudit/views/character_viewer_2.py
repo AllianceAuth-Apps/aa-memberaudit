@@ -1,7 +1,5 @@
 """Character viewer views (2/2)."""
 
-# pylint: disable=unused-argument
-
 import enum
 from collections import defaultdict
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -444,7 +442,6 @@ def _create_skill_set_data_row(
     skill_set: SkillSet,
     skill_check: CharacterSkillSetCheck,
 ):
-    # pylint: disable=too-many-locals
 
     def _skill_set_name_html(skill_set: SkillSet):
         url = skill_set.icon_url(ICON_SIZE_64)
@@ -554,7 +551,6 @@ def character_skill_set_details(
 def _calc_skill_set_details_skills(
     character: Character, skill_set: SkillSet
 ) -> Tuple[Dict[str, Any], List[str], bool]:
-    # pylint: disable=too-many-locals
     try:
         check: CharacterSkillSetCheck = character.skill_set_checks.get(
             skill_set=skill_set
@@ -599,7 +595,7 @@ def _calc_skill_set_details_skills(
             missing_skills.append(skill.maximum_skill_str)
             met_all_required = False
 
-    skills.sort(key=lambda k: (k["name"].lower()))
+    skills.sort(key=lambda k: k["name"].lower())
 
     return skills, missing_skills, met_all_required
 

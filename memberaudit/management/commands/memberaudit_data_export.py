@@ -1,4 +1,8 @@
+"""Export data into a CSV file."""
+
 from pathlib import Path
+
+from typing_extensions import override
 
 from django.core.management.base import BaseCommand
 
@@ -10,8 +14,11 @@ logger = get_extension_logger(__name__)
 
 
 class Command(BaseCommand):
+    """Export data into a CSV file."""
+
     help = "Export data into a CSV file."
 
+    @override
     def add_arguments(self, parser):
         parser.add_argument(
             "topic",
@@ -24,6 +31,7 @@ class Command(BaseCommand):
             help="Directory the output file will be written to",
         )
 
+    @override
     def handle(self, *args, **options):
         self.stdout.write("Member Audit - Data Export")
         self.stdout.write()

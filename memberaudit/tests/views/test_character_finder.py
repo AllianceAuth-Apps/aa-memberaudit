@@ -211,7 +211,8 @@ class TestCharacterFinderViews_FddData(NoSocketsTestCase):
 
         request = self.factory.get(
             reverse("memberaudit:character_finder_list_fdd_data")
-            + "?columns=alliance_name,corporation_name,main_alliance_name,main_corporation_name,main_str,unregistered_str,state_name"
+            + "?columns=alliance_name,corporation_name,main_alliance_name,"
+            "main_corporation_name,main_str,unregistered_str,state_name"
         )
         request.user = user_1
 

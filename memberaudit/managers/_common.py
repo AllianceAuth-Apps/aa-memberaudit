@@ -1,7 +1,5 @@
 """Logic shared by managers."""
 
-# pylint: disable=too-many-positional-arguments
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Sequence, Set
@@ -29,6 +27,7 @@ class GenericUpdateSimpleObjMixin:
         self,
         character: Character,
         esi_data: List[Dict[str, Any]],
+        *,
         esi_fields: Sequence[str],
         model_fields: Sequence[str],
         make_obj_from_esi_entry: Callable,
@@ -165,6 +164,7 @@ class GenericUpdateComplexObjMixin:
         self,
         character: Character,
         esi_data: List[Dict[str, Any]],
+        *,
         model_key_field: str,
         fields_for_update: Iterable[str],
         make_obj_from_esi_entry: Callable,

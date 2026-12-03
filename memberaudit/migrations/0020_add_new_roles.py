@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("memberaudit", "0019_alter_charactercontractitem_record_id"),
     ]

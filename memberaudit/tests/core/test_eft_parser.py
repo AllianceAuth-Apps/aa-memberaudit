@@ -354,9 +354,7 @@ class TestEveTypes(NoSocketsTestCase):
         with patch(
             MODULE_PATH + ".EveEntity.objects.fetch_by_names_esi"
         ) as mock_fetch_by_names_esi:
-            mock_fetch_by_names_esi.return_value.filter.return_value.values_list.return_value = (
-                []
-            )
+            mock_fetch_by_names_esi.return_value.filter.return_value.values_list.return_value = []
             eve_types, unknown_types = _EveTypes.create_from_names(
                 ["Drones", "Unknown-Type"]
             )

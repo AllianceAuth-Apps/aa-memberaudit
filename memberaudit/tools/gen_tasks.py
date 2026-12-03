@@ -1,3 +1,5 @@
+"""Generate code for the character section update tasks."""
+
 import os
 import sys
 from pathlib import Path
@@ -5,6 +7,7 @@ from string import Template
 
 
 def main():
+    """Print a celery task for each character section."""
     myauth_dir = Path(__file__).parent.parent.parent.parent / "myauth"
     sys.path.insert(0, str(myauth_dir))
 

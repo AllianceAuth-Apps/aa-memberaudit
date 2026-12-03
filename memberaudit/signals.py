@@ -11,7 +11,7 @@ from allianceauth.groupmanagement.models import AuthGroup
 def ensure_compliance_groups_stay_internal(instance, **kwargs):
     """Prevent changing a compliance group to non-internal."""
     try:
-        instance.group.compliancegroupdesignation
+        instance.group.compliancegroupdesignation  # noqa: B018
     except ObjectDoesNotExist:
         pass
     else:

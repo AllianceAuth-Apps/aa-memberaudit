@@ -1,5 +1,7 @@
 """Define hooks for Alliance Auth like the sidebar menu entry."""
 
+from typing_extensions import override
+
 from allianceauth import hooks
 from allianceauth.services.hooks import MenuItemHook, UrlHook
 
@@ -21,6 +23,7 @@ class MemberauditMenuItem(MenuItemHook):
             navactive=["memberaudit:"],
         )
 
+    @override
     def render(self, request):
         if request.user.has_perm("memberaudit.basic_access"):
             app_count = Character.objects.characters_of_user_to_register_count(
@@ -33,10 +36,12 @@ class MemberauditMenuItem(MenuItemHook):
 
 @hooks.register("menu_item_hook")
 def register_menu():
+    """Register the sidebar menu entry."""
     return MemberauditMenuItem()
 
 
 @hooks.register("url_hook")
 def register_urls():
+    """Register the URLs of this app."""
     base_url = get_unidecoded_slug(MEMBERAUDIT_APP_NAME)
     return UrlHook(urls, "memberaudit", r"^{base_url}/".format(base_url=base_url))

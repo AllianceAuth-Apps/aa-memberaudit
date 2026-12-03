@@ -75,13 +75,16 @@ def _identify_skills_from_eve_types(
 
 
 def _reload_eve_types_without_dogmas(eve_types: Iterable[EveType]) -> List[EveType]:
-    eve_types = list(eve_types)
+    result = []
     for eve_type in eve_types:
-        if not eve_type.enabled_sections.dogmas:
-            eve_type, _ = EveType.objects.update_or_create_esi(
+        if eve_type.enabled_sections.dogmas:
+            result.append(eve_type)
+        else:
+            reloaded_type, _ = EveType.objects.update_or_create_esi(
                 id=eve_type.id, enabled_sections=[EveType.Section.DOGMAS]
             )
-    return eve_types
+            result.append(reloaded_type)
+    return result
 
 
 def _fetch_attributes_for_eve_types(

@@ -1,5 +1,7 @@
 """Member Audit forms."""
 
+from typing_extensions import override
+
 from django import forms
 from django.core.exceptions import ValidationError
 from esi.exceptions import (
@@ -43,6 +45,7 @@ class ImportFittingForm(forms.Form):
         queryset=SkillSetGroup.objects.order_by("name"),
     )
 
+    @override
     def clean(self):
         data = super().clean()
         try:
@@ -111,6 +114,7 @@ class ImportSkillPlanForm(forms.Form):
         queryset=SkillSetGroup.objects.order_by("name"),
     )
 
+    @override
     def clean(self):
         data = super().clean()
         try:

@@ -1,8 +1,5 @@
 """Character and CharacterUpdateStatus models."""
 
-# pylint: disable = too-many-lines,too-many-positional-arguments
-
-
 from __future__ import annotations
 
 import datetime as dt
@@ -11,6 +8,8 @@ import json
 from dataclasses import dataclass
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Set
+
+from typing_extensions import override
 
 from django.contrib.auth.models import User
 from django.core.cache import cache
@@ -56,7 +55,7 @@ if TYPE_CHECKING:
     from memberaudit.models import CharacterSkillSetCheck
 
 try:
-    from esi.errors import SSOUnavailableError  # pylint: disable=ungrouped-imports
+    from esi.errors import SSOUnavailableError
 except ImportError:
     # django-esi < 10: SSO outages are reported as IncompleteResponseError
     SSOUnavailableError = IncompleteResponseError
@@ -83,7 +82,7 @@ class _CharacterNeedsUpdate:
         return self.section_map[Character.UpdateSection(section)]
 
 
-class Character(models.Model):  # pylint: disable=too-many-public-methods
+class Character(models.Model):  # noqa: PLR0904
     """A character in Eve Online managed by Member Audit."""
 
     # TODO: Maybe move this enum to outside, so it can be imported more easily
@@ -256,6 +255,7 @@ class Character(models.Model):  # pylint: disable=too-many-public-methods
     # def __repr__(self) -> str:
     #     return f"Character(pk={self.pk}, eve_character='{self.eve_character}')"
 
+    @override
     def save(self, *args, **kwargs: dict):
         ignore_cache = kwargs.pop("ignore_cache", False)  # needed for NoSocketsTestCase
         super().save(*args, **kwargs)

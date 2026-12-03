@@ -3,6 +3,7 @@
 import datetime as dt
 
 from tqdm import tqdm
+from typing_extensions import override
 
 from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
@@ -21,8 +22,11 @@ logger = get_extension_logger(__name__)
 
 
 class Command(BaseCommand):
+    """Return current statistics about Member Audit."""
+
     help = str(__doc__)
 
+    @override
     def handle(self, *args, **options):
         self.stdout.write("1 - Settings")
         self.stdout.write("2 - Object counts")
@@ -109,7 +113,7 @@ def _calc_object_counts():
 
     object_counts = {
         name: query.count()
-        for name, query, in tqdm(
+        for name, query in tqdm(
             work, desc="Calculating object counts", leave=False, disable=IS_TESTING
         )
     }
@@ -140,7 +144,7 @@ def _calc_update_stats():
     }
 
     duration_fields = ("duration_min", "duration_avg", "duration_max", "sample_size")
-    for section in sections:
+    for section, section_data in sections.items():
         try:
             obj = durations_mapped[section]
         except KeyError:
@@ -150,7 +154,7 @@ def _calc_update_stats():
                 field: _convert_timedelta(obj[field]) for field in duration_fields
             }
 
-        sections[section].update(section_durations)
+        section_data.update(section_durations)
 
     return list(sections.values())
 

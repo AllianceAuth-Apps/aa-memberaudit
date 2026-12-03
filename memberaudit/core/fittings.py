@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field
 from typing import List, Optional, Set, Union
 
+from typing_extensions import override
+
 from eveuniverse.models import EveType
 
 from memberaudit.core.skills import (
@@ -40,6 +42,7 @@ class Module(_BaseFittingItem):
     is_offline: bool = False
 
     @property
+    @override
     def is_empty(self) -> bool:
         return self.module_type is None
 
@@ -72,6 +75,7 @@ class Item(_BaseFittingItem):
     quantity: Optional[int] = None
 
     @property
+    @override
     def is_empty(self) -> bool:
         return False
 

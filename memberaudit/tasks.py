@@ -1,7 +1,5 @@
 """Celery tasks for Member Audit."""
 
-# pylint: disable=redefined-builtin, too-many-lines
-
 import datetime as dt
 import inspect
 from typing import Callable, Iterable, List, Optional
@@ -731,28 +729,27 @@ def assets_create_children(
             },
             priority=priority,
         )
+    elif len(asset_data) > 0:
+        error_text = "child assets could not be added (orphans)"
+        character.update_section_log_result(
+            Character.UpdateSection.ASSETS,
+            is_success=False,
+            error_message=(f"{len(asset_data)} {error_text}"),
+        )
+        logger.warning("%s: %d %s", character, len(asset_data), error_text)
+
+        # additional infos for analyzing issues #152
+        logger.debug("Item IDs of orphans: %s", sorted(asset_data.keys()))
+        orphan_location_ids = sorted(
+            {item["location_id"] for item in asset_data.values()}
+        )
+        logger.debug("Location IDs of orphans: %s", orphan_location_ids)
+        logger.debug("Parent asset items IDs: %s", sorted(parent_asset_ids))
+
     else:
-        if len(asset_data) > 0:
-            error_text = "child assets could not be added (orphans)"
-            character.update_section_log_result(
-                Character.UpdateSection.ASSETS,
-                is_success=False,
-                error_message=(f"{len(asset_data)} {error_text}"),
-            )
-            logger.warning("%s: %d %s", character, len(asset_data), error_text)
-
-            # additional infos for analyzing issues #152
-            logger.debug("Item IDs of orphans: %s", sorted(asset_data.keys()))
-            orphan_location_ids = sorted(
-                {item["location_id"] for item in asset_data.values()}
-            )
-            logger.debug("Location IDs of orphans: %s", orphan_location_ids)
-            logger.debug("Parent asset items IDs: %s", sorted(parent_asset_ids))
-
-        else:
-            character.update_section_log_result(
-                Character.UpdateSection.ASSETS, is_success=True, is_updated=True
-            )
+        character.update_section_log_result(
+            Character.UpdateSection.ASSETS, is_success=True, is_updated=True
+        )
 
 
 # Special tasks for updating mail section
@@ -1196,11 +1193,10 @@ def _export_data_inform_user(user_pk: int, topic: Optional[str] = None):
     else:
         title = f"{__title__}: Full data export completed"
         message = (
-            "Data export for all topics has been completed. "
-            "It covers the following:\n"
+            "Data export for all topics has been completed. It covers the following:\n"
         )
         for obj in data_exporters.DataExporter.topics():
-            message += f"- {obj}\n"  # pylint: disable=consider-using-join
+            message += f"- {obj}\n"
     notify(user=user, title=title, message=message, level="INFO")
 
 
