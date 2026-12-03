@@ -5,7 +5,10 @@ from unittest.mock import patch
 import pook
 
 from django.utils.timezone import now
-from eveuniverse.tests.testdata.factories_2 import EveEntityCorporationFactory
+from eveuniverse.tests.testdata.factories_2 import (
+    EveEntityCharacterFactory,
+    EveEntityCorporationFactory,
+)
 
 from app_utils.testing import NoSocketsTestCase
 
@@ -27,6 +30,7 @@ from memberaudit.tests.testdata.factories_2 import (
     LocationStructureFactory,
     MailEntityCharacterFactory,
     MailEntityMailingListFactory,
+    MailEntityUnknownFactory,
     make_esi_url,
 )
 from memberaudit.tests.utils import TestCaseWithClearCache, extract
@@ -338,6 +342,72 @@ class TestCharacter_UpdateMailHeaders(TestCaseWithClearCache):
         # given
         got = extract(character.mails, "mail_id")
         self.assertSetEqual(got, {mail_2_id, mail_1.mail_id})
+
+    @pook.on
+    def test_should_resolve_unknown_recipient_from_recipient_type(self):
+        # given
+        character = CharacterFactory()
+        sender = MailEntityCharacterFactory()
+        recipient = MailEntityUnknownFactory()
+        eve_entity = EveEntityCharacterFactory(id=recipient.id)
+        pook.get(
+            make_esi_url(f"characters/{character.character_id}/mail"),
+            reply=HTTPStatus.OK,
+            response_json=[
+                {
+                    "from": sender.id,
+                    "is_read": True,
+                    "labels": [],
+                    "mail_id": 42,
+                    "recipients": [
+                        {"recipient_id": recipient.id, "recipient_type": "character"},
+                    ],
+                    "subject": "subject",
+                    "timestamp": now().isoformat(),
+                }
+            ],
+        )
+
+        # when
+        character.update_mail_headers()
+
+        # then
+        recipient.refresh_from_db()
+        self.assertEqual(recipient.category, MailEntity.Category.CHARACTER)
+        self.assertEqual(recipient.name, eve_entity.name)
+
+    @pook.on
+    @patch("memberaudit.tasks.update_mail_entity_esi.apply_async", spec=True)
+    def test_should_requeue_resolution_of_unknown_sender(self, mock_apply_async):
+        # given
+        character = CharacterFactory()
+        sender = MailEntityUnknownFactory()
+        recipient = MailEntityCharacterFactory()
+        pook.get(
+            make_esi_url(f"characters/{character.character_id}/mail"),
+            reply=HTTPStatus.OK,
+            response_json=[
+                {
+                    "from": sender.id,
+                    "is_read": True,
+                    "labels": [],
+                    "mail_id": 42,
+                    "recipients": [
+                        {"recipient_id": recipient.id, "recipient_type": "character"},
+                    ],
+                    "subject": "subject",
+                    "timestamp": now().isoformat(),
+                }
+            ],
+        )
+
+        # when
+        character.update_mail_headers()
+
+        # then
+        self.assertTrue(mock_apply_async.called)
+        _, kwargs = mock_apply_async.call_args
+        self.assertEqual(kwargs["kwargs"]["id"], sender.id)
 
     @pook.on
     def test_should_ignore_and_delete_older_mail_when_data_retention_is_active(self):
