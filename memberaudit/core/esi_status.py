@@ -242,7 +242,8 @@ def _get_route_status() -> requests.Response:
         if retry_count == _MAX_RETRIES:
             break
 
-        wait_secs = 0.1 * (random.uniform(2, 4) ** retry_count)
+        # random is used for backoff jitter only
+        wait_secs = 0.1 * (random.uniform(2, 4) ** retry_count)  # noqa: S311
         logger.warning(
             "HTTP status code %s - Try %s/%s - Delay %f",
             response.status_code,

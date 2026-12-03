@@ -270,12 +270,12 @@ def skill_sets_report_data(request) -> JsonResponse:
                     characters_map[character.pk]["skill_sets"].append(
                         skill_check.skill_set
                     )
-        for character_map in characters_map.values():
-            data.append(
-                _build_skill_set_report_row(
-                    group, character_map["character"], character_map["skill_sets"]
-                )
+        data.extend(
+            _build_skill_set_report_row(
+                group, character_map["character"], character_map["skill_sets"]
             )
+            for character_map in characters_map.values()
+        )
     return JsonResponse({"data": data})
 
 

@@ -101,7 +101,7 @@ class TestZipFile(NoSocketsTestCase):
         with TemporaryDirectory() as tmpdirname_1, TemporaryDirectory() as tmpdirname_2:
             # given
             source_file = Path(tmpdirname_1) / "test.csv"
-            with source_file.open("w") as fp:
+            with source_file.open("w", encoding="utf-8") as fp:
                 fp.write("test file")
             destination = Path(tmpdirname_2)
             # when
@@ -291,7 +291,7 @@ class TestDataExporter(NoSocketsTestCase):
         with TemporaryDirectory() as tmpdirname:
             output_file = exporter.write_to_file(tmpdirname)
             self.assertTrue(output_file.exists())
-            with output_file.open("r") as csv_file:
+            with output_file.open("r", encoding="utf-8") as csv_file:
                 reader = csv.DictReader(csv_file)
                 return {row[key]: row for row in reader}
 

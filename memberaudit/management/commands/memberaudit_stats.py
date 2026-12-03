@@ -148,7 +148,7 @@ def _calc_update_stats():
         try:
             obj = durations_mapped[section]
         except KeyError:
-            section_durations = {field: None for field in duration_fields}
+            section_durations = dict.fromkeys(duration_fields)
         else:
             section_durations = {
                 field: _convert_timedelta(obj[field]) for field in duration_fields

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 from collections.abc import Iterable
 from http import HTTPStatus
@@ -274,13 +275,11 @@ class LocationManager(models.Manager):
 
         id = int(id)
         location, created = self.get_or_create(id=id)
-        try:
+        with contextlib.suppress(AlreadyQueued):
             task_update_structure_esi.apply_async(
                 kwargs={"id": id, "token_pk": token.pk},
                 priority=MEMBERAUDIT_TASKS_LOW_PRIORITY,
             )
-        except AlreadyQueued:
-            pass
         return location, created
 
     def structure_update_or_create_esi(self, id: int, token: Token):
@@ -470,12 +469,10 @@ class MailEntityManager(models.Manager):
         obj, created = self.get_or_create(
             id=id, defaults={"category": self.model.Category.UNKNOWN}
         )
-        try:
+        with contextlib.suppress(AlreadyQueued):
             task_update_mail_entity_esi.apply_async(
                 kwargs={"id": id}, priority=MEMBERAUDIT_TASKS_LOW_PRIORITY
             )
-        except AlreadyQueued:
-            pass
         return obj, created
 
     def update_or_create_from_eve_entity(
@@ -611,7 +608,7 @@ class SkillSetQuerySet(models.QuerySet):
 
         def _add_skill_set(groups_map, skill_set, group=None):
             group_id = group.id if group else 0
-            if group_id not in groups_map.keys():
+            if group_id not in groups_map:
                 groups_map[group_id] = {"group": group, "skill_sets": []}
             groups_map[group_id]["skill_sets"].append(skill_set)
 

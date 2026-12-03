@@ -93,7 +93,7 @@ class _EveTypes:
         missing_type_names: set[str],
     ) -> tuple[dict[str, EveType], set[str]]:
         def type_names_str(type_names: Iterable) -> str:
-            return ", ".join(sorted(list(type_names)))
+            return ", ".join(sorted(type_names))
 
         logger.info(
             "EFT parser: trying to fetch unknown types from ESI: %s",
@@ -608,6 +608,6 @@ def _create_fitting_from_sections(
 def _unknown_types_to_errors(unknown_types: set[str]) -> list[str]:
     errors = []
     if unknown_types:
-        names = ", ".join(sorted(list(unknown_types)))
+        names = ", ".join(sorted(unknown_types))
         errors.append(f"Ignored modules/items with unknown types: {names}")
     return errors

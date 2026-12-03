@@ -24,7 +24,7 @@ MODULE_PATH = "memberaudit.helpers"
 
 
 class TaskStub:
-    def __init__(self, *, properties: dict = None) -> None:
+    def __init__(self, *, properties: dict | None = None) -> None:
         if not properties:
             properties = {}
         self.request = {"properties": properties}
@@ -34,13 +34,20 @@ class TestDataRetentionCutoff(NoSocketsTestCase):
     @patch(MODULE_PATH + ".MEMBERAUDIT_DATA_RETENTION_LIMIT", 10)
     def test_limit_is_set(self):
         with patch(MODULE_PATH + ".now") as mock_now:
-            mock_now.return_value = dt.datetime(2020, 12, 19, 16, 15)
-            self.assertEqual(data_retention_cutoff(), dt.datetime(2020, 12, 9, 16, 0))
+            mock_now.return_value = dt.datetime(
+                2020, 12, 19, 16, 15, tzinfo=dt.timezone.utc
+            )
+            self.assertEqual(
+                data_retention_cutoff(),
+                dt.datetime(2020, 12, 9, 16, 0, tzinfo=dt.timezone.utc),
+            )
 
     @patch(MODULE_PATH + ".MEMBERAUDIT_DATA_RETENTION_LIMIT", None)
     def test_limit_not_set(self):
         with patch(MODULE_PATH + ".now") as mock_now:
-            mock_now.return_value = dt.datetime(2020, 12, 19, 16, 15)
+            mock_now.return_value = dt.datetime(
+                2020, 12, 19, 16, 15, tzinfo=dt.timezone.utc
+            )
             self.assertIsNone(data_retention_cutoff())
 
 

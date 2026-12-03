@@ -121,7 +121,7 @@ class TestUserComplianceReportTestData_UserFilter(NoSocketsTestCase):
         response = user_compliance_report_data(request)
         self.assertEqual(response.status_code, HTTPStatus.OK)
         result = json_response_to_dict_2(response)
-        return [User.objects.get(pk=pk) for pk in result.keys()]
+        return [User.objects.get(pk=pk) for pk in result]
 
     def test_should_show_own_user_only_when_member_and_reports_access(self):
         # given

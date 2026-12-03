@@ -262,9 +262,7 @@ def _identify_user_characters(request, character):
     all_characters = [
         {
             **obj,
-            **{
-                "has_access": (obj["memberaudit_character_pk"] in accessible_characters)
-            },
+            "has_access": (obj["memberaudit_character_pk"] in accessible_characters),
         }
         for obj in all_characters
     ]

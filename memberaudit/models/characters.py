@@ -135,10 +135,9 @@ class Character(models.Model):  # noqa: PLR0904
             cls,
         ) -> dict[Character.UpdateSection, int]:
             """Return map of each section and their time until an update is stale."""
-            config = {
-                section: MEMBERAUDIT_SECTION_STALE_MINUTES_GLOBAL_DEFAULT
-                for section in cls
-            }
+            config = dict.fromkeys(
+                cls, MEMBERAUDIT_SECTION_STALE_MINUTES_GLOBAL_DEFAULT
+            )
 
             section_defaults = MEMBERAUDIT_SECTION_STALE_MINUTES_SECTION_DEFAULTS
             for key, value in section_defaults.items():
@@ -360,7 +359,7 @@ class Character(models.Model):  # noqa: PLR0904
             return self.TotalUpdateStatus.DISABLED
 
         qs = Character.objects.filter(pk=self.pk).annotate_total_update_status()
-        total_update_status = list(qs.values_list("total_update_status", flat=True))[0]
+        total_update_status = qs.values_list("total_update_status", flat=True).get()
         return self.TotalUpdateStatus(total_update_status)
 
     def is_update_status_ok(self) -> bool | None:
@@ -380,16 +379,18 @@ class Character(models.Model):  # noqa: PLR0904
 
     def reset_token_error_notified_if_status_ok(self):
         """Reset last notification on token error when update is OK again."""
-        if self.token_error_notified_at:
-            if self.calc_total_update_status() == Character.TotalUpdateStatus.OK:
-                self.token_error_notified_at = None
-                self.save(update_fields=["token_error_notified_at"])
+        if (
+            self.token_error_notified_at
+            and self.calc_total_update_status() == Character.TotalUpdateStatus.OK
+        ):
+            self.token_error_notified_at = None
+            self.save(update_fields=["token_error_notified_at"])
 
     def calc_update_needed(self) -> _CharacterNeedsUpdate:
         """Return map of section with information which need to be updated."""
-        sections_needs_update = {
-            section: True for section in self.UpdateSection.enabled_sections()
-        }
+        sections_needs_update = dict.fromkeys(
+            self.UpdateSection.enabled_sections(), True
+        )
         status_all: list[CharacterUpdateStatus] = self.update_status_set.all()
         sections_current = {
             obj.section: obj.is_update_needed()
@@ -532,7 +533,7 @@ class Character(models.Model):  # noqa: PLR0904
         section: UpdateSection,
         is_success: bool,
         is_updated: bool = False,
-        error_message: str = None,
+        error_message: str | None = None,
     ) -> None:
         """Log update result for a character's section."""
         error_message = error_message if error_message else ""
@@ -562,7 +563,7 @@ class Character(models.Model):  # noqa: PLR0904
         try:
             result = method(*args, **kwargs)
         except Exception as ex:
-            error_message = f"{type(ex).__name__}: {str(ex)}"
+            error_message = f"{type(ex).__name__}: {ex!s}"
             is_token_error = isinstance(ex, (TokenError))
             # additional logging to ensure character details are in the logs
             logger.warning(
@@ -1074,7 +1075,8 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
     @staticmethod
     def _calculate_hash(content: Any) -> str:
         return hashlib.md5(
-            json.dumps(content, cls=DjangoJSONEncoder).encode("utf-8")
+            json.dumps(content, cls=DjangoJSONEncoder).encode("utf-8"),
+            usedforsecurity=False,
         ).hexdigest()
 
     def reset(self) -> None:

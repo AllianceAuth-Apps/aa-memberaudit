@@ -47,7 +47,7 @@ def compress_skills(skills: list["Skill"]) -> list["Skill"]:
     skills_map = defaultdict(list)
     for skill in skills:
         skills_map[skill.eve_type.id].append(skill)
-    return [max(same_skills) for _, same_skills in skills_map.items()]
+    return [max(same_skills) for same_skills in skills_map.values()]
 
 
 def required_skills_from_eve_types(

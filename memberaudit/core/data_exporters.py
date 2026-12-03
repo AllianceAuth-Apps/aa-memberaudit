@@ -27,7 +27,7 @@ from memberaudit.models import (
 logger = get_extension_logger(__name__)
 
 
-def export_topic_to_archive(topic: str, destination_folder: str = None) -> str:
+def export_topic_to_archive(topic: str, destination_folder: str | None = None) -> str:
     """Export data for given topic into a zipped file in destination.
 
     Args:
@@ -68,7 +68,7 @@ def file_to_zip(source_file: Path, destination: Path) -> Path:
     return zip_file
 
 
-def topics_and_export_files(destination_folder: str = None) -> list[dict]:
+def topics_and_export_files(destination_folder: str | None = None) -> list[dict]:
     """Compile list of topics and currently available export files for download."""
     export_files = _gather_export_files(destination_folder)
     return _compile_topics(export_files)
@@ -91,7 +91,7 @@ def _gather_export_files(destination_folder: str) -> dict:
 def _compile_topics(export_files):
     topics = []
     for topic in DataExporter.topics():
-        export_file = export_files[topic] if topic in export_files.keys() else None
+        export_file = export_files.get(topic)
         if export_file:
             timestamp = export_file.stat().st_mtime
             last_updated_at = dt.datetime.fromtimestamp(timestamp, tz=dt.timezone.utc)
@@ -155,12 +155,12 @@ class DataExporter(ABC):
     @abstractmethod
     def get_queryset(self) -> models.QuerySet:
         """Return queryset to fetch the data for this exporter."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def format_obj(self, obj) -> dict:
         """Format object into row for output."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def has_data(self) -> bool:
         """Return True if this queryset has data, else False."""

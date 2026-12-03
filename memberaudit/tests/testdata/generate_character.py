@@ -26,6 +26,7 @@ django.setup()
 if not apps.is_installed("memberaudit"):
     raise RuntimeError("The app memberaudit is not installed")
 
+import contextlib
 import datetime as dt
 import random
 
@@ -73,10 +74,8 @@ def recreate_character():
     corporation, _ = EveEntity.objects.get_or_create_esi(
         id=eve_character.corporation_id
     )
-    try:
+    with contextlib.suppress(ObjectDoesNotExist):
         eve_character.character_ownership.user.delete()
-    except ObjectDoesNotExist:
-        pass
     Character.objects.get(eve_character=eve_character).delete()
     character = CharacterFactory(
         user=UserMainBasicAccessFactory(main_character__character=eve_character)

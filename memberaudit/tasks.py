@@ -54,18 +54,18 @@ TASK_DEFAULTS = {
 }
 """Default params for all tasks."""
 
-TASK_DEFAULTS_BIND = {**TASK_DEFAULTS, **{"bind": True}}
+TASK_DEFAULTS_BIND = {**TASK_DEFAULTS, "bind": True}
 """Default params for tasks that need access to self."""
 
-TASK_DEFAULTS_ONCE = {**TASK_DEFAULTS, **{"base": QueueOnce}}
+TASK_DEFAULTS_ONCE = {**TASK_DEFAULTS, "base": QueueOnce}
 """Default params for tasks that need run once only."""
 
-TASK_DEFAULTS_BIND_ONCE = {**TASK_DEFAULTS, **{"bind": True, "base": QueueOnce}}
+TASK_DEFAULTS_BIND_ONCE = {**TASK_DEFAULTS, "bind": True, "base": QueueOnce}
 """Default params for tasks that need access to self and run once only."""
 
 TASK_DEFAULTS_BIND_ONCE_CHARACTER = {
     **TASK_DEFAULTS_BIND_ONCE,
-    **{"once": {"keys": ["character_pk"], "graceful": True}},
+    "once": {"keys": ["character_pk"], "graceful": True},
 }
 
 
@@ -90,7 +90,7 @@ def run_regular_updates() -> None:
 @shared_task(
     **{
         **TASK_DEFAULTS_BIND_ONCE,
-        **{"once": {"keys": [], "graceful": True}},
+        "once": {"keys": [], "graceful": True},
     }
 )
 def update_all_characters(
@@ -856,7 +856,7 @@ def update_character_mails_headers_and_bodies(
 @shared_task(
     **{
         **TASK_DEFAULTS_ONCE,
-        **{"once": {"keys": ["character_pk", "mail_id"], "graceful": True}},
+        "once": {"keys": ["character_pk", "mail_id"], "graceful": True},
     }
 )
 def update_mail_body_esi(character_pk: int, mail_id: int, force_update: bool = False):
@@ -1010,7 +1010,7 @@ def update_character_contracts_items(self: Task, character_pk: int):
 @shared_task(
     **{
         **TASK_DEFAULTS_BIND_ONCE,
-        **{"once": {"keys": ["character_pk", "contract_pk"], "graceful": True}},
+        "once": {"keys": ["character_pk", "contract_pk"], "graceful": True},
     }
 )
 @rate_limit_retry_task
@@ -1053,7 +1053,7 @@ def update_character_contracts_bids(self: Task, character_pk: int):
 @shared_task(
     **{
         **TASK_DEFAULTS_BIND_ONCE,
-        **{"once": {"keys": ["character_pk", "contract_pk"], "graceful": True}},
+        "once": {"keys": ["character_pk", "contract_pk"], "graceful": True},
     }
 )
 @rate_limit_retry_task
@@ -1081,10 +1081,8 @@ def update_market_prices(_self):
 @shared_task(
     **{
         **TASK_DEFAULTS_BIND_ONCE,
-        **{
-            "once": {"keys": ["id"], "graceful": True},
-            "max_retries": MAX_RETRIES_STRUCTURES,
-        },
+        "once": {"keys": ["id"], "graceful": True},
+        "max_retries": MAX_RETRIES_STRUCTURES,
     }
 )
 @rate_limit_retry_task
@@ -1100,10 +1098,8 @@ def update_structure_esi(_self, id: int, token_pk: int):
 @shared_task(
     **{
         **TASK_DEFAULTS_BIND_ONCE,
-        **{
-            "once": {"keys": ["id"], "graceful": True},
-            "max_retries": MAX_RETRIES_MAIL_ENTITIES,
-        },
+        "once": {"keys": ["id"], "graceful": True},
+        "max_retries": MAX_RETRIES_MAIL_ENTITIES,
     }
 )
 @rate_limit_retry_task

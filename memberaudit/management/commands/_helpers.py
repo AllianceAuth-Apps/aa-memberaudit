@@ -30,7 +30,7 @@ class Table:
 
     def __init__(self, default_alignment="left") -> None:
         self._rows: list[tuple[str, ...]] = []
-        self._column_widths: tuple[int, ...] = tuple()
+        self._column_widths: tuple[int, ...] = ()
         self._alignment: list[Table.Alignment] = []
         self._default_alignment = self.Alignment(default_alignment)
 
@@ -46,7 +46,7 @@ class Table:
         return len(self._rows[0])
 
     def _convert_to_table(self, data: list[dict]) -> list[tuple[str, ...]]:
-        table = [tuple(self._format_head(v) for v in data[0].keys())]
+        table = [tuple(self._format_head(v) for v in data[0])]
         table += [tuple(self._format_value(v) for v in o.values()) for o in data]
         return table
 

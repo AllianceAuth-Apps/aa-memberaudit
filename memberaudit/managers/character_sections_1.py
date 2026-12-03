@@ -168,7 +168,7 @@ class CharacterAssetManagerBase(models.Manager):
         return True
 
     def bulk_create_with_fallback(
-        self, objs: Iterable[CharacterAsset], batch_size: int = None
+        self, objs: Iterable[CharacterAsset], batch_size: int | None = None
     ) -> list[CharacterAsset]:
         """Create objs in bulk safely and return newly created objs."""
         try:

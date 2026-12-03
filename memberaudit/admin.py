@@ -1,5 +1,6 @@
 """Define admin site for Member Audit."""
 
+import contextlib
 import datetime as dt
 import functools
 from typing import Any
@@ -89,12 +90,10 @@ class ComplianceGroupDesignationForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         """Limit group choices to internal groups not yet designated."""
         super().__init__(*args, **kwargs)
-        try:
+        with contextlib.suppress(KeyError):
             self.fields["group"].queryset = Group.objects.filter(
                 authgroup__internal=True, compliancegroupdesignation__isnull=True
             ).order_by("name")
-        except KeyError:
-            pass
 
 
 @admin.register(ComplianceGroupDesignation)
@@ -167,14 +166,10 @@ class EveUniverseEntityModelAdmin(admin.ModelAdmin):
 class EveShipTypeAdmin(EveUniverseEntityModelAdmin):
     """Admin for ship types."""
 
-    pass
-
 
 @admin.register(EveSkillType)
 class EveSkillTypeAdmin(EveUniverseEntityModelAdmin):
     """Admin for skill types."""
-
-    pass
 
 
 class CharacterUpdateStatusAdminInline(admin.TabularInline):
@@ -254,9 +249,10 @@ class CharacterUpdateStatusListFilter(admin.SimpleListFilter):
     @override
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
-        counts = []
-        for status in Character.TotalUpdateStatus:
-            counts.append((status, qs.filter(total_update_status=status.value).count()))
+        counts = [
+            (status, qs.filter(total_update_status=status.value).count())
+            for status in Character.TotalUpdateStatus
+        ]
         result = tuple(
             (
                 (status.value, status.label.title() + f" ({count:,})")
@@ -290,16 +286,15 @@ class CharacterStateListFilter(admin.SimpleListFilter):
     @override
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
-        counts = []
-        for name in self._states:
-            counts.append(
-                (
-                    name,
-                    qs.filter(
-                        eve_character__character_ownership__user__profile__state__name=name
-                    ).count(),
-                )
+        counts = [
+            (
+                name,
+                qs.filter(
+                    eve_character__character_ownership__user__profile__state__name=name
+                ).count(),
             )
+            for name in self._states
+        ]
         result = [(name, name + f" ({count:,})") for name, count in counts]
         count_no_main = qs.filter(
             eve_character__character_ownership__isnull=True
@@ -424,7 +419,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         which can be updated through single task.
         """
         actions: dict = super().get_actions(request)
-        sections = sorted(list(Character.UpdateSection.enabled_sections()))
+        sections = sorted(Character.UpdateSection.enabled_sections())
         for section in sections:
             action_name = f"update_section_{section}"
             func = functools.partial(generic_action_update_section, section=section)

@@ -156,42 +156,44 @@ class TestUpdateCharacter(NoSocketsTestCase):
     def test_should_update_all_sections(self):
         # given
         character = CharacterFactory()
-        with patch(MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", True):
-            with ExitStack() as stack:
-                mocks = [
-                    stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
-                    for name in TASK_NAMES
-                ]
+        with (
+            patch(MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", True),
+            ExitStack() as stack,
+        ):
+            mocks = [
+                stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
+                for name in TASK_NAMES
+            ]
 
-                # when
-                result = tasks.update_character(character.pk)
+            # when
+            result = tasks.update_character(character.pk)
 
-                # then
-                self.assertTrue(result)
-                for m in mocks:
-                    with self.subTest(name=m._mock_name):
-                        self.assertTrue(m.apply_async.called)
+            # then
+            self.assertTrue(result)
+            for m in mocks:
+                with self.subTest(name=m._mock_name):
+                    self.assertTrue(m.apply_async.called)
 
     def test_should_update_enabled_sections_only(self):
         # given
         character = CharacterFactory()
-        with patch(
-            MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", False
+        with (
+            patch(MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", False),
+            ExitStack() as stack,
         ):
-            with ExitStack() as stack:
-                mocks = [
-                    stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
-                    for name in TASK_NAMES - {"update_character_roles"}
-                ]
+            mocks = [
+                stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
+                for name in TASK_NAMES - {"update_character_roles"}
+            ]
 
-                # when
-                result = tasks.update_character(character.pk)
+            # when
+            result = tasks.update_character(character.pk)
 
-                # then
-                self.assertTrue(result)
-                for m in mocks:
-                    with self.subTest(name=m._mock_name):
-                        self.assertTrue(m.apply_async.called)
+            # then
+            self.assertTrue(result)
+            for m in mocks:
+                with self.subTest(name=m._mock_name):
+                    self.assertTrue(m.apply_async.called)
 
     def test_should_not_update_when_sections_are_current(self):
         # given
@@ -264,21 +266,23 @@ class TestUpdateCharacter(NoSocketsTestCase):
                 character=character, section=section, is_success=True
             )
 
-        with patch(MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", True):
-            with ExitStack() as stack:
-                mocks = [
-                    stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
-                    for name in TASK_NAMES
-                ]
+        with (
+            patch(MODELS_PATH + ".characters.MEMBERAUDIT_FEATURE_ROLES_ENABLED", True),
+            ExitStack() as stack,
+        ):
+            mocks = [
+                stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
+                for name in TASK_NAMES
+            ]
 
-                # when
-                result = tasks.update_character(character.pk, ignore_stale=True)
+            # when
+            result = tasks.update_character(character.pk, ignore_stale=True)
 
-                # then
-                self.assertTrue(result)
-                for m in mocks:
-                    with self.subTest(name=m._mock_name):
-                        self.assertTrue(m.apply_async.called)
+            # then
+            self.assertTrue(result)
+            for m in mocks:
+                with self.subTest(name=m._mock_name):
+                    self.assertTrue(m.apply_async.called)
 
     def test_should_skip_update_for_orphans(self):
         # given
@@ -298,26 +302,29 @@ class TestUpdateCharacter_EsiIssues(NoSocketsTestCase):
         # given
         character = CharacterFactory()
         broken_section = Character.UpdateSection.LOYALTY
-        with patch(
-            TASKS_PATH + ".esi_status.unavailable_sections", lambda: {broken_section}
+        with (
+            patch(
+                TASKS_PATH + ".esi_status.unavailable_sections",
+                lambda: {broken_section},
+            ),
+            ExitStack() as stack,
         ):
-            with ExitStack() as stack:
-                mocks = [
-                    stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
-                    for name in TASK_NAMES
-                ]
+            mocks = [
+                stack.enter_context(patch(TASKS_PATH + f".{name}", name=name))
+                for name in TASK_NAMES
+            ]
 
-                # when
-                result = tasks.update_character(character.pk, ignore_stale=True)
+            # when
+            result = tasks.update_character(character.pk, ignore_stale=True)
 
-                # then
-                self.assertTrue(result)
-                for m in mocks:
-                    with self.subTest(name=m._mock_name):
-                        if m._mock_name == "update_character_loyalty":
-                            self.assertFalse(m.apply_async.called)
-                        else:
-                            self.assertTrue(m.apply_async.called)
+            # then
+            self.assertTrue(result)
+            for m in mocks:
+                with self.subTest(name=m._mock_name):
+                    if m._mock_name == "update_character_loyalty":
+                        self.assertFalse(m.apply_async.called)
+                    else:
+                        self.assertTrue(m.apply_async.called)
 
     def test_should_not_update_when_no_esi_status_available(self):
         # given

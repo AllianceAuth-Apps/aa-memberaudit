@@ -614,9 +614,7 @@ class TestCharacter_UpdateJumpClones(TestCaseWithClearCache):
         self.assertEqual(clone.location, clone_location)
         self.assertEqual(clone.jump_clone_id, clone_id)
         self.assertEqual(clone.name, clone_name)
-        got = {
-            type_id for type_id in clone.implants.values_list("eve_type_id", flat=True)
-        }
+        got = set(clone.implants.values_list("eve_type_id", flat=True))
         self.assertEqual(got, {implant_type.id})
 
         info: CharacterCloneInfo = character.clone_info
@@ -669,10 +667,7 @@ class TestCharacter_UpdateJumpClones(TestCaseWithClearCache):
         self.assertEqual(jump_clone_2.location, clone_location)
         self.assertEqual(jump_clone_2.jump_clone_id, clone_id)
         self.assertEqual(jump_clone_2.name, clone_name)
-        got = {
-            type_id
-            for type_id in jump_clone_2.implants.values_list("eve_type_id", flat=True)
-        }
+        got = set(jump_clone_2.implants.values_list("eve_type_id", flat=True))
         self.assertEqual(got, {implant_type.id})
 
         info.refresh_from_db()

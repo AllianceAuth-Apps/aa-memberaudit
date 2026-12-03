@@ -17,16 +17,16 @@ from memberaudit.core.skills import (
 class _BaseFittingItem:
     def eve_types(self) -> set[EveType]:
         """Return types used in this fitting."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @property
     def is_empty(self) -> bool:
         """Return True if fitting empty, else False."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def to_eft(self) -> str:
         """Convert to EFT string format."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def __init__(self) -> None:
         raise RuntimeError("No instantiation from abstract base class")
@@ -147,10 +147,10 @@ class Fitting:
 
         def add_section(objs, keyword: str | None = None) -> list[str]:
             lines = [""]
-            for obj in objs:
-                lines.append(
-                    obj.to_eft() if not obj.is_empty else f"[Empty {keyword} slot]"
-                )
+            lines.extend(
+                obj.to_eft() if not obj.is_empty else f"[Empty {keyword} slot]"
+                for obj in objs
+            )
             return lines
 
         lines = []

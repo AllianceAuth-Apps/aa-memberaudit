@@ -333,5 +333,5 @@ def character_finder_list_fdd_data(request) -> JsonResponse:
                 ]
             else:
                 options = [f"** ERROR: Invalid column name '{column}' **"]
-            result[column] = sorted(list(set(options)), key=str.casefold)
+            result[column] = sorted(set(options), key=str.casefold)
     return JsonResponse(result, safe=False)

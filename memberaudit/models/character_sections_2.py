@@ -135,7 +135,8 @@ class CharacterDetails(EveEntityIdsMixin, AddGenericReprMixin, models.Model):
 
     def description_html(self) -> str:
         """returns the description without tags"""
-        return mark_safe(eve_xml_to_html(self.description, add_default_style=True))
+        # eve_xml_to_html() sanitizes the input with bleach
+        return mark_safe(eve_xml_to_html(self.description, add_default_style=True))  # noqa: S308
 
 
 class CharacterFwStats(AddGenericReprMixin, models.Model):
@@ -411,7 +412,8 @@ class CharacterMail(AddGenericReprMixin, models.Model):
     @property
     def body_html(self) -> str:
         """Return the mail body as html."""
-        return mark_safe(eve_xml_to_html(self.body, add_default_style=True))
+        # eve_xml_to_html() sanitizes the input with bleach
+        return mark_safe(eve_xml_to_html(self.body, add_default_style=True))  # noqa: S308
 
 
 class CharacterMailLabel(AddGenericReprMixin, models.Model):
