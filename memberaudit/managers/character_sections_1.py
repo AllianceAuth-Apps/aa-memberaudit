@@ -14,6 +14,7 @@ from allianceauth.services.hooks import get_extension_logger
 from app_utils.helpers import chunks
 
 from memberaudit.app_settings import MEMBERAUDIT_BULK_METHODS_BATCH_SIZE
+from memberaudit.constants import BLUEPRINT_COPY_RAW_QUANTITY
 from memberaudit.decorators import fetch_token_for_character
 from memberaudit.helpers import (
     UpdateSectionResult,
@@ -683,7 +684,7 @@ class CharacterContractItemQuerySet(models.QuerySet):
             .annotate(
                 price=Case(
                     When(
-                        raw_quantity=-2,
+                        raw_quantity=BLUEPRINT_COPY_RAW_QUANTITY,
                         then=Value(None),
                     ),
                     default=F("eve_type__market_price__average_price"),
@@ -692,7 +693,7 @@ class CharacterContractItemQuerySet(models.QuerySet):
             .annotate(
                 total=Case(
                     When(
-                        raw_quantity=-2,
+                        raw_quantity=BLUEPRINT_COPY_RAW_QUANTITY,
                         then=Value(None),
                     ),
                     default=ExpressionWrapper(

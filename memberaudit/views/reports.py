@@ -32,6 +32,9 @@ from memberaudit.views._common import UNGROUPED_SKILL_SET, add_common_context
 
 logger = get_extension_logger(__name__)
 
+FULLY_COMPLIANT_PERCENT = 100
+PARTLY_COMPLIANT_PERCENT = 85
+
 
 def create_organization_html(eve_character: EveCharacter) -> str:
     """Return character's organization as HTML."""
@@ -190,16 +193,10 @@ def corporation_compliance_report_data(request) -> JsonResponse:
         alliance_name = (
             corporation["alliance_name"] if corporation["alliance_name"] else ""
         )
-        compliance_p = (
-            round(
-                (corporation["characters_count"] - corporation["unregistered_count"])
-                / corporation["characters_count"]
-                * 100
-            )
-            if corporation["characters_count"] > 0
-            else 0
-        )
-        is_compliant = compliance_p == 100
+        total = corporation["characters_count"]
+        unregistered = corporation["unregistered_count"]
+        compliance_p = round((total - unregistered) / total * 100) if total > 0 else 0
+        is_compliant = compliance_p == FULLY_COMPLIANT_PERCENT
         data.append(
             {
                 "id": corporation["corporation_id"],
@@ -220,7 +217,7 @@ def corporation_compliance_report_data(request) -> JsonResponse:
                 "unregistered_count": corporation["unregistered_count"],
                 "compliance_percent": compliance_p,
                 "is_compliant": is_compliant,
-                "is_partly_compliant": compliance_p >= 85,
+                "is_partly_compliant": compliance_p >= PARTLY_COMPLIANT_PERCENT,
                 "is_compliant_str": yesno_str(is_compliant),
             }
         )

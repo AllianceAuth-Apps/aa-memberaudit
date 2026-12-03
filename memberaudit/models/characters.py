@@ -402,7 +402,7 @@ class Character(models.Model):  # noqa: PLR0904
     def update_status_for_section(
         self, section: UpdateSection
     ) -> CharacterUpdateStatus | None:
-        "Return update status for a section when it exists or None."
+        """Return update status for a section when it exists or None."""
         section = self.UpdateSection(section)
         try:
             return self.update_status_set.get(section=section)
@@ -1019,19 +1019,23 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
 
         return self.run_started_at is not None and self.run_finished_at is None
 
+    @staticmethod
+    def _content_hash_field(hash_num: int) -> str:
+        """Return name of the content hash field for a hash number.
+
+        Falls back to the first field for unknown numbers.
+        """
+        if hash_num in {2, 3}:
+            return f"content_hash_{hash_num}"
+        return "content_hash_1"
+
     def has_changed(self, content: Any, hash_num: int = 1) -> bool:
         """Return True when given content is not the same as previous one, else False.
 
         Specify optionally which sub section to update via the hash_num (1, 2 or 3).
         """
         new_hash = self._calculate_hash(content)
-        if hash_num == 2:
-            content_hash = self.content_hash_2
-        elif hash_num == 3:
-            content_hash = self.content_hash_3
-        else:
-            content_hash = self.content_hash_1
-
+        content_hash = getattr(self, self._content_hash_field(hash_num))
         result = new_hash != content_hash
         return result
 
@@ -1041,12 +1045,7 @@ class CharacterUpdateStatus(AddGenericReprMixin, models.Model):
         Specify optionally which sub section to update via the hash_num (1, 2 or 3).
         """
         new_hash = self._calculate_hash(content)
-        if hash_num == 2:
-            self.content_hash_2 = new_hash
-        elif hash_num == 3:
-            self.content_hash_3 = new_hash
-        else:
-            self.content_hash_1 = new_hash
+        setattr(self, self._content_hash_field(hash_num), new_hash)
 
         self.save()
 

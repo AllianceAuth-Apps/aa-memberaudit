@@ -84,16 +84,13 @@ select = [
     "PLW1514", # unspecified-encoding
 ]
 ignore = [
-    "D104",    # missing docstring in public package
     "D105",    # missing docstring in magic method
     "D106",    # missing docstring in public nested class
-    "D107",    # missing docstring in __init__
     "N818",    # exception names without Error suffix
     "PGH003",  # blanket type: ignore (no type checker configured)
     "PLC0415", # import-outside-toplevel
     "PLR0911", # too-many-return-statements
     "PLR0913", # too-many-arguments
-    "PLR2004", # magic-value-comparison
     "RET504",  # unnecessary assignment before return
 ]
 
@@ -123,7 +120,7 @@ django = ["django", "django_webtest", "esi", "eveuniverse"]
 allianceauth = ["allianceauth", "app_utils"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["PLR0914", "PLR0915", "D", "ARG", "N"]
+"**/tests/**" = ["PLR0914", "PLR0915", "PLR2004", "D", "ARG", "N"]
 "testauth/**" = ["D", "PGH004"]
 "docs/conf.py" = ["A"]
 "memberaudit/views/*.py" = ["ARG001"]

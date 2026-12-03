@@ -9,6 +9,10 @@ from eveuniverse.models import EveEntity, EveType
 
 from allianceauth.services.hooks import get_extension_logger
 
+from memberaudit.constants import (
+    BLUEPRINT_COPY_RAW_QUANTITY,
+    BLUEPRINT_ORIGINAL_RAW_QUANTITY,
+)
 from memberaudit.helpers import EveEntityIdsMixin
 from memberaudit.managers.character_sections_1 import (
     CharacterAssetManager,
@@ -473,12 +477,12 @@ class CharacterContractItem(AddGenericReprMixin, models.Model):
     @property
     def is_blueprint_original(self) -> bool:
         """Return True if item is an original blueprint, else False."""
-        return self.raw_quantity == -1
+        return self.raw_quantity == BLUEPRINT_ORIGINAL_RAW_QUANTITY
 
     @property
     def is_blueprint_copy(self) -> bool:
         """Return True if item is a blueprint copy, else False."""
-        return self.raw_quantity == -2
+        return self.raw_quantity == BLUEPRINT_COPY_RAW_QUANTITY
 
     @property
     def is_blueprint(self) -> bool:

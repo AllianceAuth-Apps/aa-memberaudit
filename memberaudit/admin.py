@@ -87,6 +87,7 @@ class ComplianceGroupDesignationForm(forms.ModelForm):
         fields = ("group",)
 
     def __init__(self, *args, **kwargs):
+        """Limit group choices to internal groups not yet designated."""
         super().__init__(*args, **kwargs)
         try:
             self.fields["group"].queryset = Group.objects.filter(
@@ -280,6 +281,7 @@ class CharacterStateListFilter(admin.SimpleListFilter):
     _NO_MAIN_KEY = "_NO_MAIN"
 
     def __init__(self, *args, **kwargs) -> None:
+        """Load state names ordered by priority."""
         self._states = State.objects.order_by("-priority").values_list(
             "name", flat=True
         )

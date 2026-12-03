@@ -45,6 +45,9 @@ if TYPE_CHECKING:
 
 logger = get_extension_logger(__name__)
 
+ESI_MAIL_HEADERS_PAGE_SIZE = 50
+"""Max number of mail headers ESI returns per request."""
+
 
 class CharacterCorporationHistoryManager(GenericUpdateComplexObjMixin, models.Manager):
     def update_or_create_esi(
@@ -493,7 +496,10 @@ class CharacterMailManager(models.Manager):
 
             mail_headers = [obj.model_dump() for obj in headers]
             mail_headers_all += mail_headers
-            if len(mail_headers) < 50 or len(mail_headers_all) >= MEMBERAUDIT_MAX_MAILS:
+            if (
+                len(mail_headers) < ESI_MAIL_HEADERS_PAGE_SIZE
+                or len(mail_headers_all) >= MEMBERAUDIT_MAX_MAILS
+            ):
                 break
 
             last_mail_id = min(mail["mail_id"] for mail in mail_headers)

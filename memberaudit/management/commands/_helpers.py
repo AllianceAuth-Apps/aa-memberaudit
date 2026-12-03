@@ -30,7 +30,7 @@ class Table:
 
     def __init__(self, default_alignment="left") -> None:
         self._rows: list[tuple[str, ...]] = []
-        self._column_width: tuple[int, ...] = tuple()
+        self._column_widths: tuple[int, ...] = tuple()
         self._alignment: list[Table.Alignment] = []
         self._default_alignment = self.Alignment(default_alignment)
 

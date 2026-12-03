@@ -125,6 +125,11 @@ class DataExporter(ABC):
     """Base class for all data exporters."""
 
     def __init__(self) -> None:
+        """Prepare the queryset and validate the subclass attributes.
+
+        Raises:
+            ValueError: When topic or description are missing or topic is invalid.
+        """
         self.queryset = self.get_queryset()
         self._now = now()
         if not hasattr(self, "topic"):

@@ -15,6 +15,7 @@ class MemberauditMenuItem(MenuItemHook):
     """A class to ensure only authorized users will see the menu entry."""
 
     def __init__(self):
+        """Create the menu entry for Member Audit."""
         MenuItemHook.__init__(
             self,
             MEMBERAUDIT_APP_NAME,

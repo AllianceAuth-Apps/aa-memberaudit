@@ -6,6 +6,8 @@ from eveuniverse.models import EveType
 
 from memberaudit.core.skills import Skill, compress_skills
 
+MAX_SKILL_LEVEL = 5
+
 
 class SkillPlanError(Exception):
     """Base error for Skill Plan."""
@@ -55,7 +57,7 @@ class SkillPlan:
             if skill_level is None:
                 issues.append(f"Could not identify skill level. Ignored line: {line}")
                 continue
-            if skill_level < 1 or skill_level > 5:
+            if skill_level < 1 or skill_level > MAX_SKILL_LEVEL:
                 issues.append(f"Invalid skill level. Ignored line: {line}")
                 continue
             skill_name = " ".join(words)
