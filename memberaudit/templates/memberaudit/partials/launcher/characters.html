@@ -60,7 +60,11 @@
         <p class="text-muted">
             <i class="fas fa-crown"></i> {% translate 'Main character' %}&nbsp;|&nbsp;
             <i class="far fa-eye"></i> {% translate 'Currently shared with others' %}&nbsp;|&nbsp;
-            ⬤ {% translate 'Update status' %}
+            <span class="text-danger">⬤</span><span class="text-warning">⬤</span><span class="text-muted">⬤</span>
+            <span class="text-tooltip" title="{% translate 'Only shown when a character has an update issue:' %}
+{% translate 'Red: Errors occurred during update' %}
+{% translate 'Yellow: Some sections have not been updated yet or have a token issue' %}
+{% translate 'Grey: Updates are disabled for this character' %}">{% translate 'Update issue' %}</span>
         </p>
     </div>
 </div>
