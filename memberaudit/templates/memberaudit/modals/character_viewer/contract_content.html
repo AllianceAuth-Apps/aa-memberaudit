@@ -32,8 +32,10 @@
                 </dd>
                 <dt>{% translate 'Date Issued:' %}</dt> <dd>{{ contract.date_issued|date:MY_DATETIME_FORMAT }}</dd>
                 <dt>{% translate 'Expiration Date:' %}</dt> <dd>{{ contract.date_expired|date:MY_DATETIME_FORMAT }}</dd>
-                <hr>
-                {% if contract.contract_type == contract.TYPE_COURIER %}
+            </dl>
+            <hr>
+            {% if contract.contract_type == contract.TYPE_COURIER %}
+                <dl>
                     <dt>{% translate 'Complete In:' %}</dt> <dd>{{ contract.days_to_complete }}</dd>
                     <dt>{% translate 'Volume:' %}</dt> <dd>{{ contract.volume|floatformat:2|intcomma }} {% translate 'm3' %}</dd>
                     <dt>{% translate 'Reward:' %}</dt> <dd>{{ contract.reward|floatformat:2|intcomma }} {% translate 'ISK' %}</dd>
@@ -44,42 +46,44 @@
                             {{ contract.end_location.name }}
                         </a>
                     </dd>
-                {% elif contract.contract_type == contract.TYPE_ITEM_EXCHANGE %}
-                    {% if contract.price or has_items_requested %}
-                        <h4 class="text-danger">{% translate 'Buyer will pay' %}</h4>
-                        {% if contract.price %}
-                            <p>{{ contract.price|floatformat:2|intcomma }} {% translate 'ISK' %}</p>
-                        {% endif %}
-                        {% if has_items_requested %}
-                            {% include "memberaudit/modals/character_viewer/contract_items.html" with table_name="tab_contract_items_requested" %}
-                        {% endif %}
+                </dl>
+            {% elif contract.contract_type == contract.TYPE_ITEM_EXCHANGE %}
+                {% if contract.price or has_items_requested %}
+                    <h4 class="text-danger">{% translate 'Buyer will pay' %}</h4>
+                    {% if contract.price %}
+                        <p>{{ contract.price|floatformat:2|intcomma }} {% translate 'ISK' %}</p>
                     {% endif %}
-
-                    <hr>
-
-                    {% if contract.reward or has_items_included %}
-                        <h4 class="text-success">{% translate 'Buyer will get' %}</h4>
-                        {% if contract.reward %}
-                            <p>{{ contract.reward|floatformat:2|intcomma }} {% translate 'ISK' %}</p>
-                        {% endif %}
-                        {% if has_items_included %}
-                            {% include "memberaudit/modals/character_viewer/contract_items.html" with table_name="tab_contract_items_included" %}
-                        {% endif %}
+                    {% if has_items_requested %}
+                        {% include "memberaudit/modals/character_viewer/contract_items.html" with table_name="tab_contract_items_requested" %}
                     {% endif %}
-                {% elif contract.contract_type == contract.TYPE_AUCTION %}
-                    <dt>{% translate 'Starting Bid:' %}</dt> <dd>{{ contract.price|floatformat:2|intcomma }}</dd>
-                    <dt>{% translate 'Buyout Price:' %}</dt> <dd>{{ contract.buyout|floatformat:2|intcomma }}</dd>
-                    <dt>{% translate 'Current Bid:' %}</dt> <dd>{{ current_bid|floatformat:2|intcomma }} ({{ bids_count }} {% translate 'so far' %})</dd>
-                    <dt>{% translate 'Time Left:' %}</dt> <dd>{{ contract.date_expired|timeuntil }}</dd>
+                {% endif %}
 
-                    <hr>
+                <hr>
 
+                {% if contract.reward or has_items_included %}
                     <h4 class="text-success">{% translate 'Buyer will get' %}</h4>
+                    {% if contract.reward %}
+                        <p>{{ contract.reward|floatformat:2|intcomma }} {% translate 'ISK' %}</p>
+                    {% endif %}
                     {% if has_items_included %}
                         {% include "memberaudit/modals/character_viewer/contract_items.html" with table_name="tab_contract_items_included" %}
                     {% endif %}
                 {% endif %}
-            </dl>
+            {% elif contract.contract_type == contract.TYPE_AUCTION %}
+                <dl>
+                    <dt>{% translate 'Starting Bid:' %}</dt> <dd>{{ contract.price|floatformat:2|intcomma }}</dd>
+                    <dt>{% translate 'Buyout Price:' %}</dt> <dd>{{ contract.buyout|floatformat:2|intcomma }}</dd>
+                    <dt>{% translate 'Current Bid:' %}</dt> <dd>{{ current_bid|floatformat:2|intcomma }} ({{ bids_count }} {% translate 'so far' %})</dd>
+                    <dt>{% translate 'Time Left:' %}</dt> <dd>{{ contract.date_expired|timeuntil }}</dd>
+                </dl>
+
+                <hr>
+
+                <h4 class="text-success">{% translate 'Buyer will get' %}</h4>
+                {% if has_items_included %}
+                    {% include "memberaudit/modals/character_viewer/contract_items.html" with table_name="tab_contract_items_included" %}
+                {% endif %}
+            {% endif %}
         {% endif %}
     </div>
     <div class="modal-footer">

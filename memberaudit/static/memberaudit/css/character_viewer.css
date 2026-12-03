@@ -178,6 +178,10 @@
         font-size: 18px;
     }
 
+    .mail-body {
+        white-space: pre-line;
+    }
+
     /* Mining Ledger */
     #tab_mining_ledger tbody td:nth-child(3) {
         text-align: right;
