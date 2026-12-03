@@ -1,7 +1,5 @@
 """Managers for general models."""
 
-# pylint: disable=redefined-builtin,missing-class-docstring,too-many-positional-arguments
-
 from __future__ import annotations
 
 import datetime as dt
@@ -664,6 +662,7 @@ class SkillSetManagerBase(models.Manager):
         self,
         name: str,
         skills: List[Skill],
+        *,
         source: str,
         user: Optional[User] = None,
         skill_set_group=None,

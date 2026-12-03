@@ -428,7 +428,7 @@ class TestUpdateComplianceGroupDesignations(NoSocketsTestCase):
         self.assertTrue(mock_update_user.called)
 
 
-@patch(TASKS_PATH + ".esi_status.unavailable_sections", lambda: set())
+@patch(TASKS_PATH + ".esi_status.unavailable_sections", set)
 @patch(TASKS_PATH + ".check_character_consistency", spec=True)
 @patch(TASKS_PATH + ".update_character", spec=True)
 class TestUpdateAllCharacters(NoSocketsTestCase):

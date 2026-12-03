@@ -13,9 +13,7 @@ If you are on Windows or Linux you can use the [AA guide for setting up a dev en
 
 ## Coding style
 
-Our project follow the same coding style as the Django project: [Django Coding Style](https://docs.djangoproject.com/en/4.2/internals/contributing/writing-code/coding-style/). This includes pre-commit, black, isort & flake8.
-
-In addition we use [pylint](https://pylint.readthedocs.io/en/latest/) to identify issues, ensure adherence to coding standards and identify code smells for refactoring.
+Our project follow the same coding style as the Django project: [Django Coding Style](https://docs.djangoproject.com/en/4.2/internals/contributing/writing-code/coding-style/). We use [ruff](https://docs.astral.sh/ruff/) for formatting and linting, which runs as part of our [pre-commit](https://pre-commit.com/) checks. The ruff configuration is in `pyproject.toml`.
 
 ## Branching
 
@@ -34,14 +32,14 @@ We are using [Python unittest](https://docs.python.org/3/library/unittest.html) 
 
 ## Creating the merge request
 
-Before submitting the merge request we recommend to execute these two tox runs locally and make sure they pass.
+Before submitting the merge request we recommend to run these checks locally and make sure they pass.
 
 ```sh
-tox -e pylint
+pre-commit run --all-files
 ```
 
 ```sh
-tox -e py311-django40
+tox -e py312-django52
 ```
 
 Please feel free to create your merge request early and while you are still not finished developing to flag that you are working on a specific topic. Merge request that are not yet ready to review should be marked as DRAFT.

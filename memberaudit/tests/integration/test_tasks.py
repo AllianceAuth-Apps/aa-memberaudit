@@ -147,7 +147,7 @@ class TestUpdateCharacterWithRejectedToken(TestCaseWithClearCache):
 
 
 @override_settings(CELERY_ALWAYS_EAGER=True, CELERY_EAGER_PROPAGATES_EXCEPTIONS=True)
-@patch(TASKS_PATH + ".esi_status.unavailable_sections", lambda: set())
+@patch(TASKS_PATH + ".esi_status.unavailable_sections", set)
 @patch(
     TASKS_PATH + ".enabled_sections_by_stale_minutes",
     lambda: [Character.UpdateSection.SHIP],

@@ -74,7 +74,7 @@ class TestCharacterContract_Summary(NoSocketsTestCase):
 
     def test_summary_multiple_item(self):
         contract = CharacterContractItemExchangeFactory(items=False)
-        CharacterContractItemFactory(contract=contract),
+        CharacterContractItemFactory(contract=contract)
         CharacterContractItemFactory(contract=contract)
         self.assertEqual(contract.summary(), "[Multiple Items]")
 

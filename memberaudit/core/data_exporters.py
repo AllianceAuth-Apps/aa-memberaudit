@@ -9,6 +9,8 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import List
 
+from typing_extensions import override
+
 from django.conf import settings
 from django.db import models
 from django.utils.timezone import now
@@ -216,6 +218,7 @@ class ContractExporter(DataExporter):
     topic = "contract"
     description = "List of contracts."
 
+    @override
     def get_queryset(self) -> models.QuerySet:
         return CharacterContract.objects.select_related(
             "acceptor",
@@ -228,6 +231,7 @@ class ContractExporter(DataExporter):
             "character",
         ).order_by("date_issued")
 
+    @override
     def format_obj(self, obj) -> dict:
         return {
             "owner character": obj.character.eve_character.character_name,
@@ -265,11 +269,13 @@ class ContractItemExporter(DataExporter):
         "List of items from contracts. Linked to Contract via 'contract pk' column."
     )
 
+    @override
     def get_queryset(self) -> models.QuerySet:
         return CharacterContractItem.objects.select_related(
             "contract", "eve_type"
         ).order_by("contract", "record_id")
 
+    @override
     def format_obj(self, obj) -> dict:
         return {
             "contract pk": obj.contract.pk,
@@ -291,11 +297,13 @@ class WalletJournalExporter(DataExporter):
     topic = "wallet-journal"
     description = "List of wallet journal entries."
 
+    @override
     def get_queryset(self) -> models.QuerySet:
         return CharacterWalletJournalEntry.objects.select_related(
             "first_party", "second_party", "character"
         ).order_by("date")
 
+    @override
     def format_obj(self, obj) -> dict:
         if not obj:
             return {}

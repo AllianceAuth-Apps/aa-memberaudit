@@ -1,6 +1,7 @@
 """Character finder views."""
 
 from dj_datatables_view.base_datatable_view import BaseDatatableView
+from typing_extensions import override
 
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
@@ -39,7 +40,6 @@ def character_finder(request) -> HttpResponse:
     )
 
 
-# pylint: disable=too-many-ancestors
 class CharacterFinderListJson(
     PermissionRequiredMixin, LoginRequiredMixin, BaseDatatableView
 ):
@@ -159,6 +159,7 @@ class CharacterFinderListJson(
             return qs.filter(**kwargs)
         return qs
 
+    @override
     def render_column(self, row, column):
         result = self._render_column_auth_character(row, column)
         if result:

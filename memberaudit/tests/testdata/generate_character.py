@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa: E402
 """
 This is a standalone scripts that generates a test character
 """

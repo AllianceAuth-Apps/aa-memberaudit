@@ -1,3 +1,7 @@
+"""Preload data required for this app from ESI."""
+
+from typing_extensions import override
+
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
@@ -10,8 +14,11 @@ logger = get_extension_logger(__name__)
 
 
 class Command(BaseCommand):
+    """Preload data required for this app from ESI."""
+
     help = "Preloads data required for this app from ESI"
 
+    @override
     def handle(self, *args, **options):
         call_command(
             "eveuniverse_load_types",

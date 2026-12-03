@@ -79,7 +79,8 @@ class _EveTypes:
             EveType.objects.select_related("eve_group")
             .prefetch_related("dogma_effects")
             .filter(
-                enabled_sections=EveType.enabled_sections.dogmas, name__in=type_names  # type: ignore
+                enabled_sections=EveType.enabled_sections.dogmas,  # type: ignore
+                name__in=type_names,
             )
         )
         eve_types = {obj.name: obj for obj in eve_types_query}
@@ -196,9 +197,9 @@ class _EftTextItem:
             if " subsystem " in empty_line_parsed:
                 return cls(slot_type=_EftSlotType.SUBSYSTEM_SLOT)
             return cls()
-        part = line.split()[-1]
+        part = line.rsplit(maxsplit=1)[-1]
         if "x" in part and part[1:].isdigit():
-            item_type = line.split(part)[0].strip()
+            item_type = line.split(part, maxsplit=1)[0].strip()
             quantity = part[1:]
             return cls(item_type=item_type, quantity=int(quantity))
         if "/OFFLINE" in line:
@@ -525,10 +526,9 @@ def _lines_to_text_sections(lines: List[str]) -> List[List[str]]:
     for line in lines[1:]:
         if line.strip():
             section_lines.append(line)
-        else:
-            if section_lines:
-                text_sections.append(section_lines)
-                section_lines = []
+        elif section_lines:
+            text_sections.append(section_lines)
+            section_lines = []
     if section_lines:
         text_sections.append(section_lines)
     return text_sections

@@ -1,6 +1,7 @@
 """Start update for updateable characters."""
 
 from tqdm import tqdm
+from typing_extensions import override
 
 from django.core.management.base import BaseCommand, CommandError
 
@@ -14,8 +15,11 @@ logger = get_extension_logger(__name__)
 
 
 class Command(BaseCommand):
+    """Start update for updateable characters."""
+
     help = str(__doc__)
 
+    @override
     def add_arguments(self, parser):
         parser.add_argument("sections", nargs="*", help="sections to update")
         parser.add_argument(
@@ -31,6 +35,7 @@ class Command(BaseCommand):
             help="Do NOT prompt the user for input of any kind",
         )
 
+    @override
     def handle(self, *args, **options):
         updateable_characters = Character.objects.filter(
             is_disabled=False,

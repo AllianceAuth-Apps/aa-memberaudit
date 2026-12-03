@@ -150,7 +150,7 @@ class TestRegularUpdates(NoSocketsTestCase):
         self.assertFalse(mock_unshare_expired_characters.apply_async.called)
 
 
-@patch(TASKS_PATH + ".esi_status.unavailable_sections", lambda: set())
+@patch(TASKS_PATH + ".esi_status.unavailable_sections", set)
 @override_settings(CELERY_ALWAYS_EAGER=True, CELERY_EAGER_PROPAGATES_EXCEPTIONS=True)
 class TestUpdateCharacter(NoSocketsTestCase):
     def test_should_update_all_sections(self):

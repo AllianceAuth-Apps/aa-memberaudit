@@ -1,7 +1,5 @@
 """Managers for character section models (1/3)."""
 
-# pylint: disable=missing-class-docstring,not-callable
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Iterable, List, Set

@@ -51,41 +51,78 @@ Documentation = "https://aa-memberaudit.readthedocs.io/en/latest/"
 [tool.flit.module]
 name = "memberaudit"
 
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-sections = [
-    "FUTURE",
-    "STDLIB",
-    "THIRDPARTY",
-    "DJANGO",
-    "ALLIANCEAUTH",
-    "FIRSTPARTY",
-    "LOCALFOLDER",
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+exclude = ["**/migrations/**"]
+preview = true
+explicit-preview-rules = true
+select = [
+    "E",      # pycodestyle
+    "W",      # pycodestyle
+    "F",      # pyflakes
+    "I",      # isort
+    "PL",     # pylint
+    "PLR0904", # too-many-public-methods (preview)
+    "PLR0914", # too-many-locals (preview)
+    "PLR0917", # too-many-positional-arguments (preview)
+    "PLR1702", # too-many-nested-blocks (preview)
+    "PLW1514", # unspecified-encoding (preview)
+    "ARG",    # unused-argument
+    "A",      # flake8-builtins
+    "N",      # invalid-name
+    "BLE",    # broad-exception-caught
+    "B",      # flake8-bugbear
+    "RET505", # no-else-return
+    "RET506", # no-else-raise
+    "RET508", # no-else-break
+    "UP031",  # consider-using-f-string
+    "G",      # logging-*-interpolation
+    "D100",   # missing-module-docstring
+    "D101",   # missing-class-docstring
+    "D102",   # missing-function-docstring (methods)
+    "D103",   # missing-function-docstring
+    "DJ",     # flake8-django
+    "PGH004", # blanket-noqa
 ]
-known_allianceauth = ["allianceauth", "app_utils"]
-known_django = ["django", "django_webtest", "esi", "eveuniverse"]
+ignore = [
+    "N818",    # exception names without Error suffix
+    "PLC0415", # import-outside-toplevel
+    "PLR0911", # too-many-return-statements
+    "PLR0913", # too-many-arguments
+    "PLR2004", # magic-value-comparison
+]
 
-[tool.pylint.'MASTER']
-ignore-patterns = ["__init__.py", "auth_hooks.py", "apps.py"]
-ignore-paths = ["^.*/tests/.*$", "^.*/migrations/.*$"]
+[tool.ruff.lint.flake8-builtins]
+ignorelist = ["id"]
 
-[tool.pylint.'BASIC']
-good-names = ["i", "j", "k", "ex", "id"]
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
 
-[tool.pylint.'FORMAT']
+[tool.ruff.lint.pycodestyle]
 max-line-length = 120
 
-[tool.pylint.'MESSAGES CONTROL']
-disable = [
-    "imported-auth-user",
-    "no-member",
-    "fixme",
-    "too-many-instance-attributes",
-    "too-few-public-methods",
-    "too-many-arguments",
-    "too-many-return-statements",
-    "duplicate-code",
-    "import-outside-toplevel",
-    "cyclic-import",
+[tool.ruff.lint.isort]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "django",
+    "allianceauth",
+    "first-party",
+    "local-folder",
 ]
+known-first-party = ["memberaudit", "testauth"]
+
+[tool.ruff.lint.isort.sections]
+django = ["django", "django_webtest", "esi", "eveuniverse"]
+allianceauth = ["allianceauth", "app_utils"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["PLR0914", "PLR0915", "D", "ARG", "N"]
+"testauth/**" = ["D", "PGH004"]
+"docs/conf.py" = ["A"]
+"memberaudit/views/*.py" = ["ARG001"]
+"memberaudit/managers/*.py" = ["D101"]

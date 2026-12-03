@@ -341,6 +341,11 @@ class CharacterRole(AddGenericReprMixin, models.Model):
             )
         ]
 
+    def __str__(self) -> str:
+        return (
+            f"{self.character}-{self.get_location_display()}-{self.get_role_display()}"
+        )
+
 
 class CharacterShip(AddGenericReprMixin, models.Model):
     """The current ship of a character."""
@@ -571,7 +576,7 @@ class CharacterStanding(AddGenericReprMixin, models.Model):
     def effective_standing(
         self,
         connections_skill_level: int,
-        criminal_connections_skill_level: int,  # pylint: disable=unused-argument
+        criminal_connections_skill_level: int,  # noqa: ARG002
         diplomacy_skill_level: int,
     ) -> float:
         """Return effective standing for this NPC after applying social skill."""

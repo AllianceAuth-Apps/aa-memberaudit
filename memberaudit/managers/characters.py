@@ -1,7 +1,5 @@
 """Manager for Character model."""
 
-# pylint: disable=missing-class-docstring
-
 import datetime as dt
 
 from django.contrib.auth.models import Permission, User

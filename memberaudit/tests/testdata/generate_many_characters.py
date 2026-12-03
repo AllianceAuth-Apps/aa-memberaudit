@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa: E402
 """This is a standalone scripts that generates many test characters for Member Audit."""
 
 import os
@@ -98,7 +98,7 @@ def main():
     ):
         try:
             eve_character, created = get_or_create_eve_character(character_id)
-        except Exception:
+        except Exception:  # noqa: BLE001
             continue
         if created:
             created_count += 1
@@ -116,7 +116,7 @@ def _delete_previous_test_characters(my_state):
         character_ownership__user__profile__state=my_state
     ).delete()
     if num > 0:
-        print(f"Deleted stale test characters.")
+        print("Deleted stale test characters.")
 
 
 def _get_or_create_state_for_test_users():
@@ -160,7 +160,7 @@ def get_or_create_eve_character(character_id: int) -> Tuple[Any, bool]:
 
 
 def add_invalid_assets_to_character(character: Character):
-    global next_location_id
+    global next_location_id  # noqa: PLW0603
 
     for _ in range(CORRUPTED_ASSETS_PER_CHARACTER):
         next_location_id += 1

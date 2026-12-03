@@ -66,7 +66,8 @@ def _dashboard_panel(request: HttpRequest) -> dict:
         mining_entries.filter(date__year=today.year, date__month=today.month)
         .annotate_pricing()
         .aggregate(Sum("total"))["total__sum"]
-    ) or 0
+        or 0
+    )
 
     wallet_entries = CharacterWalletJournalEntry.objects.filter(
         character__in=characters
