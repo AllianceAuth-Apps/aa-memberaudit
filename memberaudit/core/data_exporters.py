@@ -180,7 +180,7 @@ class DataExporter(ABC):
         Returns full path to CSV file.
         """
         output_file = self.output_path(destination)
-        with output_file.open("w", newline="") as csv_file:
+        with output_file.open("w", newline="", encoding="utf-8") as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=self.fieldnames())
             writer.writeheader()
             chunk_size = 1000
