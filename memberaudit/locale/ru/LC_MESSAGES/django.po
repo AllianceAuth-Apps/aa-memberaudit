@@ -6,15 +6,16 @@
 # Translators:
 # Николай Постников, 2023
 # Тимур Шихалиев, 2023
+# - -, 2023
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-08 13:14+0200\n"
+"POT-Creation-Date: 2026-12-03 12:40+0100\n"
 "PO-Revision-Date: 2020-12-07 21:40+0000\n"
-"Last-Translator: Тимур Шихалиев, 2023\n"
+"Last-Translator: - -, 2023\n"
 "Language-Team: Russian (https://app.transifex.com/kalkoken-apps/teams/107978/ru/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,7 +23,139 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: app_settings.py:10
+#: admin.py:55
+msgid "Delete selected objects"
+msgstr ""
+
+#: admin.py:66
+#, python-format
+msgid "Started deleting %d %s objects. This can take a minute."
+msgstr ""
+
+#: admin.py:75
+msgid "Are you sure you want to delete these objects?"
+msgstr ""
+
+#: admin.py:125
+msgid "Restricted to states"
+msgstr ""
+
+#: admin.py:227 admin.py:455
+msgid "update status"
+msgstr ""
+
+#: admin.py:253 admin.py:435
+msgid "state"
+msgstr ""
+
+#: admin.py:279
+msgid "No main"
+msgstr ""
+
+#: admin.py:307
+#, python-format
+msgid "Started updating %(section)s for %(count)s characters."
+msgstr ""
+
+#: admin.py:410 models/characters.py:247
+msgid "character"
+msgstr "персонажа"
+
+#: admin.py:414
+msgid "enabled"
+msgstr ""
+
+#: admin.py:418
+msgid "shared"
+msgstr ""
+
+#: admin.py:424
+msgid "main"
+msgstr ""
+
+#: admin.py:445
+msgid "organization"
+msgstr ""
+
+#: admin.py:465
+msgid "created"
+msgstr ""
+
+#: admin.py:469
+msgid "updated"
+msgstr ""
+
+#: admin.py:481
+msgid "Update all for selected characters"
+msgstr ""
+
+#: admin.py:494
+#, python-format
+msgid "Started updating %d characters."
+msgstr ""
+
+#: admin.py:498
+msgid "Enable selected characters and reset token notifications"
+msgstr ""
+
+#: admin.py:505
+#, python-format
+msgid "Enabled %d characters."
+msgstr ""
+
+#: admin.py:507
+msgid "Disable selected characters"
+msgstr ""
+
+#: admin.py:511
+#, python-format
+msgid "Disabled %d characters."
+msgstr ""
+
+#: admin.py:513
+msgid "Unshare selected characters"
+msgstr ""
+
+#: admin.py:517
+#, python-format
+msgid "Unshared %d characters."
+msgstr ""
+
+#: admin.py:534
+msgid "category"
+msgstr ""
+
+#: admin.py:594 models/general.py:323 models/general.py:366
+msgid "name"
+msgstr "название"
+
+#: admin.py:598
+msgid "solar system"
+msgstr ""
+
+#: admin.py:602
+msgid "type"
+msgstr ""
+
+#: admin.py:606
+msgid "group"
+msgstr ""
+
+#: admin.py:670
+#, python-format
+msgid "Skill '%s' must have a level."
+msgstr ""
+
+#: admin.py:801
+msgid "Clone selected skill sets"
+msgstr ""
+
+#: admin.py:806
+#, python-format
+msgid "Cloned %d skill sets."
+msgstr ""
+
+#: app_settings.py:8
 msgid "Member Audit"
 msgstr "Просмотр пилотов"
 
@@ -46,728 +179,773 @@ msgstr "плохая репутация"
 msgid "terrible standing"
 msgstr "ужасная репутация"
 
-#: models/character_sections_1.py:182
+#: models/character_sections_1.py:207
 msgid "alliance"
 msgstr "альянс"
 
-#: models/character_sections_1.py:183
+#: models/character_sections_1.py:208
 msgid "corporation"
 msgstr "корпорация"
 
-#: models/character_sections_1.py:184
+#: models/character_sections_1.py:209
 msgid "private"
 msgstr "частный"
 
-#: models/character_sections_1.py:185
+#: models/character_sections_1.py:210
 msgid "public"
 msgstr "общий"
 
-#: models/character_sections_1.py:205
+#: models/character_sections_1.py:230
 msgid "canceled"
 msgstr "отменено"
 
-#: models/character_sections_1.py:206
+#: models/character_sections_1.py:231
 msgid "deleted"
 msgstr "удалено"
 
-#: models/character_sections_1.py:207
+#: models/character_sections_1.py:232
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:14
 msgid "failed"
 msgstr "неудачный"
 
-#: models/character_sections_1.py:208
+#: models/character_sections_1.py:233
 msgid "finished"
 msgstr "завершен"
 
-#: models/character_sections_1.py:209
+#: models/character_sections_1.py:234
 msgid "finished contractor"
 msgstr "конечный исполнитель"
 
-#: models/character_sections_1.py:210
+#: models/character_sections_1.py:235
 msgid "finished issuer"
 msgstr "конечный создатель"
 
-#: models/character_sections_1.py:211 models/characters.py:146
+#: models/character_sections_1.py:236 models/characters.py:170
 msgid "in progress"
 msgstr "выполняется "
 
-#: models/character_sections_1.py:212
+#: models/character_sections_1.py:237
 msgid "outstanding"
 msgstr "не выполнен"
 
-#: models/character_sections_1.py:213
+#: models/character_sections_1.py:238
 msgid "rejected"
 msgstr "отклонен"
 
-#: models/character_sections_1.py:214
+#: models/character_sections_1.py:239
 msgid "reversed"
 msgstr "отменен"
 
-#: models/character_sections_1.py:235
+#: models/character_sections_1.py:260
 msgid "auction"
 msgstr "аукцион"
 
-#: models/character_sections_1.py:236
+#: models/character_sections_1.py:261
 msgid "courier"
 msgstr "курьер"
 
-#: models/character_sections_1.py:237
+#: models/character_sections_1.py:262
 msgid "item exchange"
 msgstr "обмен"
 
-#: models/character_sections_1.py:238
+#: models/character_sections_1.py:263
 msgid "loan"
 msgstr "заем"
 
-#: models/character_sections_1.py:239
+#: models/character_sections_1.py:264
 msgid "unknown"
 msgstr "неизвестно"
 
-#: models/character_sections_1.py:401
+#: models/character_sections_1.py:426
 msgid "[Multiple Items]"
 msgstr "[Несколько предметов]"
 
-#: models/character_sections_2.py:78
+#: models/character_sections_2.py:76
 msgid "male"
 msgstr "мужчина"
 
-#: models/character_sections_2.py:79
+#: models/character_sections_2.py:77
 msgid "female"
 msgstr "женщина"
 
-#: models/character_sections_2.py:148
+#: models/character_sections_2.py:146
 msgid "Paladin Crusader"
 msgstr "Paladin Crusader"
 
-#: models/character_sections_2.py:149
+#: models/character_sections_2.py:147
 msgid "Templar Lieutenant"
 msgstr "Templar Lieutenant"
 
-#: models/character_sections_2.py:150
+#: models/character_sections_2.py:148
 msgid "Cardinal Lieutenant"
 msgstr "Cardinal Lieutenant"
 
-#: models/character_sections_2.py:151
+#: models/character_sections_2.py:149
 msgid "Arch Lieutenant"
 msgstr "Arch Lieutenant"
 
-#: models/character_sections_2.py:152
+#: models/character_sections_2.py:150
 msgid "Imperial Major"
 msgstr "Imperial Major"
 
-#: models/character_sections_2.py:153
+#: models/character_sections_2.py:151
 msgid "Marshal Commander"
 msgstr "Marshal Commander"
 
-#: models/character_sections_2.py:154
+#: models/character_sections_2.py:152
 msgid "Imperator Commander"
 msgstr "Imperator Commander"
 
-#: models/character_sections_2.py:155
+#: models/character_sections_2.py:153
 msgid "Tribunus Colonel"
 msgstr "Tribunus Colonel"
 
-#: models/character_sections_2.py:156
+#: models/character_sections_2.py:154
 msgid "Legatus Commodore"
 msgstr "Legatus Commodore"
 
-#: models/character_sections_2.py:157
+#: models/character_sections_2.py:155
 msgid "Divine Commodore"
 msgstr "Divine Commodore"
 
-#: models/character_sections_2.py:160
+#: models/character_sections_2.py:158
 msgid "Protectorate Ensign"
 msgstr "Protectorate Ensign"
 
-#: models/character_sections_2.py:161
+#: models/character_sections_2.py:159
 msgid "Second Lieutenant"
 msgstr "Second Lieutenant"
 
-#: models/character_sections_2.py:162
+#: models/character_sections_2.py:160
 msgid "First Lieutenant"
 msgstr "First Lieutenant"
 
-#: models/character_sections_2.py:163
+#: models/character_sections_2.py:161
 msgid "Captain"
 msgstr "Captain"
 
-#: models/character_sections_2.py:164
+#: models/character_sections_2.py:162
 msgid "Major"
 msgstr "Major"
 
-#: models/character_sections_2.py:165
+#: models/character_sections_2.py:163
 msgid "Lieutenant Colonel"
 msgstr "Lieutenant Colonel"
 
-#: models/character_sections_2.py:166
+#: models/character_sections_2.py:164
 msgid "Colonel"
 msgstr "Colonel"
 
-#: models/character_sections_2.py:167
+#: models/character_sections_2.py:165
 msgid "Wing Commander"
 msgstr "Wing Commander"
 
-#: models/character_sections_2.py:168
+#: models/character_sections_2.py:166
 msgid "Strike Commander"
 msgstr "Strike Commander"
 
-#: models/character_sections_2.py:169
+#: models/character_sections_2.py:167
 msgid "Brigadier General"
 msgstr "Brigadier General"
 
-#: models/character_sections_2.py:172
+#: models/character_sections_2.py:170
 msgid "Federation Minuteman"
 msgstr "Federation Minuteman"
 
-#: models/character_sections_2.py:173
+#: models/character_sections_2.py:171
 msgid "Defender Lieutenant"
 msgstr "Defender Lieutenant"
 
-#: models/character_sections_2.py:174
+#: models/character_sections_2.py:172
 msgid "Guardian Lieutenant"
 msgstr "Guardian Lieutenant"
 
-#: models/character_sections_2.py:175
+#: models/character_sections_2.py:173
 msgid "Lieutenant Sentinel"
 msgstr "Lieutenant Sentinel"
 
-#: models/character_sections_2.py:176
+#: models/character_sections_2.py:174
 msgid "Shield Commander"
 msgstr "Shield Commander"
 
-#: models/character_sections_2.py:177
+#: models/character_sections_2.py:175
 msgid "Aegis Commander"
 msgstr "Aegis Commander"
 
-#: models/character_sections_2.py:178
+#: models/character_sections_2.py:176
 msgid "Vice Commander"
 msgstr "Vice Commander"
 
-#: models/character_sections_2.py:179
+#: models/character_sections_2.py:177
 msgid "Major General"
 msgstr "Major General"
 
-#: models/character_sections_2.py:180
+#: models/character_sections_2.py:178
 msgid "Lieutenant General"
 msgstr "Lieutenant General"
 
-#: models/character_sections_2.py:181
+#: models/character_sections_2.py:179
 msgid "Luminaire General"
 msgstr "Luminaire General"
 
-#: models/character_sections_2.py:184
+#: models/character_sections_2.py:182
 msgid "Nation Warrior"
 msgstr "Nation Warrior"
 
-#: models/character_sections_2.py:185
+#: models/character_sections_2.py:183
 msgid "Spike Lieutenant"
 msgstr "Spike Lieutenant"
 
-#: models/character_sections_2.py:186
+#: models/character_sections_2.py:184
 msgid "Spear Lieutenant"
 msgstr "Spear Lieutenant"
 
-#: models/character_sections_2.py:187
+#: models/character_sections_2.py:185
 msgid "Venge Captain"
 msgstr "Venge Captain"
 
-#: models/character_sections_2.py:188
+#: models/character_sections_2.py:186
 msgid "Lance Commander"
 msgstr "Lance Commander"
 
-#: models/character_sections_2.py:189
+#: models/character_sections_2.py:187
 msgid "Blade Commander"
 msgstr "Blade Commander"
 
-#: models/character_sections_2.py:190
+#: models/character_sections_2.py:188
 msgid "Talon Commander"
 msgstr "Talon Commander"
 
-#: models/character_sections_2.py:191
+#: models/character_sections_2.py:189
 msgid "Voshud Major"
 msgstr "Voshud Major"
 
-#: models/character_sections_2.py:192
+#: models/character_sections_2.py:190
 msgid "Matar Colonel"
 msgstr "Matar Colonel"
 
-#: models/character_sections_2.py:193
+#: models/character_sections_2.py:191
 msgid "Valklear General"
 msgstr "Valklear General"
 
-#: models/character_sections_3.py:125
+#: models/character_sections_3.py:132
 msgid "base"
-msgstr ""
-
-#: models/character_sections_3.py:126
-msgid "headquarters"
-msgstr ""
-
-#: models/character_sections_3.py:127
-msgid "other"
-msgstr ""
-
-#: models/character_sections_3.py:128
-msgid "universal"
-msgstr ""
+msgstr "станция"
 
 #: models/character_sections_3.py:133
-msgid "account take 1"
-msgstr ""
+msgid "headquarters"
+msgstr "штаб-квартиры"
 
 #: models/character_sections_3.py:134
-msgid "account take 2"
-msgstr ""
+msgid "other"
+msgstr "остальное"
 
 #: models/character_sections_3.py:135
-msgid "account take 3"
-msgstr ""
-
-#: models/character_sections_3.py:136
-msgid "account take 4"
-msgstr ""
-
-#: models/character_sections_3.py:137
-msgid "account take 5"
-msgstr ""
-
-#: models/character_sections_3.py:138
-msgid "account take 6"
-msgstr ""
-
-#: models/character_sections_3.py:139
-msgid "account take 7"
-msgstr ""
+msgid "universal"
+msgstr "универсальный"
 
 #: models/character_sections_3.py:140
-msgid "accountant"
-msgstr ""
+msgid "account take 1"
+msgstr "счёт 1"
 
 #: models/character_sections_3.py:141
-msgid "auditor"
-msgstr ""
+msgid "account take 2"
+msgstr "счёт 2"
 
 #: models/character_sections_3.py:142
-msgid "communications officer"
-msgstr ""
+msgid "account take 3"
+msgstr "счёт 3"
 
 #: models/character_sections_3.py:143
-msgid "config equipment"
-msgstr ""
+msgid "account take 4"
+msgstr "счёт 4"
 
 #: models/character_sections_3.py:144
-msgid "config starbase equipment"
-msgstr ""
+msgid "account take 5"
+msgstr "счёт 5"
 
 #: models/character_sections_3.py:145
-msgid "container take 1"
-msgstr ""
+msgid "account take 6"
+msgstr "счёт 6"
 
 #: models/character_sections_3.py:146
-msgid "container take 2"
-msgstr ""
+msgid "account take 7"
+msgstr "счёт 7"
 
 #: models/character_sections_3.py:147
-msgid "container take 3"
-msgstr ""
+msgid "accountant"
+msgstr "бухгалтер"
 
 #: models/character_sections_3.py:148
-msgid "container take 4"
-msgstr ""
+msgid "auditor"
+msgstr "аудитор"
 
 #: models/character_sections_3.py:149
-msgid "container take 5"
+msgid "brand manager"
 msgstr ""
 
 #: models/character_sections_3.py:150
-msgid "container take 6"
-msgstr ""
+msgid "communications officer"
+msgstr "начальник связи"
 
 #: models/character_sections_3.py:151
-msgid "container take 7"
-msgstr ""
+msgid "config equipment"
+msgstr "конфигурация оборудования"
 
 #: models/character_sections_3.py:152
-msgid "contract manager"
-msgstr ""
+msgid "config starbase equipment"
+msgstr "конфигурация оборудования звездной базы"
 
 #: models/character_sections_3.py:153
-msgid "diplomat"
-msgstr ""
+msgid "container take 1"
+msgstr "контейнер 1"
 
 #: models/character_sections_3.py:154
-msgid "director"
-msgstr ""
+msgid "container take 2"
+msgstr "контейнер 2"
 
 #: models/character_sections_3.py:155
-msgid "factory manager"
-msgstr ""
+msgid "container take 3"
+msgstr "контейнер 3"
 
 #: models/character_sections_3.py:156
-msgid "fitting manager"
-msgstr ""
+msgid "container take 4"
+msgstr "контейнер 4"
 
 #: models/character_sections_3.py:157
-msgid "hangar query 1"
-msgstr ""
+msgid "container take 5"
+msgstr "контейнер 5"
 
 #: models/character_sections_3.py:158
-msgid "hangar query 2"
-msgstr ""
+msgid "container take 6"
+msgstr "контейнер 6"
 
 #: models/character_sections_3.py:159
-msgid "hangar query 3"
-msgstr ""
+msgid "container take 7"
+msgstr "контейнер 7"
 
 #: models/character_sections_3.py:160
-msgid "hangar query 4"
-msgstr ""
+msgid "contract manager"
+msgstr "менеджер по контрактам"
 
 #: models/character_sections_3.py:161
-msgid "hangar query 5"
+msgid "deliveries container take"
 msgstr ""
 
 #: models/character_sections_3.py:162
-msgid "hangar query 6"
+msgid "deliveries query"
 msgstr ""
 
 #: models/character_sections_3.py:163
-msgid "hangar query 7"
+msgid "deliveries take"
 msgstr ""
 
 #: models/character_sections_3.py:164
-msgid "hangar take 1"
-msgstr ""
+msgid "diplomat"
+msgstr "дипломат"
 
 #: models/character_sections_3.py:165
-msgid "hangar take 2"
-msgstr ""
+msgid "director"
+msgstr "директор"
 
 #: models/character_sections_3.py:166
-msgid "hangar take 3"
-msgstr ""
+msgid "factory manager"
+msgstr "директор предприятия"
 
 #: models/character_sections_3.py:167
-msgid "hangar take 4"
-msgstr ""
+msgid "fitting manager"
+msgstr "менеджер по оснащению"
 
 #: models/character_sections_3.py:168
-msgid "hangar take 5"
-msgstr ""
+msgid "hangar query 1"
+msgstr "ангар 1"
 
 #: models/character_sections_3.py:169
-msgid "hangar take 6"
-msgstr ""
+msgid "hangar query 2"
+msgstr "ангар 2"
 
 #: models/character_sections_3.py:170
-msgid "hangar take 7"
-msgstr ""
+msgid "hangar query 3"
+msgstr "ангар 3"
 
 #: models/character_sections_3.py:171
-msgid "junior accountant"
-msgstr ""
+msgid "hangar query 4"
+msgstr "ангар 4"
 
 #: models/character_sections_3.py:172
-msgid "personnel manager"
-msgstr ""
+msgid "hangar query 5"
+msgstr "ангар 5"
 
 #: models/character_sections_3.py:173
-msgid "rent factory facility"
-msgstr ""
+msgid "hangar query 6"
+msgstr "ангар 6"
 
 #: models/character_sections_3.py:174
-msgid "rent office"
-msgstr ""
+msgid "hangar query 7"
+msgstr "ангар 7"
 
 #: models/character_sections_3.py:175
-msgid "rent research facility"
-msgstr ""
+msgid "hangar take 1"
+msgstr "ангар 1"
 
 #: models/character_sections_3.py:176
-msgid "security officer"
-msgstr ""
+msgid "hangar take 2"
+msgstr "ангар 2"
 
 #: models/character_sections_3.py:177
-msgid "skill plan manager"
-msgstr ""
+msgid "hangar take 3"
+msgstr "ангар 3"
 
 #: models/character_sections_3.py:178
-msgid "starbase defense operator"
-msgstr ""
+msgid "hangar take 4"
+msgstr "ангар 4"
 
 #: models/character_sections_3.py:179
-msgid "starbase fuel technician"
-msgstr ""
+msgid "hangar take 5"
+msgstr "ангар 5"
 
 #: models/character_sections_3.py:180
-msgid "station manager"
-msgstr ""
+msgid "hangar take 6"
+msgstr "ангар 6"
 
 #: models/character_sections_3.py:181
+msgid "hangar take 7"
+msgstr "ангар 7"
+
+#: models/character_sections_3.py:182
+msgid "junior accountant"
+msgstr "младший бухгалтер"
+
+#: models/character_sections_3.py:183
+msgid "personnel manager"
+msgstr "менеджер по кадрам"
+
+#: models/character_sections_3.py:184
+msgid "project manager"
+msgstr ""
+
+#: models/character_sections_3.py:185
+msgid "rent factory facility"
+msgstr "арендовать производственные мощности"
+
+#: models/character_sections_3.py:186
+msgid "rent office"
+msgstr "арендовать офис"
+
+#: models/character_sections_3.py:187
+msgid "rent research facility"
+msgstr "арендовать научно-иследовательские мощности"
+
+#: models/character_sections_3.py:188
+msgid "security officer"
+msgstr "офицер службы безопасности"
+
+#: models/character_sections_3.py:189
+msgid "skill plan manager"
+msgstr "менеджер сценариев обучения"
+
+#: models/character_sections_3.py:190
+msgid "starbase defense operator"
+msgstr "оператор обороны звездных баз"
+
+#: models/character_sections_3.py:191
+msgid "starbase fuel technician"
+msgstr "техник по топливу звездных баз"
+
+#: models/character_sections_3.py:192
+msgid "station manager"
+msgstr "управляющий станцией"
+
+#: models/character_sections_3.py:193
 msgid "trader"
-msgstr ""
+msgstr "торговец"
 
-#: models/character_sections_3.py:210
+#: models/character_sections_3.py:227
 msgid "general roles"
-msgstr ""
+msgstr "общие должности"
 
-#: models/character_sections_3.py:229
+#: models/character_sections_3.py:248
 msgid "station services"
-msgstr ""
+msgstr "службы станции"
 
-#: models/character_sections_3.py:242
+#: models/character_sections_3.py:261
 msgid "accounting (divisional)"
-msgstr ""
+msgstr "бухгалтерия (по отделам)"
 
-#: models/character_sections_3.py:255
+#: models/character_sections_3.py:274
 msgid "hangar access (headquarters)"
-msgstr ""
+msgstr "доступ к ангару (штаб-квартиры)"
 
-#: models/character_sections_3.py:260
+#: models/character_sections_3.py:279
 msgid "container access (headquarters)"
+msgstr "доступ к контейнерам (штаб-квартиры)"
+
+#: models/character_sections_3.py:284
+msgid "deliveries (headquarters)"
 msgstr ""
 
-#: models/character_sections_3.py:265
+#: models/character_sections_3.py:289
 msgid "hangar access (based at)"
-msgstr ""
+msgstr "доступ к ангару (на станции базирования)"
 
-#: models/character_sections_3.py:270
-msgid "container access (based at)"
-msgstr ""
-
-#: models/character_sections_3.py:275
-msgid "hangar access (other)"
-msgstr ""
-
-#: models/character_sections_3.py:280
-msgid "container access (other)"
-msgstr ""
-
-#: models/character_sections_3.py:296
-msgid "Location where this role is applicable."
+#: models/character_sections_3.py:294
+msgid "deliveries (based at)"
 msgstr ""
 
 #: models/character_sections_3.py:299
-msgid "Role of a character"
+msgid "container access (based at)"
+msgstr "доступ к контейнерам (на станции базирования)"
+
+#: models/character_sections_3.py:304
+msgid "hangar access (other)"
+msgstr "доступ к ангарам (другой)"
+
+#: models/character_sections_3.py:309
+msgid "deliveries (other)"
 msgstr ""
 
-#: models/character_sections_3.py:540
+#: models/character_sections_3.py:314
+msgid "container access (other)"
+msgstr "доступ к контейнерам (в другом месте)"
+
+#: models/character_sections_3.py:327
+msgid "Location where this role is applicable."
+msgstr "Место, где эта должность применима"
+
+#: models/character_sections_3.py:330
+msgid "Role of a character"
+msgstr "Должность персонажа"
+
+#: models/character_sections_3.py:658
 msgid "undefined"
 msgstr "не определено"
 
-#: models/character_sections_3.py:541
+#: models/character_sections_3.py:659
 msgid "station ID"
 msgstr "станция"
 
-#: models/character_sections_3.py:542
+#: models/character_sections_3.py:660
 msgid "market transaction ID"
 msgstr "рыночная транзакция"
 
-#: models/character_sections_3.py:543
+#: models/character_sections_3.py:661
 msgid "character ID"
 msgstr "персонаж"
 
-#: models/character_sections_3.py:544
+#: models/character_sections_3.py:662
 msgid "corporation ID"
 msgstr "корпорация"
 
-#: models/character_sections_3.py:545
+#: models/character_sections_3.py:663
 msgid "alliance ID"
 msgstr "альянс"
 
-#: models/character_sections_3.py:546
+#: models/character_sections_3.py:664
 msgid "eve system"
 msgstr "система eve"
 
-#: models/character_sections_3.py:547
+#: models/character_sections_3.py:665
 msgid "industry job ID"
 msgstr "промышленность"
 
-#: models/character_sections_3.py:548
+#: models/character_sections_3.py:666
 msgid "contract ID"
 msgstr "контракт"
 
-#: models/character_sections_3.py:549
+#: models/character_sections_3.py:667
 msgid "planet ID"
 msgstr "планета"
 
-#: models/character_sections_3.py:550
+#: models/character_sections_3.py:668
 msgid "system ID"
 msgstr "система"
 
-#: models/character_sections_3.py:551
+#: models/character_sections_3.py:669
 msgid "type ID"
 msgstr "тип"
 
-#: models/characters.py:54
+#: models/characters.py:94
 msgid "assets"
 msgstr "имущество"
 
-#: models/characters.py:55
+#: models/characters.py:95
 msgid "attributes"
 msgstr "атрибуты"
 
-#: models/characters.py:57
+#: models/characters.py:97
 msgid "contacts"
 msgstr "контакты"
 
-#: models/characters.py:58
+#: models/characters.py:98
 msgid "contracts"
 msgstr "контракты"
 
-#: models/characters.py:59
+#: models/characters.py:99
 msgid "corporation history"
 msgstr "история корпорации"
 
-#: models/characters.py:60
+#: models/characters.py:100
 msgid "faction warfare statistics"
 msgstr "статистика фракционных войн"
 
-#: models/characters.py:61
+#: models/characters.py:101
 msgid "implants"
 msgstr "импланты"
 
-#: models/characters.py:62
+#: models/characters.py:102
 msgid "jump clones"
 msgstr "джамп-клоны"
 
-#: models/characters.py:63 models/general.py:193
+#: models/characters.py:103 models/general.py:194
 msgid "location"
 msgstr "местонахождение"
 
-#: models/characters.py:64
+#: models/characters.py:104
 msgid "loyalty"
 msgstr "лояльность"
 
-#: models/characters.py:65
+#: models/characters.py:105
 msgid "mails"
 msgstr "письма"
 
-#: models/characters.py:66
+#: models/characters.py:106
 msgid "mining ledger"
 msgstr "учет добычи"
 
-#: models/characters.py:67
+#: models/characters.py:107
 msgid "online status"
 msgstr "статус онлайн"
 
-#: models/characters.py:68
+#: models/characters.py:108
 msgid "planets"
-msgstr ""
+msgstr "планеты"
 
-#: models/characters.py:69
+#: models/characters.py:109
 msgid "roles"
-msgstr ""
+msgstr "должности"
 
-#: models/characters.py:70
+#: models/characters.py:110
 msgid "ship"
 msgstr "корабль"
 
-#: models/characters.py:71 models/general.py:405 models/general.py:438
+#: models/characters.py:111 models/general.py:435 models/general.py:462
 msgid "skills"
 msgstr "навыки"
 
-#: models/characters.py:72
+#: models/characters.py:112
 msgid "skill queue"
 msgstr "очередь навыков"
 
-#: models/characters.py:73 models/general.py:305 models/general.py:368
+#: models/characters.py:113 models/general.py:326 models/general.py:389
 msgid "skill sets"
 msgstr "наборы навыков"
 
-#: models/characters.py:74
+#: models/characters.py:114
 msgid "standings"
+msgstr "отношения"
+
+#: models/characters.py:115
+msgid "titles"
 msgstr ""
 
-#: models/characters.py:75
+#: models/characters.py:116
 msgid "wallet balance"
 msgstr "баланс кошелька"
 
-#: models/characters.py:76
+#: models/characters.py:117
 msgid "wallet journal"
 msgstr "журнал переводов"
 
-#: models/characters.py:77
+#: models/characters.py:118
 msgid "wallet transactions"
 msgstr "транзакции"
 
-#: models/characters.py:142
+#: models/characters.py:166
 msgid "disabled"
 msgstr "выключен"
 
-#: models/characters.py:143
+#: models/characters.py:167
 msgid "error"
 msgstr "ошибка"
 
-#: models/characters.py:144
+#: models/characters.py:168
 msgid "limited token"
-msgstr ""
+msgstr "ограниченный токен"
 
-#: models/characters.py:145
+#: models/characters.py:169
 msgid "incomplete"
 msgstr "незавершенный"
 
-#: models/characters.py:147
+#: models/characters.py:171
 msgid "ok"
 msgstr "ок"
 
-#: models/characters.py:173
+#: models/characters.py:197
 msgid "Update is disabled"
-msgstr ""
+msgstr "Обновления выключены"
 
-#: models/characters.py:174
+#: models/characters.py:198
 msgid "Errors occurred during update"
-msgstr ""
+msgstr "Произошли ошибки во время обновления"
 
-#: models/characters.py:175
+#: models/characters.py:199
 msgid "Update is in progress"
-msgstr ""
+msgstr "Обновление в процессе"
 
-#: models/characters.py:176
+#: models/characters.py:200
 msgid "One or more sections have not yet been updated"
-msgstr ""
+msgstr "Один или более раздел ещё не обновился"
 
-#: models/characters.py:178
+#: models/characters.py:202
 msgid "One section can not be updated due to a token error"
-msgstr ""
+msgstr "Один раздел не может быть обновлен ввиду ошибки токена"
 
-#: models/characters.py:180
+#: models/characters.py:204
 msgid "Update completed successfully"
-msgstr ""
+msgstr "Обновление успешно завершено"
 
-#: models/characters.py:189
+#: models/characters.py:213
 msgid "eve character"
 msgstr "персонаж eve"
 
-#: models/characters.py:193
+#: models/characters.py:217
 msgid "created at"
 msgstr "создано"
 
-#: models/characters.py:197
+#: models/characters.py:221
 msgid "is shared"
 msgstr "видимый"
 
-#: models/characters.py:202
+#: models/characters.py:222
+msgid "Shared characters can be viewed by recruiters"
+msgstr ""
+
+#: models/characters.py:226
 msgid "is disabled"
 msgstr "выключено"
 
-#: models/characters.py:206
+#: models/characters.py:227
+msgid "Disabled characters are no longer updated from ESI."
+msgstr ""
+
+#: models/characters.py:230
 msgid "mailing lists"
 msgstr "списки рассылок"
 
-#: models/characters.py:211
-msgid "Time when user was last notified about a token error."
+#: models/characters.py:235
+msgid "Time when this character was last shared."
 msgstr ""
 
-#: models/characters.py:218
-msgid "character"
-msgstr "персонажа"
+#: models/characters.py:240
+msgid "Time when user was last notified about a token error."
+msgstr ""
+"Время, когда пользователь был оповещен о ошибке токена в последний раз"
 
-#: models/characters.py:219
+#: models/characters.py:248
 msgid "characters"
 msgstr "персонажи"
 
-#: models/characters.py:857 models/characters.py:858
+#: models/characters.py:1002 models/characters.py:1003
 msgid "character update status"
 msgstr "статус обновления персонажа"
 
@@ -779,52 +957,48 @@ msgstr "обозначение группы соблюдения"
 msgid "compliance group designations"
 msgstr "обозначения группы соблюдения"
 
-#: models/general.py:194
+#: models/general.py:195
 msgid "locations"
 msgstr "местонахождения"
 
-#: models/general.py:280 models/general.py:328
+#: models/general.py:301 models/general.py:349
 msgid "description"
 msgstr "описание"
 
-#: models/general.py:284
+#: models/general.py:305
 msgid "is doctrine"
 msgstr "является доктриной"
 
-#: models/general.py:286
+#: models/general.py:307
 msgid ""
 "This enables a skill set group to show up correctly in doctrine reports"
 msgstr "Включить корректное отображение группы набора навыков в отчетах"
 
-#: models/general.py:292
+#: models/general.py:313
 msgid "is active"
 msgstr "активен"
 
-#: models/general.py:293
+#: models/general.py:314
 msgid "Whether this skill set group is in active use"
 msgstr "Активна ли группа набора навыков"
 
-#: models/general.py:302 models/general.py:345
-msgid "name"
-msgstr "название"
-
-#: models/general.py:310
+#: models/general.py:331
 msgid "skill set group"
 msgstr "группа наборов навыков"
 
-#: models/general.py:311
+#: models/general.py:332
 msgid "skill set groups"
 msgstr "группы наборов навыков"
 
-#: models/general.py:319
+#: models/general.py:340
 msgid "Doctrine: "
 msgstr "Формат:"
 
-#: models/general.py:332
+#: models/general.py:353
 msgid "is visible"
 msgstr "отображается"
 
-#: models/general.py:334
+#: models/general.py:355
 msgid ""
 "Non visible skill sets are not shown to users on their character sheet and "
 "used for audit purposes only."
@@ -832,11 +1006,11 @@ msgstr ""
 "Невидимые наборы навыков не отображаются на карточках персонажей и "
 "используются для аудита"
 
-#: models/general.py:354
+#: models/general.py:375
 msgid "ship type"
 msgstr "тип корабля"
 
-#: models/general.py:357
+#: models/general.py:378
 msgid ""
 "Ship type is used for visual presentation only. All skill requirements must "
 "be explicitly defined."
@@ -844,48 +1018,48 @@ msgstr ""
 "Тип корабля используется только для визуального отображения. Все требования "
 "к навыкам должны быть четко определены."
 
-#: models/general.py:367
+#: models/general.py:388
 msgid "skill set"
 msgstr "набор навыков"
 
-#: models/general.py:410 models/general.py:437
+#: models/general.py:440 models/general.py:461
 msgid "skill"
 msgstr "навык"
 
-#: models/general.py:419
+#: models/general.py:449
 msgid "required level"
 msgstr "необходимый уровень"
 
-#: models/general.py:426
+#: models/general.py:456
 msgid "recommended level"
 msgstr "рекомендуемый уровень"
 
-#: models/general.py:499 templates/memberaudit/reports.html:75
-#: templates/memberaudit/reports.html:140
-#: templates/memberaudit/reports.html:214
+#: models/general.py:529 templates/memberaudit/reports.html:75
+#: templates/memberaudit/reports.html:141
+#: templates/memberaudit/reports.html:216
 msgid "Alliance"
 msgstr "Альянс"
 
-#: models/general.py:500 templates/memberaudit/character_finder.html:18
-#: templates/memberaudit/character_finder.html:19
+#: models/general.py:530 templates/memberaudit/character_finder.html:17
+#: templates/memberaudit/character_finder.html:18
 #: templates/memberaudit/partials/reports/tabs/skill_sets.html:13
 msgid "Character"
 msgstr "Персонаж"
 
-#: models/general.py:501
+#: models/general.py:531
 #: templates/memberaudit/partials/character_viewer/tabs/corporation_history_2.html:6
 #: templates/memberaudit/partials/character_viewer/tabs/loyalty.html:9
 #: templates/memberaudit/reports.html:80
-#: templates/memberaudit/reports.html:145
-#: templates/memberaudit/reports.html:219 views/character_viewer_2.py:716
+#: templates/memberaudit/reports.html:146
+#: templates/memberaudit/reports.html:221 views/character_viewer_2.py:737
 msgid "Corporation"
 msgstr "Корпорация"
 
-#: models/general.py:502
+#: models/general.py:532
 msgid "Mailing List"
 msgstr "Список адресатов"
 
-#: models/general.py:503
+#: models/general.py:533
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -895,6 +1069,7 @@ msgstr "Удалить"
 
 #: templates/admin/memberaudit/confirm_deleting_objects.html:17
 #: templates/admin/memberaudit/skillset/import_skills.html:21
+#: templates/memberaudit/modals/launcher/remove_character.html:31
 msgid "Cancel"
 msgstr "Отменить"
 
@@ -910,61 +1085,80 @@ msgstr "набор из плана навыков"
 msgid "Home"
 msgstr "Дом"
 
+#: templates/memberaudit/base.html:15 views/launcher.py:160
+msgid "My Characters"
+msgstr "Мои персонажи"
+
+#: templates/memberaudit/base.html:24 views/character_viewer_1.py:181
+msgid "Character Sheet"
+msgstr "Карточка персонажа"
+
+#: templates/memberaudit/base.html:31 views/character_finder.py:34
+msgid "Character Finder"
+msgstr "Поиск персонажей"
+
+#: templates/memberaudit/base.html:39 views/reports.py:49
+msgid "Reports"
+msgstr "Отчеты"
+
+#: templates/memberaudit/base.html:47 views/data_export.py:26
+msgid "Data Export"
+msgstr "Экспорт данных"
+
 #: templates/memberaudit/character_finder.html:10
-#: templates/memberaudit/launcher.html:11
-#: templates/memberaudit/partials/character_viewer/sidebar.html:7
+#: templates/memberaudit/partials/launcher/characters.html:6
 msgid "Characters"
 msgstr "Персонажи"
 
-#: templates/memberaudit/character_finder.html:18
-#: templates/memberaudit/character_finder.html:20
+#: templates/memberaudit/character_finder.html:17
+#: templates/memberaudit/character_finder.html:19
 #: templates/memberaudit/data_export.html:15
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:26
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:22
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:24
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:19
 #: templates/memberaudit/modals/character_viewer/contract_items.html:6
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:45
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:42
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:10
 #: templates/memberaudit/partials/character_viewer/tabs/contacts.html:11
 #: templates/memberaudit/partials/character_viewer/tabs/standings.html:11
 msgid "Name"
 msgstr "Имя"
 
-#: templates/memberaudit/character_finder.html:19
-#: templates/memberaudit/character_finder.html:21
+#: templates/memberaudit/character_finder.html:18
+#: templates/memberaudit/character_finder.html:20
 #: templates/memberaudit/partials/reports/tabs/corporation_compliance.html:8
 #: templates/memberaudit/partials/reports/tabs/skill_sets.html:12
 #: templates/memberaudit/partials/reports/tabs/user_compliance.html:10
 msgid "Organization"
 msgstr "Организация"
 
+#: templates/memberaudit/character_finder.html:19
 #: templates/memberaudit/character_finder.html:20
 #: templates/memberaudit/character_finder.html:21
-#: templates/memberaudit/character_finder.html:22
 #: templates/memberaudit/partials/reports/tabs/skill_sets.html:10
 msgid "Main"
 msgstr "Основной"
 
-#: templates/memberaudit/character_finder.html:22
+#: templates/memberaudit/character_finder.html:21
 #: templates/memberaudit/partials/reports/tabs/skill_sets.html:11
 #: templates/memberaudit/partials/reports/tabs/user_compliance.html:9
 #: templates/memberaudit/reports.html:70
-#: templates/memberaudit/reports.html:209
+#: templates/memberaudit/reports.html:211
 msgid "State"
 msgstr "Статус"
 
-#: templates/memberaudit/character_finder.html:31
-#: templates/memberaudit/launcher.html:129
+#: templates/memberaudit/character_finder.html:30
 #: templates/memberaudit/partials/character_name.html:11
 #: templates/memberaudit/partials/character_viewer/sidebar_character.html:10
+#: templates/memberaudit/partials/launcher/characters.html:61
 msgid "Main character"
 msgstr "Основной персонаж"
 
-#: templates/memberaudit/character_finder.html:32
-#: templates/memberaudit/launcher.html:130
+#: templates/memberaudit/character_finder.html:31
+#: templates/memberaudit/partials/launcher/characters.html:62
 msgid "Currently shared with others"
 msgstr "В настоящее время видим другими"
 
-#: templates/memberaudit/character_finder.html:84
+#: templates/memberaudit/character_finder.html:83
 msgid "Char Alliance"
 msgstr "Альянс персонажа"
 
@@ -972,86 +1166,86 @@ msgstr "Альянс персонажа"
 msgid "Char Corporation"
 msgstr "Корпорация персонажа"
 
-#: templates/memberaudit/character_finder.html:92
+#: templates/memberaudit/character_finder.html:93
 msgid "Main Alliance"
 msgstr "Основной Альянс"
 
-#: templates/memberaudit/character_finder.html:96
+#: templates/memberaudit/character_finder.html:98
 msgid "Main Corporation"
 msgstr "Основная Корпорация"
 
-#: templates/memberaudit/character_finder.html:100
-#: templates/memberaudit/reports.html:234
+#: templates/memberaudit/character_finder.html:103
+#: templates/memberaudit/reports.html:236
 msgid "Main?"
 msgstr "Основной?"
 
-#: templates/memberaudit/character_finder.html:104
+#: templates/memberaudit/character_finder.html:108
 msgid "Main State"
 msgstr "Основное состояние"
 
-#: templates/memberaudit/character_finder.html:108
+#: templates/memberaudit/character_finder.html:113
 msgid "Unregistered?"
 msgstr "Не зарегистрирован?"
 
-#: templates/memberaudit/character_viewer.html:196
-#: templates/memberaudit/character_viewer.html:605
+#: templates/memberaudit/character_viewer.html:193
+#: templates/memberaudit/character_viewer.html:606
 #: templates/memberaudit/partials/character_viewer/tabs/jump_clones.html:9
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:9
 msgid "Region"
 msgstr "Регион"
 
-#: templates/memberaudit/character_viewer.html:200
-#: templates/memberaudit/character_viewer.html:609
+#: templates/memberaudit/character_viewer.html:197
+#: templates/memberaudit/character_viewer.html:610
 #: templates/memberaudit/partials/character_viewer/tabs/mining_ledger.html:13
 msgid "Solar System"
 msgstr "Звездная Система"
 
-#: templates/memberaudit/character_viewer.html:207
+#: templates/memberaudit/character_viewer.html:204
 msgid "Ship?"
 msgstr "Корабль?"
 
-#: templates/memberaudit/character_viewer.html:308
+#: templates/memberaudit/character_viewer.html:306
 msgid "NPC?"
 msgstr "NPC?"
 
-#: templates/memberaudit/character_viewer.html:312
+#: templates/memberaudit/character_viewer.html:310
 #: templates/memberaudit/partials/character_viewer/tabs/contacts.html:14
 msgid "Watched?"
 msgstr "Отслеживаемый?"
 
-#: templates/memberaudit/character_viewer.html:316
+#: templates/memberaudit/character_viewer.html:314
 #: templates/memberaudit/partials/character_viewer/tabs/contacts.html:15
 msgid "Blocked?"
 msgstr "Заблокированный?"
 
-#: templates/memberaudit/character_viewer.html:613
+#: templates/memberaudit/character_viewer.html:614
 msgid "Planet Type"
-msgstr ""
+msgstr "Тип планеты"
 
-#: templates/memberaudit/character_viewer.html:747
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:28
+#: templates/memberaudit/character_viewer.html:745
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:26
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:12
 #: templates/memberaudit/partials/character_viewer/tabs/roles.html:9
 #: templates/memberaudit/partials/character_viewer/tabs/skills.html:9
 msgid "Group"
 msgstr "Группа"
 
-#: templates/memberaudit/character_viewer.html:751
+#: templates/memberaudit/character_viewer.html:749
 #: templates/memberaudit/partials/reports/tabs/skill_sets.html:14
-#: templates/memberaudit/reports.html:224
+#: templates/memberaudit/reports.html:226
 msgid "Required Skills?"
 msgstr "Требуемые навыки?"
 
-#: templates/memberaudit/character_viewer.html:755
-#: templates/memberaudit/reports.html:229
+#: templates/memberaudit/character_viewer.html:753
+#: templates/memberaudit/reports.html:231
 msgid "Doctrine?"
 msgstr "Доктрина?"
 
-#: templates/memberaudit/character_viewer.html:794
+#: templates/memberaudit/character_viewer.html:793
 msgid "Level"
 msgstr "Уровень"
 
-#: templates/memberaudit/character_viewer.html:945
+#: templates/memberaudit/character_viewer.html:965
 msgid "Buy and Sell"
 msgstr "Купить и Продать"
 
@@ -1060,7 +1254,7 @@ msgid "Topics"
 msgstr "Темы"
 
 #: templates/memberaudit/data_export.html:16
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:37
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:34
 #: templates/memberaudit/partials/character_viewer/tabs/wallet_journal.html:15
 msgid "Description"
 msgstr "Описание"
@@ -1095,95 +1289,44 @@ msgstr ""
 "Существующие файлы экспорта будут обновлены через "
 "%(minutes_until_next_update)s минут."
 
-#: templates/memberaudit/launcher.html:20
-msgid "Register Character"
-msgstr "Зарегистрировать персонажа"
-
-#: templates/memberaudit/launcher.html:29
-msgid "Register"
-msgstr "Зарегистрироваться"
-
-#: templates/memberaudit/launcher.html:67
-#: templates/memberaudit/partials/character_viewer/overview.html:47
-#: templates/memberaudit/partials/character_viewer/tabs/corporation_history_2.html:21
-#: templates/memberaudit/partials/solar_system.html:16
-msgid "(no data yet)"
-msgstr "(пока нет данных)"
-
-#: templates/memberaudit/launcher.html:75
-msgid "View this character."
-msgstr "Просмотреть персонажа."
-
-#: templates/memberaudit/launcher.html:82
-msgid "Disable access to this character for recruiters."
-msgstr "Остановить доступ к этому персонажу для рекрутеров."
-
-#: templates/memberaudit/launcher.html:86
-msgid "Are you sure you want to allow others to see this character?"
-msgstr "Вы уверены что хотите позволить другим видеть этого персонажа?"
-
-#: templates/memberaudit/launcher.html:90
-msgid "Allow others to see this character."
-msgstr "Позволить другим видеть этого персонажа."
-
-#: templates/memberaudit/launcher.html:96
-msgid "Are you sure you want to remove this character?"
-msgstr "Вы уверены что хотите убрать этого персонажа?"
-
-#: templates/memberaudit/launcher.html:98
-msgid "Remove this character."
-msgstr "Убрать этого персонажа."
-
-#: templates/memberaudit/launcher.html:114
-msgid "Please re-register characters with issues:"
-msgstr ""
-
-#: templates/memberaudit/launcher.html:123
-msgid "Please register unregistered characters:"
-msgstr ""
-
-#: templates/memberaudit/launcher.html:131
-msgid "Update status"
-msgstr ""
-
-#: templates/memberaudit/modals/character_viewer/asset_container.html:13
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:14
-#: templates/memberaudit/modals/character_viewer/contract.html:14
+#: templates/memberaudit/modals/character_viewer/asset_container.html:10
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:10
+#: templates/memberaudit/modals/character_viewer/contract.html:11
 msgid "Loading..."
 msgstr "Загружается..."
 
-#: templates/memberaudit/modals/character_viewer/asset_container.html:26
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:52
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:37
-#: templates/memberaudit/modals/character_viewer/contract.html:27
-#: templates/memberaudit/modals/character_viewer/contract_content.html:89
-#: templates/memberaudit/modals/character_viewer/mail.html:31
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:87
+#: templates/memberaudit/modals/character_viewer/asset_container.html:24
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:50
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:34
+#: templates/memberaudit/modals/character_viewer/contract.html:25
+#: templates/memberaudit/modals/character_viewer/contract_content.html:87
+#: templates/memberaudit/modals/character_viewer/mail.html:29
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:82
 msgid "Close"
 msgstr "Закрыть"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:10
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:7
 msgid "Asset Container"
 msgstr "Контейнер"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:27
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:25
 #: templates/memberaudit/modals/character_viewer/contract_items.html:7
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:11
 msgid "Qty"
 msgstr "Кол-во"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:29
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:27
 msgid "Volume"
 msgstr "Объем"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:30
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:28
 #: templates/memberaudit/modals/character_viewer/contract_items.html:10
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:14
 #: templates/memberaudit/partials/character_viewer/tabs/mining_ledger.html:12
 msgid "Price"
 msgstr "Цена"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:31
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:29
 #: templates/memberaudit/modals/character_viewer/contract_items.html:11
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:15
 #: templates/memberaudit/partials/character_viewer/tabs/fw_stats_content.html:48
@@ -1192,120 +1335,120 @@ msgstr "Цена"
 msgid "Total"
 msgstr "Стоимость"
 
-#: templates/memberaudit/modals/character_viewer/asset_container_content.html:42
+#: templates/memberaudit/modals/character_viewer/asset_container_content.html:40
 #: templates/memberaudit/modals/character_viewer/contract_items.html:23
 #: templates/memberaudit/partials/character_viewer/tabs/assets.html:28
 msgid "Grand Total:"
 msgstr "Итого"
 
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:23
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:46
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:20
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:43
 msgid "Required"
 msgstr "Требуется"
 
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:24
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:47
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:21
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:44
 msgid "Recommended"
 msgstr "Рекомендуется"
 
-#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:25
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:48
+#: templates/memberaudit/modals/character_viewer/character_skill_set_details.html:22
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:45
 msgid "Current"
 msgstr "Текущий"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:16
+#: templates/memberaudit/modals/character_viewer/contract_content.html:14
 msgid "Info by Issuer:"
 msgstr "Информация от поставщика:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:17
+#: templates/memberaudit/modals/character_viewer/contract_content.html:15
 msgid "Type:"
 msgstr "Тип:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:18
+#: templates/memberaudit/modals/character_viewer/contract_content.html:16
 msgid "Issued By:"
 msgstr "Создан:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:19
+#: templates/memberaudit/modals/character_viewer/contract_content.html:17
 msgid "Availability:"
 msgstr "В наличии:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:23
+#: templates/memberaudit/modals/character_viewer/contract_content.html:21
 msgid "Region:"
 msgstr "Регион:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:28
+#: templates/memberaudit/modals/character_viewer/contract_content.html:26
 msgid "Status:"
 msgstr "Статус:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:29
-#: templates/memberaudit/partials/character_viewer/overview.html:142
+#: templates/memberaudit/modals/character_viewer/contract_content.html:27
+#: templates/memberaudit/partials/character_viewer/overview.html:178
 msgid "Location:"
 msgstr "Местонахождение:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:35
+#: templates/memberaudit/modals/character_viewer/contract_content.html:33
 msgid "Date Issued:"
 msgstr "Дата создания:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:36
+#: templates/memberaudit/modals/character_viewer/contract_content.html:34
 msgid "Expiration Date:"
 msgstr "Дата истечения:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:39
+#: templates/memberaudit/modals/character_viewer/contract_content.html:37
 msgid "Complete In:"
 msgstr "Срок исполнения:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:40
+#: templates/memberaudit/modals/character_viewer/contract_content.html:38
 msgid "Volume:"
 msgstr "Объем:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:40
+#: templates/memberaudit/modals/character_viewer/contract_content.html:38
 msgid "m3"
 msgstr "м3"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:41
+#: templates/memberaudit/modals/character_viewer/contract_content.html:39
 msgid "Reward:"
 msgstr "Вознаграждение:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:41
-#: templates/memberaudit/modals/character_viewer/contract_content.html:53
-#: templates/memberaudit/modals/character_viewer/contract_content.html:65
+#: templates/memberaudit/modals/character_viewer/contract_content.html:39
+#: templates/memberaudit/modals/character_viewer/contract_content.html:51
+#: templates/memberaudit/modals/character_viewer/contract_content.html:63
 msgid "ISK"
 msgstr "ISK"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:42
+#: templates/memberaudit/modals/character_viewer/contract_content.html:40
 msgid "Collateral:"
 msgstr "Залог:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:43
+#: templates/memberaudit/modals/character_viewer/contract_content.html:41
 msgid "Destination:"
 msgstr "Назначение:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:51
+#: templates/memberaudit/modals/character_viewer/contract_content.html:49
 msgid "Buyer will pay"
 msgstr "Покупатель заплатит"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:63
-#: templates/memberaudit/modals/character_viewer/contract_content.html:79
+#: templates/memberaudit/modals/character_viewer/contract_content.html:61
+#: templates/memberaudit/modals/character_viewer/contract_content.html:77
 msgid "Buyer will get"
 msgstr "Покупатель получит"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:72
+#: templates/memberaudit/modals/character_viewer/contract_content.html:70
 msgid "Starting Bid:"
 msgstr "Начальная ставка:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:73
+#: templates/memberaudit/modals/character_viewer/contract_content.html:71
 msgid "Buyout Price:"
 msgstr "Цена выкупа:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:74
+#: templates/memberaudit/modals/character_viewer/contract_content.html:72
 msgid "Current Bid:"
 msgstr "Текущая ставка:"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:74
+#: templates/memberaudit/modals/character_viewer/contract_content.html:72
 msgid "so far"
 msgstr "до настоящего момента"
 
-#: templates/memberaudit/modals/character_viewer/contract_content.html:75
+#: templates/memberaudit/modals/character_viewer/contract_content.html:73
 msgid "Time Left:"
 msgstr "Оставшееся время:"
 
@@ -1323,7 +1466,7 @@ msgstr "Тип"
 msgid "Category"
 msgstr "Категория"
 
-#: templates/memberaudit/modals/character_viewer/mail.html:15
+#: templates/memberaudit/modals/character_viewer/mail.html:12
 msgid "Mail"
 msgstr "Почта"
 
@@ -1339,105 +1482,138 @@ msgstr "Кому:"
 msgid "Sent:"
 msgstr "Отправлено:"
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:25
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:20
 msgid "You meet all the required skills."
 msgstr "Вы обладаете всеми необходимыми навыками."
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:27
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:22
 msgid "You do not meet the skill requirements"
 msgstr "Вы не удовлетворяете требованиям по навыкам"
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:69
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:67
 msgid "Copy missing skills to clipboard"
 msgstr "Копировать недостающие навыки в буфер обмена"
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:73
-msgid "Legend:"
-msgstr "Легенда:"
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:72
+msgid "Legend"
+msgstr ""
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:75
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:74
 msgid "Below minimum requirements"
 msgstr "Ниже минимальных требований"
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:78
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:75
 msgid "Above required, but below recommended level"
 msgstr "Выше требуемого, но ниже рекомендуемого уровня"
 
-#: templates/memberaudit/modals/character_viewer/skill_set_content.html:81
+#: templates/memberaudit/modals/character_viewer/skill_set_content.html:76
 msgid "At/Above recommended level"
 msgstr "На/выше рекомендуемого уровня"
 
-#: templates/memberaudit/partials/character_name.html:14
-msgid "Main Currently shared with recruiters"
-msgstr "Основной персонаж видимый рекрутерам"
+#: templates/memberaudit/modals/launcher/remove_character.html:15
+msgid "Remove Character"
+msgstr ""
 
-#: templates/memberaudit/partials/character_viewer/overview.html:8
+#: templates/memberaudit/modals/launcher/remove_character.html:25
+msgid ""
+"<p>Are you sure you want to remove <strong id=\"characterName\">this "
+"character</strong> with all it's data?</p>"
+msgstr ""
+
+#: templates/memberaudit/modals/launcher/remove_character.html:39
+msgid "Remove"
+msgstr ""
+
+#: templates/memberaudit/partials/character_name.html:14
+msgid "Character is shared"
+msgstr ""
+
+#: templates/memberaudit/partials/character_viewer/overview.html:12
 msgid "Overview"
 msgstr "Обзор"
 
-#: templates/memberaudit/partials/character_viewer/overview.html:53
-msgid "Character:"
-msgstr "Персонаж:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:58
-msgid "Corporation:"
-msgstr "Корпорация:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:65
-msgid "Alliance:"
-msgstr "Альянс:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:76
-msgid "Faction:"
-msgstr "Фракция:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:83
-msgid "Race:"
-msgstr "Раса:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:90
-msgid "Main:"
-msgstr "Основа:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:97
-msgid "Born:"
-msgstr "Создан:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:104
-msgid "Skillpoints:"
-msgstr "Очки навыков:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:114
-msgid "Sec. Status:"
-msgstr "Статус безопасности:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:124
-msgid "Assets:"
-msgstr "Имущество:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:131
-msgid "Wallet:"
-msgstr "Кошелек:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:149
-msgid "Ship:"
-msgstr "Корабль:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:156
-msgid "System:"
-msgstr "Система:"
-
-#: templates/memberaudit/partials/character_viewer/overview.html:159
-msgid "Last Login:"
-msgstr "Заходил:"
-
-#: templates/memberaudit/partials/character_viewer/sidebar.html:23
+#: templates/memberaudit/partials/character_viewer/overview.html:37
 msgid "Unregistered character"
 msgstr "Незарегистрированный персонаж"
 
-#: templates/memberaudit/partials/character_viewer/sidebar.html:29
+#: templates/memberaudit/partials/character_viewer/overview.html:45
 msgid "(orphan)"
 msgstr "(нет родительских связей)"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:86
+#: templates/memberaudit/partials/character_viewer/tabs/corporation_history_2.html:21
+#: templates/memberaudit/partials/launcher/character_card.html:57
+#: templates/memberaudit/partials/solar_system.html:16
+msgid "(no data yet)"
+msgstr "(пока нет данных)"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:92
+msgid "Character:"
+msgstr "Персонаж:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:97
+msgid "Corporation:"
+msgstr "Корпорация:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:104
+msgid "Alliance:"
+msgstr "Альянс:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:115
+msgid "Faction:"
+msgstr "Фракция:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:122
+msgid "Race:"
+msgstr "Раса:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:129
+msgid "Main:"
+msgstr "Основа:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:136
+msgid "Born:"
+msgstr "Создан:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:143
+msgid "Skillpoints:"
+msgstr "Очки навыков:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:153
+msgid "Training:"
+msgstr ""
+
+#: templates/memberaudit/partials/character_viewer/overview.html:157
+msgid "not active"
+msgstr ""
+
+#: templates/memberaudit/partials/character_viewer/overview.html:160
+msgid "Assets:"
+msgstr "Имущество:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:167
+msgid "Wallet:"
+msgstr "Кошелек:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:185
+msgid "System:"
+msgstr "Система:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:188
+msgid "Ship:"
+msgstr "Корабль:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:195
+msgid "Sec. Status:"
+msgstr "Статус безопасности:"
+
+#: templates/memberaudit/partials/character_viewer/overview.html:205
+msgid "Home:"
+msgstr ""
+
+#: templates/memberaudit/partials/character_viewer/overview.html:212
+msgid "Last Login:"
+msgstr "Заходил:"
 
 #: templates/memberaudit/partials/character_viewer/sidebar_character.html:14
 msgid "Currently shared with recruiters"
@@ -1462,7 +1638,7 @@ msgid "Prices are average market prices."
 msgstr "Цены указаны в среднем по рынку."
 
 #: templates/memberaudit/partials/character_viewer/tabs/character_attributes.html:5
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:119
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:115
 msgid "Attributes"
 msgstr "Атрибуты"
 
@@ -1508,7 +1684,7 @@ msgid "Bio"
 msgstr "Био"
 
 #: templates/memberaudit/partials/character_viewer/tabs/contacts.html:5
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:93
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:90
 msgid "Contacts"
 msgstr "Контакты"
 
@@ -1560,7 +1736,7 @@ msgstr "Информация"
 
 #: templates/memberaudit/partials/character_viewer/tabs/corporation_history.html:6
 msgid "History"
-msgstr ""
+msgstr "История"
 
 #: templates/memberaudit/partials/character_viewer/tabs/corporation_history_2.html:9
 msgid "(Closed)"
@@ -1571,12 +1747,12 @@ msgid "Today"
 msgstr "Сегодня"
 
 #: templates/memberaudit/partials/character_viewer/tabs/fw_stats.html:5
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:54
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:53
 msgid "Faction Warfare"
 msgstr "Фракционные войны"
 
 #: templates/memberaudit/partials/character_viewer/tabs/fw_stats_content.html:22
-#: views/character_viewer_2.py:717
+#: views/character_viewer_2.py:738
 msgid "Faction"
 msgstr "Фракция"
 
@@ -1616,7 +1792,7 @@ msgstr "Победные очки"
 
 #: templates/memberaudit/partials/character_viewer/tabs/implants.html:4
 #: templates/memberaudit/partials/character_viewer/tabs/jump_clones.html:12
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:41
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:40
 msgid "Implants"
 msgstr "Импланты"
 
@@ -1625,7 +1801,7 @@ msgid "No implants"
 msgstr "Без имплантов"
 
 #: templates/memberaudit/partials/character_viewer/tabs/jump_clones.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:46
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:45
 msgid "Jump Clones"
 msgstr "Джамп-клоны"
 
@@ -1635,7 +1811,7 @@ msgid "System"
 msgstr "Система"
 
 #: templates/memberaudit/partials/character_viewer/tabs/loyalty.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:80
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:78
 msgid "Loyalty"
 msgstr "Лояльность"
 
@@ -1644,7 +1820,7 @@ msgid "Loyalty Points"
 msgstr "Очки лояльности"
 
 #: templates/memberaudit/partials/character_viewer/tabs/mails.html:6
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:106
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:103
 msgid "Mails"
 msgstr "Письма"
 
@@ -1657,7 +1833,7 @@ msgid "Subject"
 msgstr "Тема"
 
 #: templates/memberaudit/partials/character_viewer/tabs/mining_ledger.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:67
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:65
 msgid "Mining"
 msgstr "Добыча"
 
@@ -1673,59 +1849,50 @@ msgid "Quantity"
 msgstr "Количество"
 
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:72
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:70
 msgid "Planets"
-msgstr ""
+msgstr "Планеты"
 
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:11
 msgid "Planet"
-msgstr ""
+msgstr "Планета"
 
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:13
 msgid "Installations"
-msgstr ""
+msgstr "Сооружения"
 
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:14
 msgid "Upgrade Level"
-msgstr ""
+msgstr "Уровень улучшения"
 
 #: templates/memberaudit/partials/character_viewer/tabs/planets.html:15
 msgid "Last Update"
-msgstr ""
+msgstr "Последнее обновление"
 
 #: templates/memberaudit/partials/character_viewer/tabs/roles.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:145
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:141
 msgid "Roles"
-msgstr ""
+msgstr "Должности"
 
 #: templates/memberaudit/partials/character_viewer/tabs/roles.html:10
 msgid "Role"
-msgstr ""
+msgstr "Должность"
 
 #: templates/memberaudit/partials/character_viewer/tabs/roles.html:11
 msgid "Granted?"
-msgstr ""
+msgstr "Предоставлено?"
 
 #: templates/memberaudit/partials/character_viewer/tabs/skill_queue.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:124
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:120
 msgid "Skill Queue"
 msgstr "Очередь навыков"
 
-#: templates/memberaudit/partials/character_viewer/tabs/skill_queue.html:9
-#: templates/memberaudit/partials/character_viewer/tabs/skills.html:10
-msgid "Skill"
-msgstr "Навык"
-
-#: templates/memberaudit/partials/character_viewer/tabs/skill_queue.html:10
-msgid "Finished"
-msgstr "Завершено"
-
-#: templates/memberaudit/partials/character_viewer/tabs/skill_queue.html:11
-msgid "Position"
-msgstr "Место"
+#: templates/memberaudit/partials/character_viewer/tabs/skill_queue.html:6
+msgid "Training not active"
+msgstr ""
 
 #: templates/memberaudit/partials/character_viewer/tabs/skill_sets.html:5
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:130
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:126
 #: templates/memberaudit/partials/reports/tabs_navigation.html:19
 msgid "Skill Sets"
 msgstr "Наборы навыков"
@@ -1752,46 +1919,55 @@ msgid "Missing Recommended Skills"
 msgstr "Отсутствующие рекомендованные навыки"
 
 #: templates/memberaudit/partials/character_viewer/tabs/skills.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:112
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:136
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:109
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:132
 msgid "Skills"
 msgstr "Навыки"
 
+#: templates/memberaudit/partials/character_viewer/tabs/skills.html:10
+msgid "Skill"
+msgstr "Навык"
+
 #: templates/memberaudit/partials/character_viewer/tabs/standings.html:5
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:98
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:95
 msgid "NPC Standings"
-msgstr ""
+msgstr "Отношения NPC"
 
 #: templates/memberaudit/partials/character_viewer/tabs/standings.html:12
 msgid "NPC Type"
-msgstr ""
+msgstr "Тип NPC"
 
 #: templates/memberaudit/partials/character_viewer/tabs/standings.html:13
 msgid "Eff. Standing (unmodifed)"
+msgstr "Эф. Отношения (не изменено)"
+
+#: templates/memberaudit/partials/character_viewer/tabs/titles.html:4
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:148
+msgid "Titles"
 msgstr ""
 
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:5
 msgid "Last update"
-msgstr ""
+msgstr "Последнее обновление"
 
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:8
 msgid "missing"
-msgstr ""
+msgstr "отсутствует"
 
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:10
 msgid "updating"
-msgstr ""
+msgstr "обновляется"
 
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:12
 msgid "OK"
-msgstr ""
+msgstr "ОК"
 
 #: templates/memberaudit/partials/character_viewer/tabs/update_status.html:17
 msgid "Error"
-msgstr ""
+msgstr "Ошибка"
 
 #: templates/memberaudit/partials/character_viewer/tabs/wallet_journal.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:159
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:160
 msgid "Transactions"
 msgstr "Транзакции"
 
@@ -1812,7 +1988,7 @@ msgid "Balance"
 msgstr "Баланс"
 
 #: templates/memberaudit/partials/character_viewer/tabs/wallet_transactions.html:4
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:164
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:165
 msgid "Market Transactions"
 msgstr "Рыночные сделки"
 
@@ -1830,47 +2006,112 @@ msgstr "Куда"
 
 #: templates/memberaudit/partials/character_viewer/tabs_navigation.html:27
 msgid "Corporations"
-msgstr ""
+msgstr "Корпорации"
 
 #: templates/memberaudit/partials/character_viewer/tabs_navigation.html:34
 msgid "Clones"
 msgstr "Клоны"
 
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:60
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:59
 msgid "Industry"
-msgstr ""
+msgstr "Промышленность"
 
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:86
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:84
 msgid "Standings"
-msgstr ""
+msgstr "Отношения"
 
-#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:152
+#: templates/memberaudit/partials/character_viewer/tabs_navigation.html:154
 msgid "Wallet"
 msgstr "Кошелек"
 
-#: templates/memberaudit/partials/menu.html:11
-msgid "Toggle navigation"
-msgstr "Переключить управление"
+#: templates/memberaudit/partials/launcher/character_card.html:68
+msgid "View this character"
+msgstr ""
 
-#: templates/memberaudit/partials/menu.html:26
-msgid "My Characters"
-msgstr "Мои персонажи"
+#: templates/memberaudit/partials/launcher/character_card.html:84
+msgid "Un-share this character"
+msgstr ""
 
-#: templates/memberaudit/partials/menu.html:35 views/character_viewer_1.py:170
-msgid "Character Sheet"
-msgstr "Карточка персонажа"
+#: templates/memberaudit/partials/launcher/character_card.html:99
+msgid "Share this character"
+msgstr ""
 
-#: templates/memberaudit/partials/menu.html:42 views/character_finder.py:38
-msgid "Character Finder"
-msgstr "Поиск персонажей"
+#: templates/memberaudit/partials/launcher/character_card.html:114
+msgid "Remove this character"
+msgstr ""
 
-#: templates/memberaudit/partials/menu.html:50 views/reports.py:44
-msgid "Reports"
-msgstr "Отчеты"
+#: templates/memberaudit/partials/launcher/characters.html:15
+msgid "Register Character"
+msgstr "Зарегистрировать персонажа"
 
-#: templates/memberaudit/partials/menu.html:58 views/data_export.py:28
-msgid "Data Export"
-msgstr "Экспорт данных"
+#: templates/memberaudit/partials/launcher/characters.html:27
+msgid "Register a character"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/characters.html:28
+msgid "Register"
+msgstr "Зарегистрироваться"
+
+#: templates/memberaudit/partials/launcher/characters.html:46
+msgid "Please re-register characters with issues:"
+msgstr "Пожалуйста зарегистрируйте повторно персонажа с ошибками:"
+
+#: templates/memberaudit/partials/launcher/characters.html:55
+msgid "Please register unregistered characters:"
+msgstr "Пожалуйста зарегестрируйте незарегестрированных персонажей:"
+
+#: templates/memberaudit/partials/launcher/characters.html:64
+msgid "Only shown when a character has an update issue:"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/characters.html:65
+msgid "Red: Errors occurred during update"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/characters.html:66
+msgid "Yellow: Some sections have not been updated yet or have a token issue"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/characters.html:67
+msgid "Grey: Updates are disabled for this character"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/characters.html:67
+msgid "Update issue"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:8
+msgid "Dashboard"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:22
+msgid "Online Players"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:43
+msgid "Registered Characters"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:62
+msgid "Total Wallet ISK"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:81
+msgid "Total Mined ISK"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:81
+#: templates/memberaudit/partials/launcher/dashboard.html:100
+msgid "(this month)"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:100
+msgid "Total Ratted ISK"
+msgstr ""
+
+#: templates/memberaudit/partials/launcher/dashboard.html:119
+msgid "Total Character Skillpoints"
+msgstr ""
 
 #: templates/memberaudit/partials/reports/tabs/_compliance_color_code.html:3
 msgid "Color code:"
@@ -1916,7 +2157,7 @@ msgstr "Зарегистрированный?"
 
 #: templates/memberaudit/partials/reports/tabs/user_compliance.html:12
 #: templates/memberaudit/reports.html:90
-#: templates/memberaudit/reports.html:150
+#: templates/memberaudit/reports.html:151
 msgid "Compliant?"
 msgstr "Соответствует?"
 
@@ -1932,7 +2173,7 @@ msgstr "Соответствие пользователя"
 msgid "Corporation Compliance"
 msgstr "Соответствие Корпорации"
 
-#: templates/memberaudit/reports.html:204
+#: templates/memberaudit/reports.html:206
 msgid "Groups"
 msgstr "Группы"
 
@@ -1940,50 +2181,60 @@ msgstr "Группы"
 msgid "[Ungrouped]"
 msgstr "[Разгруппированный]"
 
-#: views/admin.py:39 views/admin.py:74
+#: views/admin.py:51
+msgid ""
+"Eve Online servers could not be reached to resolve one or more required "
+"skills. Please try again shortly."
+msgstr ""
+
+#: views/admin.py:61 views/admin.py:96
 #, python-format
 msgid "Skill Set %s has been created"
 msgstr "Набор навыков %s создан"
 
-#: views/admin.py:41 views/admin.py:76
+#: views/admin.py:63 views/admin.py:98
 #, python-format
 msgid "Skill Set %s has been updated"
 msgstr "Набор навыков %s обновлен"
 
-#: views/admin.py:52
+#: views/admin.py:74
 msgid "Create skill set from fitting"
 msgstr "Создать набор навыков из подгонки"
 
-#: views/admin.py:85
+#: views/admin.py:107
 msgid "Create skill set from skill plan"
 msgstr "Создать набор навыков из плана"
 
-#: views/character_viewer_1.py:175
+#: views/character_viewer_1.py:186
 msgid "You do not own this character"
 msgstr "Вы не владеете этим персонажем"
 
-#: views/character_viewer_2.py:212
+#: views/character_viewer_2.py:229
 #, python-format
 msgid "Mail with pk %s not found for character %s"
 msgstr "Письмо с 1%s не было найдено для персонажа 1%s"
 
-#: views/character_viewer_2.py:384
-msgid "(training not active)"
-msgstr "(обучение не активно)"
-
-#: views/character_viewer_2.py:715
-msgid "Agent"
+#: views/character_viewer_2.py:390
+msgid "Paused"
 msgstr ""
 
-#: views/character_viewer_2.py:785
+#: views/character_viewer_2.py:392
+msgid "Completed"
+msgstr ""
+
+#: views/character_viewer_2.py:736
+msgid "Agent"
+msgstr "Агент"
+
+#: views/character_viewer_2.py:820
 msgid "Buy"
 msgstr "Купить"
 
-#: views/character_viewer_2.py:785
+#: views/character_viewer_2.py:820
 msgid "Sell"
 msgstr "Продать"
 
-#: views/data_export.py:59
+#: views/data_export.py:57
 #, python-format
 msgid ""
 "Data export for topic %s has been started. This can take a couple of "
@@ -1991,3 +2242,24 @@ msgid ""
 msgstr ""
 "Топик экспорта данных для %s запущен. Это займет несколько минут. По "
 "окончанию экспорта, вы получите уведомление."
+
+#: views/launcher.py:196
+msgid ""
+"has been registered. Note that it can take a minute until all character data"
+" is visible."
+msgstr ""
+
+#: views/launcher.py:226
+#, python-format
+msgid "%s: Character has been removed!"
+msgstr ""
+
+#: views/launcher.py:227
+#, python-format
+msgid "%(user)s has removed character %(character)s"
+msgstr ""
+
+#: views/launcher.py:236
+#, python-format
+msgid "Removed character %s as requested."
+msgstr ""
