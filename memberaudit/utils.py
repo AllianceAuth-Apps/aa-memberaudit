@@ -1,6 +1,6 @@
 """Generic helpers."""
 
-from typing import Any, Optional
+from typing import Any
 
 import unidecode
 
@@ -15,7 +15,7 @@ logger = get_extension_logger(__name__)
 
 def get_or_create_esi_or_none(
     prop_name: str, dct: dict, model_class: type
-) -> Optional[Any]:
+) -> Any | None:
     """Get or create a new eveuniverse object from a dictionary entry.
 
     Return the object on success or None.
@@ -27,9 +27,7 @@ def get_or_create_esi_or_none(
     return None
 
 
-def get_or_create_or_none(
-    prop_name: str, dct: dict, model_class: type
-) -> Optional[Any]:
+def get_or_create_or_none(prop_name: str, dct: dict, model_class: type) -> Any | None:
     """Get or creates a Django object from a dictionary entry
     or returns None when the entry is none or does not exist.
     """
@@ -40,7 +38,7 @@ def get_or_create_or_none(
     return None
 
 
-def get_or_none(prop_name: str, dct: dict, model_class: type) -> Optional[Any]:
+def get_or_none(prop_name: str, dct: dict, model_class: type) -> Any | None:
     """Get a new Django object from a dictionary entry
     or return None if it does not exist.
     """

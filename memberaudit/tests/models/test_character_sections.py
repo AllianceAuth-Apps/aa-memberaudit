@@ -1,5 +1,5 @@
 import datetime as dt
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 from django.utils.timezone import now
 from eveuniverse.tests.testdata.factories_2 import (
@@ -140,9 +140,9 @@ class TestCharacterSkillQueueEntry(NoSocketsTestCase):
 
     def test_can_calculate_is_active(self):
         class X(NamedTuple):
-            want: Optional[dt.timedelta]
-            start_date: Optional[dt.datetime] = None
-            finish_date: Optional[dt.datetime] = None
+            want: dt.timedelta | None
+            start_date: dt.datetime | None = None
+            finish_date: dt.datetime | None = None
 
         now_ = now()
         cases = [
@@ -182,13 +182,13 @@ class TestCharacterSkillQueueEntry(NoSocketsTestCase):
 
     def test_can_calculate_completion(self):
         class Case(NamedTuple):
-            want: Optional[float] = None
-            start_date: Optional[dt.datetime] = None
-            finish_date: Optional[dt.datetime] = None
+            want: float | None = None
+            start_date: dt.datetime | None = None
+            finish_date: dt.datetime | None = None
             level_start_sp: int = 0
             level_end_sp: int = 100
             training_start_sp: int = 0
-            exception: Optional[Exception] = None
+            exception: Exception | None = None
 
         now_ = now()
         cases = [
@@ -293,9 +293,9 @@ class TestCharacterSkillQueueEntry(NoSocketsTestCase):
 
     def test_can_calculate_total_duration(self):
         class Case(NamedTuple):
-            want: Optional[dt.timedelta]
-            start_date: Optional[dt.datetime] = None
-            finish_date: Optional[dt.datetime] = None
+            want: dt.timedelta | None
+            start_date: dt.datetime | None = None
+            finish_date: dt.datetime | None = None
 
         now_ = now()
         cases = [
@@ -331,9 +331,9 @@ class TestCharacterSkillQueueEntry(NoSocketsTestCase):
 
     def test_can_calculate_remaining_duration(self):
         class Case(NamedTuple):
-            want: Optional[dt.timedelta]
-            start_date: Optional[dt.datetime] = None
-            finish_date: Optional[dt.datetime] = None
+            want: dt.timedelta | None
+            start_date: dt.datetime | None = None
+            finish_date: dt.datetime | None = None
             level_start_sp: int = 0
             level_end_sp: int = 100
             training_start_sp: int = 0

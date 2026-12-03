@@ -2,8 +2,6 @@
 Top level models
 """
 
-from typing import Set
-
 from typing_extensions import override
 
 from django.contrib.auth.models import Group, Permission, User
@@ -536,7 +534,7 @@ class MailEntity(AddGenericReprMixin, models.Model):
         UNKNOWN = "UN", _("Unknown")
 
         @classmethod
-        def eve_entity_compatible(cls) -> Set["MailEntity.Category"]:
+        def eve_entity_compatible(cls) -> set["MailEntity.Category"]:
             """Return categories, which are compatible with EveEntity."""
             return {cls.ALLIANCE, cls.CHARACTER, cls.CORPORATION}
 

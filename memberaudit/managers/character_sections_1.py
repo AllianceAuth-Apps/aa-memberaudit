@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterable, List, Set
+from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 from django.db import DatabaseError, models, transaction
 from django.db.models import Case, ExpressionWrapper, F, Value, When
@@ -97,7 +98,7 @@ class CharacterAssetManagerBase(models.Manager):
         return asset_data
 
     def _fetching_asset_names_from_esi(
-        self, character: Character, token: Token, item_ids: List[int]
+        self, character: Character, token: Token, item_ids: list[int]
     ):
         logger.info("%s: Fetching asset names from ESI", character)
         names = []
@@ -167,7 +168,7 @@ class CharacterAssetManagerBase(models.Manager):
 
     def bulk_create_with_fallback(
         self, objs: Iterable[CharacterAsset], batch_size: int = None
-    ) -> List[CharacterAsset]:
+    ) -> list[CharacterAsset]:
         """Create objs in bulk safely and return newly created objs."""
         try:
             added_objs = self.bulk_create(objs, batch_size=batch_size)
@@ -253,7 +254,7 @@ class CharacterContactLabelManager(GenericUpdateSimpleObjMixin, models.Manager):
         )
 
     @fetch_token_for_character("esi-characters.read_contacts.v1")
-    def _fetch_data_from_esi(self, character: Character, token: Token) -> List[dict]:
+    def _fetch_data_from_esi(self, character: Character, token: Token) -> list[dict]:
         logger.info("%s: Fetching contact labels from ESI", character)
         labels = esi.client.Contacts.GetCharactersCharacterIdContactsLabels(
             character_id=character.eve_character.character_id,
@@ -262,8 +263,8 @@ class CharacterContactLabelManager(GenericUpdateSimpleObjMixin, models.Manager):
         return [obj.model_dump() for obj in labels]
 
     def _update_or_create_objs(
-        self, character: Character, esi_data: List[dict]
-    ) -> Set[int]:
+        self, character: Character, esi_data: list[dict]
+    ) -> set[int]:
         def make_obj_from_esi_entry(character, key, value):
             obj = self.model(character=character, label_id=key, name=value)
             return obj
@@ -299,7 +300,7 @@ class CharacterContactManager(models.Manager):
         return [obj.model_dump() for obj in contacts_data]
 
     @transaction.atomic()
-    def _update_or_create_objs(self, character: Character, contacts_data) -> Set[int]:
+    def _update_or_create_objs(self, character: Character, contacts_data) -> set[int]:
         """Update or create new contact objects from provided data.
 
         Return EveEntity IDs in newly created contacts.
@@ -462,7 +463,7 @@ class CharacterContractManager(models.Manager):
     @fetch_token_for_character("esi-universe.read_structures.v1")
     def _update_or_create_objs(
         self, character: Character, token: Token, contracts_list
-    ) -> Set[int]:
+    ) -> set[int]:
         """Update or create new contract objects from provided data.
 
         Return EveEntity IDs in newly created contracts.
@@ -509,8 +510,8 @@ class CharacterContractManager(models.Manager):
             return new_entity_ids
 
     def _create_new_contracts(
-        self, character: Character, contracts_list: dict, contract_ids: Set[int]
-    ) -> Set[int]:
+        self, character: Character, contracts_list: dict, contract_ids: set[int]
+    ) -> set[int]:
         from memberaudit.models import Location
 
         logger.info("%s: Storing %s new contracts", character, len(contract_ids))
@@ -634,7 +635,7 @@ class CharacterContractBidManager(models.Manager):
         self._update_or_create_objs(contract, bids_list)
 
     @transaction.atomic()
-    def _update_or_create_objs(self, contract, bids_list: dict) -> Set[int]:
+    def _update_or_create_objs(self, contract, bids_list: dict) -> set[int]:
         """Update or create new contract objects from provided data.
 
         Return EveEntity IDs in newly created contracts.

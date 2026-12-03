@@ -5,7 +5,7 @@ import posixpath
 import random
 from http import HTTPStatus
 from time import sleep
-from typing import Any, Dict, List, Optional, Set
+from typing import Any
 
 import requests
 from redis.exceptions import LockError, LockNotOwnedError
@@ -142,7 +142,7 @@ _REQUIRED_ENDPOINTS_FOR_SECTIONS = {
 """Endpoints which must be available for an endpoint to function."""
 
 
-def unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
+def unavailable_sections() -> set[Character.UpdateSection] | None:
     """Returns a set of all sections which endpoints are currently
     reported as "Down" by ESI. Returns None if there was a failure.
 
@@ -183,11 +183,11 @@ def unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
         return _from_cache(cache.get(_CACHE_KEY))
 
 
-def _from_cache(value) -> Optional[Set[Character.UpdateSection]]:
+def _from_cache(value) -> set[Character.UpdateSection] | None:
     return None if value == _CACHED_FAILURE else value
 
 
-def _fetch_unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
+def _fetch_unavailable_sections() -> set[Character.UpdateSection] | None:
     route_status = _fetch_route_status()
     if route_status is None:
         return None
@@ -195,7 +195,7 @@ def _fetch_unavailable_sections() -> Optional[Set[Character.UpdateSection]]:
     return _determine_unavailable_sections(route_status)
 
 
-def _fetch_route_status() -> Optional[Dict[str, Any]]:
+def _fetch_route_status() -> dict[str, Any] | None:
     try:
         r = _get_route_status()
         r.raise_for_status()
@@ -256,14 +256,14 @@ def _get_route_status() -> requests.Response:
 
 
 def _determine_unavailable_sections(
-    route_status: Dict[str, List[Dict[str, Any]]],
-) -> Optional[Set[Character.UpdateSection]]:
+    route_status: dict[str, list[dict[str, Any]]],
+) -> set[Character.UpdateSection] | None:
     routes = route_status.get("routes")
     if not isinstance(routes, list) or not routes:
         logger.warning("ESI status contains no valid routes: %s", route_status)
         return None
 
-    red_endpoints: Set[_Endpoint] = set()
+    red_endpoints: set[_Endpoint] = set()
     malformed_count = 0
     for r in routes:
         if not isinstance(r, dict):
@@ -296,7 +296,7 @@ def _determine_unavailable_sections(
     if not red_endpoints:
         return set()
 
-    sections: Set[Character.UpdateSection] = set()
+    sections: set[Character.UpdateSection] = set()
     for section, endpoints in _REQUIRED_ENDPOINTS_FOR_SECTIONS.items():
         if any(ep in red_endpoints for ep in endpoints):
             sections.add(section)

@@ -60,39 +60,41 @@ exclude = ["**/migrations/**"]
 preview = true
 explicit-preview-rules = true
 select = [
-    "E",      # pycodestyle
-    "W",      # pycodestyle
-    "F",      # pyflakes
-    "I",      # isort
-    "PL",     # pylint
-    "PLR0904", # too-many-public-methods (preview)
-    "PLR0914", # too-many-locals (preview)
-    "PLR0917", # too-many-positional-arguments (preview)
-    "PLR1702", # too-many-nested-blocks (preview)
-    "PLW1514", # unspecified-encoding (preview)
-    "ARG",    # unused-argument
-    "A",      # flake8-builtins
-    "N",      # invalid-name
-    "BLE",    # broad-exception-caught
-    "B",      # flake8-bugbear
-    "RET505", # no-else-return
-    "RET506", # no-else-raise
-    "RET508", # no-else-break
-    "UP031",  # consider-using-f-string
-    "G",      # logging-*-interpolation
-    "D100",   # missing-module-docstring
-    "D101",   # missing-class-docstring
-    "D102",   # missing-function-docstring (methods)
-    "D103",   # missing-function-docstring
-    "DJ",     # flake8-django
-    "PGH004", # blanket-noqa
+    "E",   # pycodestyle
+    "W",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "PL",  # pylint
+    "ARG", # flake8-unused-arguments
+    "A",   # flake8-builtins
+    "N",   # pep8-naming
+    "BLE", # flake8-blind-except
+    "B",   # flake8-bugbear
+    "RET", # flake8-return
+    "UP",  # pyupgrade
+    "G",   # flake8-logging-format
+    "D1",  # pydocstyle: missing docstrings
+    "DJ",  # flake8-django
+    "PGH", # pygrep-hooks
+    # preview rules
+    "PLR0904", # too-many-public-methods
+    "PLR0914", # too-many-locals
+    "PLR0917", # too-many-positional-arguments
+    "PLR1702", # too-many-nested-blocks
+    "PLW1514", # unspecified-encoding
 ]
 ignore = [
+    "D104",    # missing docstring in public package
+    "D105",    # missing docstring in magic method
+    "D106",    # missing docstring in public nested class
+    "D107",    # missing docstring in __init__
     "N818",    # exception names without Error suffix
+    "PGH003",  # blanket type: ignore (no type checker configured)
     "PLC0415", # import-outside-toplevel
     "PLR0911", # too-many-return-statements
     "PLR0913", # too-many-arguments
     "PLR2004", # magic-value-comparison
+    "RET504",  # unnecessary assignment before return
 ]
 
 [tool.ruff.lint.flake8-builtins]

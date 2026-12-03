@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Iterable
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, Iterable, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Any
 
 from celery_once import AlreadyQueued
 
@@ -138,7 +139,7 @@ class LocationManager(models.Manager):
 
     _UPDATE_EMPTY_GRACE_MINUTES = 5
 
-    def get_or_create_esi(self, id: int, token: Token) -> Tuple[Any, bool]:
+    def get_or_create_esi(self, id: int, token: Token) -> tuple[Any, bool]:
         """Gets or create location object with data fetched from ESI.
 
         Stale locations will always be updated.
@@ -146,13 +147,13 @@ class LocationManager(models.Manager):
         """
         return self._get_or_create_esi(id=id, token=token, update_async=False)
 
-    def get_or_create_esi_async(self, id: int, token: Token) -> Tuple[Any, bool]:
+    def get_or_create_esi_async(self, id: int, token: Token) -> tuple[Any, bool]:
         """Gets or create location object with data fetched from ESI asynchronous."""
         return self._get_or_create_esi(id=id, token=token, update_async=True)
 
     def _get_or_create_esi(
         self, id: int, token: Token, update_async: bool
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         id = int(id)
         empty_threshold = now() - dt.timedelta(minutes=self._UPDATE_EMPTY_GRACE_MINUTES)
         stale_threshold = now() - dt.timedelta(hours=MEMBERAUDIT_LOCATION_STALE_HOURS)
@@ -168,15 +169,15 @@ class LocationManager(models.Manager):
                 return self.update_or_create_esi_async(id=id, token=token)
             return self.update_or_create_esi(id=id, token=token)
 
-    def get_or_create_unknown_location(self) -> Tuple[Any, bool]:
+    def get_or_create_unknown_location(self) -> tuple[Any, bool]:
         """Get or creates the unknown location placeholder. Convenience method."""
         return self.get_or_create_esi(id=self.model.LOCATION_UNKNOWN_ID, token=None)
 
-    def update_or_create_esi_async(self, id: int, token: Token) -> Tuple[Any, bool]:
+    def update_or_create_esi_async(self, id: int, token: Token) -> tuple[Any, bool]:
         """Updates or create a location object with data fetched from ESI asynchronous."""
         return self._update_or_create_esi(id=id, token=token, update_async=True)
 
-    def update_or_create_esi(self, id: int, token: Token) -> Tuple[Any, bool]:
+    def update_or_create_esi(self, id: int, token: Token) -> tuple[Any, bool]:
         """Updates or create a location object with data fetched from ESI synchronous.
 
         The preferred method to use is: `update_or_create_esi_async()`,
@@ -187,7 +188,7 @@ class LocationManager(models.Manager):
 
     def _update_or_create_esi(
         self, id: int, token: Token, update_async: bool
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         id = int(id)
         model: Location = self.model
         if model.is_location_unknown_id(id):
@@ -242,7 +243,7 @@ class LocationManager(models.Manager):
 
     def _station_update_or_create_dict(
         self, id: int, station: dict
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         if system_id := station.get("system_id"):
             eve_solar_system, _ = EveSolarSystem.objects.get_or_create_esi(id=system_id)
         else:
@@ -305,7 +306,7 @@ class LocationManager(models.Manager):
 
     def _structure_update_or_create_dict(
         self, id: int, structure: dict
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """Creates a new object from a structure dict."""
         if solar_system_id := structure.get("solar_system_id"):
             eve_solar_system, _ = EveSolarSystem.objects.get_or_create_esi(
@@ -334,7 +335,7 @@ class LocationManager(models.Manager):
             },
         )
 
-    def create_missing_esi(self, location_ids: Iterable[int], token: Token) -> Set[int]:
+    def create_missing_esi(self, location_ids: Iterable[int], token: Token) -> set[int]:
         """Create missing locations from ESI based on given location IDs.
         And return all existing location IDs.
 
@@ -361,7 +362,7 @@ class LocationManager(models.Manager):
 
     def get_or_create_from_eve_solar_system(
         self, eve_solar_system: EveSolarSystem
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """Get or create a Location object from a solar system."""
         eve_type, _ = EveType.objects.get_or_create_esi(id=EveTypeId.SOLAR_SYSTEM)
         return self.get_or_create(
@@ -376,20 +377,20 @@ class LocationManager(models.Manager):
 
 class MailEntityManager(models.Manager):
     def get_or_create_esi(
-        self, id: int, category: Optional[str] = None
-    ) -> Tuple[Any, bool]:
+        self, id: int, category: str | None = None
+    ) -> tuple[Any, bool]:
         """Get or create objects from ESI."""
         return self._get_or_create_esi(id=id, category=category, update_async=False)
 
     def get_or_create_esi_async(
-        self, id: int, category: Optional[str] = None
-    ) -> Tuple[Any, bool]:
+        self, id: int, category: str | None = None
+    ) -> tuple[Any, bool]:
         """Get or create objects from ESI with celery tasks."""
         return self._get_or_create_esi(id=id, category=category, update_async=True)
 
     def _get_or_create_esi(
-        self, id: int, category: Optional[str], update_async: bool
-    ) -> Tuple[Any, bool]:
+        self, id: int, category: str | None, update_async: bool
+    ) -> tuple[Any, bool]:
         id = int(id)
         try:
             return self.get(id=id), False
@@ -399,8 +400,8 @@ class MailEntityManager(models.Manager):
             return self.update_or_create_esi(id=id, category=category)
 
     def update_or_create_esi(
-        self, id: int, category: Optional[str] = None
-    ) -> Tuple[Any, bool]:
+        self, id: int, category: str | None = None
+    ) -> tuple[Any, bool]:
         """Update or create new object from ESI.
 
         Mailing lists can not be resolved from ESI
@@ -439,8 +440,8 @@ class MailEntityManager(models.Manager):
         return self.update_or_create_from_eve_entity_id(id=id)
 
     def update_or_create_esi_async(
-        self, id: int, category: Optional[str] = None
-    ) -> Tuple[Any, bool]:
+        self, id: int, category: str | None = None
+    ) -> tuple[Any, bool]:
         """Same as update_or_create_esi, but will create and return an empty object
         and delegate the ID resolution to a task (if needed),
         which will automatically retry on many common error conditions.
@@ -460,7 +461,7 @@ class MailEntityManager(models.Manager):
             return self.update_or_create_esi(id=id, category=category)
         return self._update_or_create_esi_async(id=id)
 
-    def _update_or_create_esi_async(self, id: int) -> Tuple[Any, bool]:
+    def _update_or_create_esi_async(self, id: int) -> tuple[Any, bool]:
         from memberaudit.tasks import (
             update_mail_entity_esi as task_update_mail_entity_esi,
         )
@@ -479,7 +480,7 @@ class MailEntityManager(models.Manager):
 
     def update_or_create_from_eve_entity(
         self, eve_entity: EveEntity
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """Update or create object from an entity object."""
         category_map = {
             EveEntity.CATEGORY_ALLIANCE: self.model.Category.ALLIANCE,
@@ -494,7 +495,7 @@ class MailEntityManager(models.Manager):
             },
         )
 
-    def update_or_create_from_eve_entity_id(self, id: int) -> Tuple[Any, bool]:
+    def update_or_create_from_eve_entity_id(self, id: int) -> tuple[Any, bool]:
         """Update or create from an eve entity by ID."""
         eve_entity, _ = EveEntity.objects.get_or_create_esi(id=int(id))
         return self.update_or_create_from_eve_entity(eve_entity)
@@ -630,10 +631,10 @@ class SkillSetManagerBase(models.Manager):
     def update_or_create_from_fitting(
         self,
         fitting: Fitting,
-        user: Optional[User] = None,
+        user: User | None = None,
         skill_set_group=None,
         skill_set_name=None,
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """Update or create a skill set from a fitting."""
         if not skill_set_name:
             skill_set_name = fitting.name
@@ -647,8 +648,8 @@ class SkillSetManagerBase(models.Manager):
         )
 
     def update_or_create_from_skill_plan(
-        self, skill_plan: SkillPlan, user: Optional[User] = None, skill_set_group=None
-    ) -> Tuple[Any, bool]:
+        self, skill_plan: SkillPlan, user: User | None = None, skill_set_group=None
+    ) -> tuple[Any, bool]:
         """Update or create a skill set from a fitting."""
         return self.update_or_create_from_skills(
             name=skill_plan.name,
@@ -661,13 +662,13 @@ class SkillSetManagerBase(models.Manager):
     def update_or_create_from_skills(
         self,
         name: str,
-        skills: List[Skill],
+        skills: list[Skill],
         *,
         source: str,
-        user: Optional[User] = None,
+        user: User | None = None,
         skill_set_group=None,
-        ship_type: Optional[EveType] = None,
-    ) -> Tuple[Any, bool]:
+        ship_type: EveType | None = None,
+    ) -> tuple[Any, bool]:
         """Update or create a skill set from skills."""
         from memberaudit.models import SkillSetSkill
 

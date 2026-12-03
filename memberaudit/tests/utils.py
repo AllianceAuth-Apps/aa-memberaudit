@@ -3,7 +3,7 @@
 import json
 import logging
 from http import HTTPStatus
-from typing import Any, Optional, Set, Tuple
+from typing import Any
 
 from typing_extensions import deprecated
 
@@ -29,7 +29,7 @@ from memberaudit.tests.testdata.factories import create_character
 logger = logging.getLogger(__name__)
 
 
-def is_django_esi_10_or_higher(version: Optional[str]) -> bool:
+def is_django_esi_10_or_higher(version: str | None) -> bool:
     """Return True if the given django-esi version is 10 or higher,
     False if it is lower or can not be determined.
     """
@@ -48,7 +48,7 @@ IS_DJANGO_ESI_10_OR_HIGHER = is_django_esi_10_or_higher(
 @deprecated("Replaced by `app_utils.testdata_factories.UserMainFactory`")
 def create_user_from_evecharacter_with_access(
     character_id: int, disconnect_signals: bool = True
-) -> Tuple[User, CharacterOwnership]:
+) -> tuple[User, CharacterOwnership]:
     """Create user with access from an existing eve character and use it as main."""
     auth_character = EveCharacter.objects.get(character_id=character_id)
     username = StateBackend.iterate_username(auth_character.character_name)
@@ -156,7 +156,7 @@ class TestCaseWithClearCache(TestCase):
         cache.clear()
 
 
-def extract(qs: QuerySet, field: str) -> Set[int]:
+def extract(qs: QuerySet, field: str) -> set[int]:
     """Return the extracted fields from the items of a query set."""
     return set(qs.values_list(field, flat=True))
 

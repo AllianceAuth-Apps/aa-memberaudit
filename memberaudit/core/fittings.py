@@ -1,7 +1,6 @@
 """Eve Online fittings."""
 
 from dataclasses import dataclass, field
-from typing import List, Optional, Set, Union
 
 from typing_extensions import override
 
@@ -16,7 +15,7 @@ from memberaudit.core.skills import (
 
 @dataclass(frozen=True)
 class _BaseFittingItem:
-    def eve_types(self) -> Set[EveType]:
+    def eve_types(self) -> set[EveType]:
         """Return types used in this fitting."""
         raise NotImplementedError()
 
@@ -37,8 +36,8 @@ class _BaseFittingItem:
 class Module(_BaseFittingItem):
     """A ship module used in a fitting."""
 
-    module_type: Optional[EveType] = None
-    charge_type: Optional[EveType] = None
+    module_type: EveType | None = None
+    charge_type: EveType | None = None
     is_offline: bool = False
 
     @property
@@ -46,7 +45,7 @@ class Module(_BaseFittingItem):
     def is_empty(self) -> bool:
         return self.module_type is None
 
-    def eve_types(self) -> Union[Set[EveType], set]:
+    def eve_types(self) -> set[EveType] | set:
         """Eve types used in this module."""
         types = set()
         if self.module_type:
@@ -72,14 +71,14 @@ class Item(_BaseFittingItem):
     """An item used in a fitting."""
 
     item_type: EveType
-    quantity: Optional[int] = None
+    quantity: int | None = None
 
     @property
     @override
     def is_empty(self) -> bool:
         return False
 
-    def eve_types(self) -> Set[EveType]:
+    def eve_types(self) -> set[EveType]:
         """Eve types used in this item."""
         return {self.item_type}
 
@@ -97,22 +96,22 @@ class Fitting:
 
     name: str
     ship_type: EveType
-    high_slots: List[Module] = field(default_factory=list)
-    medium_slots: List[Module] = field(default_factory=list)
-    low_slots: List[Module] = field(default_factory=list)
-    rig_slots: List[Module] = field(default_factory=list)
-    subsystem_slots: List[Module] = field(default_factory=list)
-    drone_bay: List[Item] = field(default_factory=list)
-    fighter_bay: List[Item] = field(default_factory=list)
-    implants: List[Item] = field(default_factory=list)
-    boosters: List[Item] = field(default_factory=list)
-    cargo_bay: List[Item] = field(default_factory=list)
+    high_slots: list[Module] = field(default_factory=list)
+    medium_slots: list[Module] = field(default_factory=list)
+    low_slots: list[Module] = field(default_factory=list)
+    rig_slots: list[Module] = field(default_factory=list)
+    subsystem_slots: list[Module] = field(default_factory=list)
+    drone_bay: list[Item] = field(default_factory=list)
+    fighter_bay: list[Item] = field(default_factory=list)
+    implants: list[Item] = field(default_factory=list)
+    boosters: list[Item] = field(default_factory=list)
+    cargo_bay: list[Item] = field(default_factory=list)
 
     def __str__(self) -> str:
         return f"{self.name}"
 
     @property
-    def modules(self) -> List[Module]:
+    def modules(self) -> list[Module]:
         """All fitted modules."""
         return (
             self.high_slots
@@ -122,7 +121,7 @@ class Fitting:
             + self.subsystem_slots
         )
 
-    def eve_types(self) -> Set[EveType]:
+    def eve_types(self) -> set[EveType]:
         """Types of all modules and items."""
         objs = (
             self.modules
@@ -137,7 +136,7 @@ class Fitting:
             types |= obj.eve_types()
         return types
 
-    def required_skills(self) -> List[Skill]:
+    def required_skills(self) -> list[Skill]:
         """Skills required to fly this fitting."""
         eve_types = self.eve_types()
         skills = required_skills_from_eve_types(eve_types)
@@ -146,7 +145,7 @@ class Fitting:
     def to_eft(self) -> str:
         """Return this fitting in EFT format."""
 
-        def add_section(objs, keyword: Optional[str] = None) -> List[str]:
+        def add_section(objs, keyword: str | None = None) -> list[str]:
             lines = [""]
             for obj in objs:
                 lines.append(

@@ -23,7 +23,7 @@ _current_dir = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentfr
 
 
 def _load_entities_data():
-    with open(_current_dir + "/entities.json", "r", encoding="utf-8") as f:
+    with open(_current_dir + "/entities.json", encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -2,7 +2,8 @@
 
 import datetime as dt
 import itertools
-from typing import Any, Iterable, NamedTuple, Optional, Set
+from collections.abc import Iterable
+from typing import Any, NamedTuple
 
 from celery import Task
 
@@ -20,7 +21,7 @@ from memberaudit.constants import EveDogmaAttributeId
 class EveEntityIdsMixin:
     """Add EveEntity related features."""
 
-    def eve_entity_ids(self) -> Set[int]:
+    def eve_entity_ids(self) -> set[int]:
         """Return IDs of all existing EveEntity objects for this object."""
         ids = set()
         for field in self._meta.get_fields():
@@ -31,7 +32,7 @@ class EveEntityIdsMixin:
         return ids
 
 
-def eve_entity_ids_from_objs(objs: Iterable[Any]) -> Set[int]:
+def eve_entity_ids_from_objs(objs: Iterable[Any]) -> set[int]:
     """Return all EveEntity IDs from objs. Will return an empty set when objs is empty.
 
     Expects objs to have the `EveEntityIdsMixin`.
@@ -43,7 +44,7 @@ def eve_entity_ids_from_objs(objs: Iterable[Any]) -> Set[int]:
     return set(itertools.chain.from_iterable(entity_ids_list))
 
 
-def data_retention_cutoff() -> Optional[dt.datetime]:
+def data_retention_cutoff() -> dt.datetime | None:
     """Return cutoff datetime for data retention of None if unlimited."""
     if MEMBERAUDIT_DATA_RETENTION_LIMIT is None:
         return None
@@ -65,7 +66,7 @@ def implant_slot_num(implant_type: EveType) -> int:  # TODO: Refactor into model
     return slot_num
 
 
-def determine_task_priority(task_obj: Task) -> Optional[int]:
+def determine_task_priority(task_obj: Task) -> int | None:
     """Return priority of give task or None if not defined."""
     properties = task_obj.request.get("properties") or {}
     return properties.get("priority")
@@ -83,7 +84,7 @@ def arabic_number_to_roman(value) -> str:
 class UpdateSectionResult(NamedTuple):
     """A result of an attempted section update."""
 
-    is_changed: Optional[bool]
+    is_changed: bool | None
     is_updated: bool
     data: Any = None
 

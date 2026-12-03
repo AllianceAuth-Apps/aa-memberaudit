@@ -2,8 +2,6 @@
 Character sections models
 """
 
-from typing import Optional
-
 from django.db import models
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
@@ -402,7 +400,7 @@ class CharacterContract(EveEntityIdsMixin, AddGenericReprMixin, models.Model):
         return self.date_expired < now()
 
     @property
-    def hours_issued_2_completed(self) -> Optional[float]:
+    def hours_issued_2_completed(self) -> float | None:
         """Return amount of hours between issued and completed.
         Or return None if still pending.
         """

@@ -5,9 +5,10 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Set
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import override
 
@@ -70,14 +71,14 @@ _SSO_UNAVAILABLE_CACHE_TIMEOUT = 60
 class _CharacterNeedsUpdate:
     """An object which knows what character sections need to be updated."""
 
-    section_map: Dict["Character.UpdateSection", bool]
-    character: "Character"
+    section_map: dict[Character.UpdateSection, bool]
+    character: Character
 
     def is_update_needed(self) -> bool:
         """Return True if any section needs to be updated, else False."""
         return any(self.section_map.values())
 
-    def for_section(self, section: "Character.UpdateSection") -> bool:
+    def for_section(self, section: Character.UpdateSection) -> bool:
         """Return True if the given section needs to be updated, else False."""
         return self.section_map[Character.UpdateSection(section)]
 
@@ -122,7 +123,7 @@ class Character(models.Model):  # noqa: PLR0904
             return f"update_{self.value}"
 
         @classmethod
-        def enabled_sections(cls) -> Set["Character.UpdateSection"]:
+        def enabled_sections(cls) -> set[Character.UpdateSection]:
             """Return enabled sections."""
             sections = set(Character.UpdateSection)
             if not MEMBERAUDIT_FEATURE_ROLES_ENABLED:
@@ -132,7 +133,7 @@ class Character(models.Model):  # noqa: PLR0904
         @classmethod
         def time_until_section_updates_are_stale(
             cls,
-        ) -> Dict["Character.UpdateSection", int]:
+        ) -> dict[Character.UpdateSection, int]:
             """Return map of each section and their time until an update is stale."""
             config = {
                 section: MEMBERAUDIT_SECTION_STALE_MINUTES_GLOBAL_DEFAULT
@@ -273,7 +274,7 @@ class Character(models.Model):  # noqa: PLR0904
         return str(self.eve_character.character_name)
 
     @cached_property
-    def character_ownership(self) -> Optional[CharacterOwnership]:
+    def character_ownership(self) -> CharacterOwnership | None:
         """Return the character ownership object of this character."""
         try:
             return self.eve_character.character_ownership
@@ -281,7 +282,7 @@ class Character(models.Model):  # noqa: PLR0904
             return None
 
     @cached_property
-    def user(self) -> Optional[User]:
+    def user(self) -> User | None:
         """Return the user this character belongs to or None."""
         try:
             return self.character_ownership.user
@@ -289,7 +290,7 @@ class Character(models.Model):  # noqa: PLR0904
             return None
 
     @cached_property
-    def main_character(self) -> Optional[EveCharacter]:
+    def main_character(self) -> EveCharacter | None:
         """Return the main character related to this character or None."""
         try:
             return self.character_ownership.user.profile.main_character
@@ -362,7 +363,7 @@ class Character(models.Model):  # noqa: PLR0904
         total_update_status = list(qs.values_list("total_update_status", flat=True))[0]
         return self.TotalUpdateStatus(total_update_status)
 
-    def is_update_status_ok(self) -> Optional[bool]:
+    def is_update_status_ok(self) -> bool | None:
         """Return summary status of last update for this character.
 
         Returns:
@@ -389,7 +390,7 @@ class Character(models.Model):  # noqa: PLR0904
         sections_needs_update = {
             section: True for section in self.UpdateSection.enabled_sections()
         }
-        status_all: List[CharacterUpdateStatus] = self.update_status_set.all()
+        status_all: list[CharacterUpdateStatus] = self.update_status_set.all()
         sections_current = {
             obj.section: obj.is_update_needed()
             for obj in status_all
@@ -400,7 +401,7 @@ class Character(models.Model):  # noqa: PLR0904
 
     def update_status_for_section(
         self, section: UpdateSection
-    ) -> Optional["CharacterUpdateStatus"]:
+    ) -> CharacterUpdateStatus | None:
         "Return update status for a section when it exists or None."
         section = self.UpdateSection(section)
         try:
@@ -437,7 +438,7 @@ class Character(models.Model):  # noqa: PLR0904
         )[0]
         section_obj.update_content_hash(content=content, hash_num=hash_num)
 
-    def reset_update_section(self, section: UpdateSection) -> "CharacterUpdateStatus":
+    def reset_update_section(self, section: UpdateSection) -> CharacterUpdateStatus:
         """Reset status of given update section and returns it."""
         update_status_obj: CharacterUpdateStatus = self.update_status_set.get_or_create(
             section=section
@@ -445,7 +446,7 @@ class Character(models.Model):  # noqa: PLR0904
         update_status_obj.reset()
         return update_status_obj
 
-    def update_status_as_dict(self) -> Dict[str, Any]:
+    def update_status_as_dict(self) -> dict[str, Any]:
         """Return current update status for this character as dict."""
         return {obj.section: obj for obj in self.update_status_set.all()}
 
@@ -453,7 +454,7 @@ class Character(models.Model):  # noqa: PLR0904
         self,
         section: UpdateSection,
         fetch_func: Callable,
-        store_func: Optional[Callable],
+        store_func: Callable | None,
         force_update: bool = False,
         hash_num: int = 1,
     ) -> UpdateSectionResult:
@@ -825,7 +826,7 @@ class Character(models.Model):  # noqa: PLR0904
                 self,
             )
 
-    def generate_asset_from_current_ship_and_location(self) -> Optional[dict]:
+    def generate_asset_from_current_ship_and_location(self) -> dict | None:
         """Return generated asset item record from current ship and location
         or None it can not be generated.
         """
@@ -902,7 +903,7 @@ class Character(models.Model):  # noqa: PLR0904
         return checks_plus
 
     @staticmethod
-    def esi_scopes() -> List[str]:
+    def esi_scopes() -> list[str]:
         """Return all enabled ESI scopes required to update this character."""
         scopes = [
             "esi-assets.read_assets.v1",
@@ -1094,7 +1095,7 @@ section_time_until_stale = (
 """Mapping of all sections with effective stale minutes."""
 
 
-def enabled_sections_by_stale_minutes() -> List[Character.UpdateSection]:
+def enabled_sections_by_stale_minutes() -> list[Character.UpdateSection]:
     """Return list of enabled sections, ordered by stale minutes ascending."""
     sections_and_minutes = {
         section: value

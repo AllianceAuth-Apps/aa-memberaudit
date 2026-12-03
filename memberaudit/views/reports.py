@@ -1,7 +1,7 @@
 """Report views."""
 
 from collections import defaultdict
-from typing import Dict, List, Sequence
+from collections.abc import Sequence
 
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import ObjectDoesNotExist
@@ -251,12 +251,12 @@ def skill_sets_report_data(request) -> JsonResponse:
         )
         .annotate(has_skills=~Exists(failed_required_skills_qs))
     )
-    character_skill_checks: Dict[int, List[CharacterSkillSetCheck]] = defaultdict(list)
+    character_skill_checks: dict[int, list[CharacterSkillSetCheck]] = defaultdict(list)
     for skill_set_check in skill_set_checks_qs:
         character_skill_checks[skill_set_check.skill_set.pk].append(skill_set_check)
 
     data = []
-    groups_map: Dict[int, str] = SkillSet.objects.compile_groups_map()
+    groups_map: dict[int, str] = SkillSet.objects.compile_groups_map()
     for group_map in groups_map.values():
         group: SkillSetGroup = group_map["group"]
         characters_map = {}

@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
@@ -27,7 +27,7 @@ logger = get_extension_logger(__name__)
 
 def store_character_data_to_disk_when_enabled(
     character: Character, data: Any, section: Character.UpdateSection, suffix: str = ""
-) -> Optional[Path]:
+) -> Path | None:
     """Store character data to disk in JSON files for debugging when enabled.
 
     Returns path to created data file.

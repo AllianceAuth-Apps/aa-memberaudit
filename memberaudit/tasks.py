@@ -2,7 +2,7 @@
 
 import datetime as dt
 import inspect
-from typing import Callable, Iterable, List, Optional
+from collections.abc import Callable, Iterable
 
 from celery import Task, chain, shared_task
 
@@ -530,7 +530,7 @@ def update_character_assets(self: Task, character_pk: int, force_update: bool) -
 @rate_limit_retry_task
 def assets_build_list_from_esi(
     _self, character_pk: int, force_update: bool = False
-) -> Optional[dict]:
+) -> dict | None:
     """Retrieve asset list for a character from ESI and return it
     or return None if asset list is unchanged.
     """
@@ -561,8 +561,8 @@ def assets_build_list_from_esi(
 @shared_task(**TASK_DEFAULTS_BIND_ONCE_CHARACTER)
 @rate_limit_retry_task
 def assets_preload_objects(
-    _self, asset_list: Optional[list], character_pk: int
-) -> Optional[list]:
+    _self, asset_list: list | None, character_pk: int
+) -> list | None:
     """Preload asset objects for a character from ESI."""
     if asset_list is None:
         return None  # Exit when assets are unchanged
@@ -580,7 +580,7 @@ def assets_preload_objects(
 
 @shared_task(**TASK_DEFAULTS_BIND)
 def assets_create_parents(
-    self: Task, asset_list: Optional[list], character_pk: int
+    self: Task, asset_list: list | None, character_pk: int
 ) -> None:
     """Create the parent assets from an asset list.
 
@@ -817,7 +817,7 @@ def update_character_mail_labels(
 @rate_limit_retry_task
 def update_character_mails_headers_and_bodies(
     self: Task, character_pk: int, force_update: bool = False
-) -> List[int]:
+) -> list[int]:
     """Update mail headers & bodies for a character from ESI."""
     character: Character = Character.objects.get_cached(
         pk=character_pk, timeout=MEMBERAUDIT_TASKS_OBJECT_CACHE_TIMEOUT
@@ -1107,7 +1107,7 @@ def update_structure_esi(_self, id: int, token_pk: int):
     }
 )
 @rate_limit_retry_task
-def update_mail_entity_esi(_self, id: int, category: Optional[str] = None):
+def update_mail_entity_esi(_self, id: int, category: str | None = None):
     """Update a mail entity object from ESI.
 
     Will retry when ESI error limit is reached and when ESI is offline.
@@ -1153,7 +1153,7 @@ def delete_objects(model_name: str, obj_pks: Iterable[int]) -> None:
 
 
 @shared_task(**TASK_DEFAULTS_BIND)
-def export_data(self: Task, user_pk: Optional[int] = None) -> None:
+def export_data(self: Task, user_pk: int | None = None) -> None:
     """Export data to files."""
     priority = determine_task_priority(self) or MEMBERAUDIT_TASKS_LOW_PRIORITY
     tasks = [
@@ -1176,7 +1176,7 @@ def export_data_for_topic(self: Task, topic: str, user_pk: int):
 
 
 @shared_task(**TASK_DEFAULTS_ONCE)
-def _export_data_for_topic(topic: str, destination_folder: Optional[str] = None) -> str:
+def _export_data_for_topic(topic: str, destination_folder: str | None = None) -> str:
     """Export data for given topic into a zipped file in destination."""
     file_path = data_exporters.export_topic_to_archive(
         topic=topic, destination_folder=destination_folder
@@ -1185,7 +1185,7 @@ def _export_data_for_topic(topic: str, destination_folder: Optional[str] = None)
 
 
 @shared_task(**TASK_DEFAULTS)
-def _export_data_inform_user(user_pk: int, topic: Optional[str] = None):
+def _export_data_inform_user(user_pk: int, topic: str | None = None):
     user = User.objects.get(pk=user_pk)
     if topic:
         title = f"{__title__}: Data export for {topic} completed"

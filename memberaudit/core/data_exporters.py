@@ -7,7 +7,6 @@ import tempfile
 import zipfile
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import List
 
 from typing_extensions import override
 
@@ -69,7 +68,7 @@ def file_to_zip(source_file: Path, destination: Path) -> Path:
     return zip_file
 
 
-def topics_and_export_files(destination_folder: str = None) -> List[dict]:
+def topics_and_export_files(destination_folder: str = None) -> list[dict]:
     """Compile list of topics and currently available export files for download."""
     export_files = _gather_export_files(destination_folder)
     return _compile_topics(export_files)

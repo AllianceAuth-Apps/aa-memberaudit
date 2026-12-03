@@ -44,4 +44,4 @@ def register_menu():
 def register_urls():
     """Register the URLs of this app."""
     base_url = get_unidecoded_slug(MEMBERAUDIT_APP_NAME)
-    return UrlHook(urls, "memberaudit", r"^{base_url}/".format(base_url=base_url))
+    return UrlHook(urls, "memberaudit", rf"^{base_url}/")

@@ -1,7 +1,6 @@
 """Eve Online skill plans."""
 
 from dataclasses import dataclass
-from typing import List, Tuple
 
 from eveuniverse.models import EveType
 
@@ -21,12 +20,12 @@ class SkillPlan:
     """A skill plan."""
 
     name: str
-    skills: List[Skill]
+    skills: list[Skill]
 
     @classmethod
     def create_from_plain_text(
         cls, name: str, text: str
-    ) -> Tuple["SkillPlan", List[str]]:
+    ) -> tuple["SkillPlan", list[str]]:
         """Create new object from a skill plan in plain text format.
 
         Can understand Skill names with levels in roman and arabic numbers.

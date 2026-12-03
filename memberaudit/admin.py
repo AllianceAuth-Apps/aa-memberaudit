@@ -2,7 +2,7 @@
 
 import datetime as dt
 import functools
-from typing import Any, List, Optional
+from typing import Any
 
 from humanize.time import naturaldelta, naturaltime
 from typing_extensions import override
@@ -454,7 +454,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__main_character",
         description=_("main"),
     )
-    def _main(self, obj: Character) -> Optional[str]:
+    def _main(self, obj: Character) -> str | None:
         try:
             name = obj.main_character.character_name
         except AttributeError:
@@ -465,7 +465,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__state__name",
         description=_("state"),
     )
-    def _state(self, obj: Character) -> Optional[str]:
+    def _state(self, obj: Character) -> str | None:
         try:
             return str(obj.user.profile.state)
         except AttributeError:
@@ -475,7 +475,7 @@ class CharacterAdmin(AddDeleteObjects, admin.ModelAdmin):
         ordering="eve_character__character_ownership__user__profile__main_character__corporation_name",
         description=_("organization"),
     )
-    def _organization(self, obj: Character) -> Optional[str]:
+    def _organization(self, obj: Character) -> str | None:
         if not obj.main_character:
             return None
         result = obj.main_character.corporation_name
@@ -831,7 +831,7 @@ class SkillSetAdmin(AddDeleteObjects, admin.ModelAdmin):
             skills.append(f"{skill_name} {required_level} {recommended_level}")
         return skills
 
-    def _groups(self, obj) -> Optional[List[str]]:
+    def _groups(self, obj) -> list[str] | None:
         groups = [f"{group.name}" for group in obj.groups_ordered]
         return groups if groups else None
 

@@ -2,8 +2,8 @@
 
 import datetime as dt
 import random
+from collections.abc import Iterable
 from itertools import count
-from typing import Iterable
 
 from typing_extensions import deprecated
 

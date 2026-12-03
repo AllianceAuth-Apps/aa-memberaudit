@@ -18,7 +18,7 @@ django.setup()
 """MAIN"""
 
 import random
-from typing import Any, Tuple
+from typing import Any
 
 import requests
 from tqdm import tqdm
@@ -151,7 +151,7 @@ def set_character_skill_set_checks(character: Character):
             obj.failed_recommended_skills.add(skill)
 
 
-def get_or_create_eve_character(character_id: int) -> Tuple[Any, bool]:
+def get_or_create_eve_character(character_id: int) -> tuple[Any, bool]:
     """Get or create EveCharacter object."""
     try:
         return EveCharacter.objects.get(character_id=character_id), False
