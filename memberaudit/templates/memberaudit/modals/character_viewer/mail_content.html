@@ -1,10 +1,10 @@
 {% load i18n %}
 
+<p class="mail-title">{{ subject }}</p>
 <dl>
-    <p class="mail-title">{{ subject }}</p>
     <dt>{% translate 'From:' %}</dt><dd>{{ sender }}</dd>
     <dt>{% translate 'To:' %}</dt><dd>{{ recipients }}</dd>
     <dt>{% translate 'Sent:' %}</dt><dd>{{ timestamp|date:MY_DATETIME_FORMAT }}</dd>
-    <br>
-    <div>{{ body|default_if_none:"{% translate '(no data yet)' %}" }}</div>
 </dl>
+{% translate '(no data yet)' as no_data %}
+<div class="mail-body">{{ body|default_if_none:no_data }}</div>

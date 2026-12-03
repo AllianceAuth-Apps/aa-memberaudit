@@ -413,7 +413,7 @@ class CharacterMail(AddGenericReprMixin, models.Model):
     def body_html(self) -> str:
         """Return the mail body as html."""
         # eve_xml_to_html() sanitizes the input with bleach
-        return mark_safe(eve_xml_to_html(self.body, add_default_style=True))  # noqa: S308
+        return mark_safe(eve_xml_to_html(self.body))  # noqa: S308
 
 
 class CharacterMailLabel(AddGenericReprMixin, models.Model):

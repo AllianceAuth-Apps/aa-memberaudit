@@ -552,10 +552,14 @@ class CharacterMailManager(models.Manager):
         from memberaudit.models import MailEntity
 
         incoming_ids = {o["from"] for o in mail_headers.values()}
-        existing_ids = set(MailEntity.objects.values_list("id", flat=True))
-        create_ids = incoming_ids.difference(existing_ids)
-        for mail_entity_id in create_ids:
-            MailEntity.objects.get_or_create_esi_async(id=mail_entity_id)
+        resolved_ids = set(
+            MailEntity.objects.filter(id__in=incoming_ids)
+            .exclude(category=MailEntity.Category.UNKNOWN)
+            .values_list("id", flat=True)
+        )
+        for mail_entity_id in incoming_ids.difference(resolved_ids):
+            # also retries entities which previously failed to resolve
+            MailEntity.objects.update_or_create_esi_async(id=mail_entity_id)
 
     def _create_mail_headers(
         self, character: Character, mail_headers: dict, create_ids
@@ -601,14 +605,15 @@ class CharacterMailManager(models.Manager):
                 "mailing_list": MailEntity.Category.MAILING_LIST,
             }
             for recipient_info in header.get("recipients"):
-                recipient, _ = MailEntity.objects.get_or_create(
+                category = recipient_type_map[recipient_info.get("recipient_type")]
+                recipient, created = MailEntity.objects.get_or_create(
                     id=recipient_info.get("recipient_id"),
-                    defaults={
-                        "category": recipient_type_map[
-                            recipient_info.get("recipient_type")
-                        ]
-                    },
+                    defaults={"category": category},
                 )
+                if not created and recipient.category == MailEntity.Category.UNKNOWN:
+                    # ESI tells us the type, so an unresolved entity can be fixed here
+                    recipient.category = category
+                    recipient.save(update_fields=["category"])
                 recipients.append(recipient)
 
             mail_obj.recipients.set(recipients, clear=True)
