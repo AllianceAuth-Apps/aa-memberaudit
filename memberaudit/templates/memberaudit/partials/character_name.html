@@ -6,7 +6,7 @@ Args: auth_character, main_character_id, total_update_status
 
 {% load i18n %}
 
-{{ auth_character.character_name }}
+<span class="character-name" title="{{ auth_character.character_name }}">{{ auth_character.character_name }}</span>
 {% if auth_character.character_id == main_character_id %}
     &nbsp;<i class="fas fa-crown" title="{% translate 'Main character' %}"></i>
 {% endif %}
@@ -14,5 +14,5 @@ Args: auth_character, main_character_id, total_update_status
     &nbsp;<i class="far fa-eye" title="{% translate 'Character is shared' %}"></i>
 {% endif %}
 {% if total_update_status.has_issue %}
-    <span class="{{ total_update_status.bootstrap_style_class }}" title="{{ total_update_status.description }}">⬤</span>
+    &nbsp;<span class="{{ total_update_status.bootstrap_style_class }}" title="{{ total_update_status.description }}">⬤</span>
 {% endif %}

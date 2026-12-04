@@ -6,6 +6,10 @@
         box-sizing: border-box;
     }
 
+    #memberaudit-dashboard .dashboard-tile-text {
+        min-width: 0;
+    }
+
     .character-cards {
         flex: 0 0 50%;
         width: 100%;
@@ -15,25 +19,13 @@
     }
 
     .cards_container {
-        display: flex;
-        flex-wrap: wrap;
-        list-style: none;
-        margin: 0 -1rem 2rem -1rem;
-        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, min(14.5rem, 100%));
         justify-content: center;
-    }
-
-    .cards_container .card {
-        position: relative;
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-direction: column;
-        flex-direction: column;
-        min-width: 0;
-        word-wrap: break-word;
-        background-clip: border-box;
-        border: 1px solid rgba(0, 0, 0, .125);
-        border-radius: 0.25rem;
+        gap: 1rem;
+        list-style: none;
+        margin: 0 0 1rem 0;
+        padding: 0;
     }
 
     .template-light-mode .card-body {
@@ -46,37 +38,28 @@
 
     .cards_container .card-header,
     .cards_container .card-footer {
-        padding: 0.75rem 1.25rem;
-        margin-bottom: 0;
-        background-color: rgba(0, 0, 0, 0.03);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.125);
         text-align: center;
     }
 
-    .cards_container .card-footer {
-        border-bottom: none;
-        border-top: 1px solid rgba(0, 0, 0, 0.125);
+    .cards_container .card-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
-    .cards_container .card-header:first-child {
-        border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;
-    }
-
-    .cards_container .card-body {
-        -ms-flex: 1 1 auto;
-        flex: 1 1 auto;
-        min-height: 1px;
-        padding: 1.25rem;
+    .cards_container .card-header .character-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .cards_container .cards_item {
         display: flex;
-        padding: 1rem;
     }
 
     .cards_container .cards_item .card {
-        display: flex;
-        flex-direction: column;
+        flex: 1 1 auto;
     }
 
     .cards_container img {
@@ -143,35 +126,5 @@
     .character-cards .card:hover .aa-memberaudit-alliance-logo img,
     .character-cards .card:hover .aa-memberaudit-corporation-logo img {
         opacity: 1;
-    }
-}
-
-@media (min-width: 40rem) {
-    .cards_container .cards_item {
-        width: calc(100% / 2);
-    }
-}
-
-@media (min-width: 56rem) {
-    .cards_container .cards_item {
-        width: calc(100% / 3);
-    }
-}
-
-@media (min-width: 75rem) {
-    .cards_container .cards_item {
-        width: calc(100% / 4);
-    }
-}
-
-@media (min-width: 90rem) {
-    .cards_container .cards_item {
-        width: calc(100% / 5);
-    }
-}
-
-@media (min-width: 105rem) {
-    .cards_container .cards_item {
-        width: calc(100% / 6);
     }
 }
