@@ -339,7 +339,7 @@ def _build_skill_set_report_row(
     state_name = character.user.profile.state.name if character.user else ""
     return {
         "id": f"{group_pk}_{character.pk}",
-        "group": group.name_plus if group else UNGROUPED_SKILL_SET,
+        "group": format_html("{}", group.name_plus) if group else UNGROUPED_SKILL_SET,
         "main": main_name,
         "main_html": main_html,
         "state": state_name,

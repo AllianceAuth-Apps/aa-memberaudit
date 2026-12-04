@@ -16,7 +16,8 @@ from django.db.models import Case, Max, Prefetch, Q, QuerySet, TextChoices, Valu
 from django.forms.models import BaseInlineFormSet
 from django.http.request import HttpRequest
 from django.shortcuts import redirect, render
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 from eveuniverse.models import EveType
@@ -687,8 +688,10 @@ class SkillSetGroupAdmin(admin.ModelAdmin):
         )
 
     def _skill_sets(self, obj):
-        return format_html(
-            "<br>".join([skill_set.name for skill_set in obj.skill_sets_ordered])
+        return format_html_join(
+            mark_safe("<br>"),
+            "{}",
+            ((skill_set.name,) for skill_set in obj.skill_sets_ordered),
         )
 
     @override

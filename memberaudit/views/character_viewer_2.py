@@ -11,7 +11,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpResponse, HttpResponseNotFound, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join, strip_tags
 from django.utils.translation import gettext_lazy as _
 from eveuniverse.models import EveType
 
@@ -135,7 +135,7 @@ def character_jump_clones_data(
                     "id": jump_clone.pk,
                     "region": region,
                     "solar_system": solar_system_html,
-                    "location": jump_clone.location.name_plus,
+                    "location": format_html("{}", jump_clone.location.name_plus),
                     "implants": implants,
                 }
             )
@@ -167,11 +167,18 @@ def _character_mail_headers_data(request, character, mail_headers_qs) -> JsonRes
             mails_data.append(
                 {
                     "mail_id": mail.mail_id,
-                    "from": mail.sender.name_plus,
-                    "to": ", ".join(
-                        sorted([obj.name_plus for obj in mail.recipients.all()])
+                    "from": format_html("{}", mail.sender.name_plus),
+                    "to": format_html_join(
+                        ", ",
+                        "{}",
+                        (
+                            (name,)
+                            for name in sorted(
+                                obj.name_plus for obj in mail.recipients.all()
+                            )
+                        ),
                     ),
-                    "subject": mail.subject,
+                    "subject": format_html("{}", mail.subject),
                     "sent": mail.timestamp.isoformat(),
                     "action": actions_html,
                     "is_read": mail.is_read,
@@ -245,7 +252,9 @@ def character_mail(
         "mail_id": mail.mail_id,
         "labels": list(mail.labels.values_list("label_id", flat=True)),
         "sender": link_html(mail.sender.external_url(), mail.sender.name_plus),
-        "recipients": format_html(", ".join([obj["link"] for obj in recipients])),
+        "recipients": format_html_join(
+            ", ", "{}", ((obj["link"],) for obj in recipients)
+        ),
         "subject": mail.subject,
         "timestamp": mail.timestamp,
         "body": mail.body_html if mail.body else None,
@@ -445,13 +454,16 @@ def _create_skill_set_data_row(
 
     def _skill_set_name_html(skill_set: SkillSet):
         url = skill_set.icon_url(ICON_SIZE_64)
-        ship_icon = f'<img width="24" height="24" src="{url}"/>'
-        return ship_icon + "&nbsp;&nbsp;" + skill_set.name
+        return format_html(
+            '<img width="24" height="24" src="{}"/>&nbsp;&nbsp;{}', url, skill_set.name
+        )
 
     def _group_name(group: SkillSetGroup):
         if not group:
             return UNGROUPED_SKILL_SET
-        return group.name_plus if group.is_active else group.name + " [Not active]"
+        if group.is_active:
+            return format_html("{}", group.name_plus)
+        return format_html("{} [Not active]", group.name)
 
     def _compile_failed_skills(
         skill_set_skills: list[SkillSetSkill], level_name: str
@@ -763,7 +775,7 @@ def character_titles_data(
 ) -> JsonResponse:
     """Render data view for character titles."""
     data = [
-        {"id": title.title_id, "name": title.name}
+        {"id": title.title_id, "name": format_html("{}", strip_tags(title.name))}
         for title in character.titles.order_by("title_id")
     ]
     return JsonResponse({"data": data})
@@ -781,8 +793,20 @@ def character_wallet_journal_data(
         for row in character.wallet_journal.select_related(
             "first_party", "second_party"
         ).all():
-            first_party = row.first_party.name if row.first_party else "-"
-            second_party = row.second_party.name if row.second_party else "-"
+            first_party = (
+                format_html("{}", row.first_party.name) if row.first_party else "-"
+            )
+            second_party = (
+                format_html("{}", row.second_party.name) if row.second_party else "-"
+            )
+            if row.reason:
+                description_html = format_html(
+                    '<p title="{}" class="dotted-underline">{}</p>',
+                    row.reason,
+                    row.description,
+                )
+            else:
+                description_html = format_html("{}", row.description)
             wallet_data.append(
                 {
                     "date": row.date.isoformat(),
@@ -791,8 +815,7 @@ def character_wallet_journal_data(
                     "second_party": second_party,
                     "amount": float(row.amount),
                     "balance": float(row.balance),
-                    "description": row.description,
-                    "reason": row.reason,
+                    "description": description_html,
                 }
             )
     except ObjectDoesNotExist:
@@ -823,8 +846,8 @@ def character_wallet_transactions_data(
                     "total": float(
                         row.unit_price * row.quantity * (-1 if row.is_buy else 1)
                     ),
-                    "client": row.client.name,
-                    "location": row.location.name,
+                    "client": format_html("{}", row.client.name),
+                    "location": format_html("{}", row.location.name_plus),
                     "is_buy": row.is_buy,
                     "buy_or_sell": buy_or_sell,
                 }

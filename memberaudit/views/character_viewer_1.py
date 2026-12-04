@@ -309,9 +309,10 @@ def character_assets_data(
             else:
                 actions_html = ""
 
-            location_name = (
-                f"{asset.location.name_plus} "
-                f"({location_counts.get(asset.location_id, 0)})"
+            location_name = format_html(
+                "{} ({})",
+                asset.location.name_plus,
+                location_counts.get(asset.location_id, 0),
             )
             if location_name not in location_totals:
                 location_totals[location_name] = 0.0
@@ -548,12 +549,16 @@ def character_contracts_data(
                 "contract_id": contract.contract_id,
                 "summary": contract.summary(),
                 "type": contract.get_contract_type_display().title(),
-                "from": contract.issuer.name,
-                "to": contract.assignee.name if contract.assignee else "(None)",
+                "from": format_html("{}", contract.issuer.name),
+                "to": (
+                    format_html("{}", contract.assignee.name)
+                    if contract.assignee
+                    else "(None)"
+                ),
                 "status": contract.get_status_display(),
                 "date_issued": contract.date_issued.isoformat(),
                 "time_left": time_left,
-                "info": contract.title,
+                "info": format_html("{}", contract.title),
                 "actions": actions_html,
             }
         )

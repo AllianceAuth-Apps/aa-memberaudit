@@ -34,6 +34,7 @@ from memberaudit.tests.testdata.factories_2 import (
     GroupFactory,
     NavigationSkillTypeFactory,
     SkillSetFactory,
+    SkillSetGroupFactory,
     StateFactory,
     UserMainBasicAccessFactory,
 )
@@ -484,6 +485,20 @@ class TestSkillSetGroupAdmin(NoSocketsTestCase):
         obj_2: SkillSetGroup = SkillSetGroup.objects.get(name="Dummy")
         self.assertEqual(obj_2.last_modified_by, self.user)
         self.assertEqual(obj_2.last_modified_at, my_now)
+
+    def test_should_escape_html_in_skill_set_names(self):
+        # given
+        group = SkillSetGroupFactory()
+        group.skill_sets.add(SkillSetFactory(name="<script>alert(1)</script>"))
+        group.skill_sets.add(SkillSetFactory(name="Zulu {0}"))
+        request = MockRequest(self.user)
+        obj = self.modeladmin.get_queryset(request).get(pk=group.pk)
+
+        # when
+        result = self.modeladmin._skill_sets(obj)
+
+        # then
+        self.assertEqual(result, "&lt;script&gt;alert(1)&lt;/script&gt;<br>Zulu {0}")
 
 
 class TestCharacterAdminUi(NoSocketsTestCase):

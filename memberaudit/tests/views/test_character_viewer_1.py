@@ -350,6 +350,28 @@ class TestCharacterAssets(NoSocketsTestCase):
         self.assertEqual(row["region"], "The Forge")
         self.assertTrue(row["actions"])
 
+    def test_should_escape_html_in_location_name(self):
+        # given
+        location = LocationStructureFactory(name="<script>alert(1)</script>")
+        CharacterAssetFactory(
+            character=self.character, location=location, eve_type=self.merlin_type
+        )
+        request = self.factory.get(
+            reverse("memberaudit:character_assets_data", args=[self.character.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_assets_data(request, self.character.pk)
+
+        # then
+        self.assertEqual(response.status_code, 200)
+        data = json_response_to_python_2(response)
+        self.assertEqual(
+            data[0]["location"],
+            "&lt;script&gt;alert(1)&lt;/script&gt; (1) (0.0 ISK)",
+        )
+
     def test_character_assets_data_2(self):
         # given
         CharacterAssetFactory(
@@ -835,6 +857,46 @@ class TestCharacterContracts(NoSocketsTestCase):
         request.user = self.user
         response = character_contract_details(request, self.character.pk, contract.pk)
         self.assertEqual(response.status_code, 200)
+
+    def test_should_escape_html_in_contract_title(self):
+        # given
+        CharacterContractItemExchangeFactory(
+            character=self.character, title="<script>alert(1)</script>", items=False
+        )
+        request = self.factory.get(
+            reverse("memberaudit:character_contracts_data", args=[self.character.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_contracts_data(request, self.character.pk)
+
+        # then
+        self.assertEqual(response.status_code, 200)
+        data = json_response_to_python_2(response)
+        self.assertEqual(data[0]["info"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+    def test_should_escape_html_in_issuer_and_assignee_names(self):
+        # given
+        CharacterContractItemExchangeFactory(
+            character=self.character,
+            issuer=EveEntityCharacterFactory(name="<script>alert(1)</script>"),
+            assignee=EveEntityCharacterFactory(name="<script>alert(1)</script>"),
+            items=False,
+        )
+        request = self.factory.get(
+            reverse("memberaudit:character_contracts_data", args=[self.character.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_contracts_data(request, self.character.pk)
+
+        # then
+        self.assertEqual(response.status_code, 200)
+        data = json_response_to_python_2(response)
+        self.assertEqual(data[0]["from"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+        self.assertEqual(data[0]["to"], "&lt;script&gt;alert(1)&lt;/script&gt;")
 
     @patch(MODULE_PATH + ".now")
     def test_character_contracts_data_2(self, mock_now):
