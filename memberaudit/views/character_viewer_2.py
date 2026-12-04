@@ -445,7 +445,7 @@ def _create_skill_set_data_row(
 
     def _skill_set_name_html(skill_set: SkillSet):
         url = skill_set.icon_url(ICON_SIZE_64)
-        ship_icon = f'<img width="24" heigh="24" src="{url}"/>'
+        ship_icon = f'<img width="24" height="24" src="{url}"/>'
         return ship_icon + "&nbsp;&nbsp;" + skill_set.name
 
     def _group_name(group: SkillSetGroup):

@@ -61,24 +61,24 @@
 
                 <p class="text-center">
                     <a href="{{ auth_character|zkillboard_character_url }}" target="_blank">
-                        <img src="{% static 'memberaudit/images/zkillboard.png' %}"
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/zkillboard.png' %}"
                             title="{{ auth_character.character_name }} on zKillboard">
                     </a>
 
                     <a href="{{ auth_character|evewho_character_url }}" target="_blank">
-                        <img src="{{ 1|character_portrait_url:32 }}"
-                            title="{{ auth_character.character_name }} on EveWho" width="16px" height="16px">
+                        <img class="external-link-icon" src="{{ 1|character_portrait_url:32 }}"
+                            title="{{ auth_character.character_name }} on EveWho">
                     </a>
 
                     <a href="https://forums.eveonline.com/u/{{ auth_character.character_name.split|join:'_' }}/summary"
                         target="_blank">
-                        <img src="{% static 'memberaudit/images/evelogo.png' %}"
-                            title="{{ auth_character.character_name }} on Eve Forums" width="16px" height="16px">
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/evelogo.png' %}"
+                            title="{{ auth_character.character_name }} on Eve Forums">
                     </a>
 
                     <a href="https://eve-search.com/search/author/{{ auth_character.character_name }}" target="_blank">
-                        <img src="{% static 'memberaudit/images/evesearch.png' %}"
-                            title="{{ auth_character.character_name }} on Eve Search" width="16px" height="16px">
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/evesearch.png' %}"
+                            title="{{ auth_character.character_name }} on Eve Search">
                     </a>
                 </p>
             </div>

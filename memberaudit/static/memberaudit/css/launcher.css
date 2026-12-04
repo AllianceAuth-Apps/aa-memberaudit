@@ -66,24 +66,8 @@
         max-width: 100%;
     }
 
-    .cards_container .text-center {
-        text-align: center;
-    }
-
-    .cards_container .select-character {
-        width: 100%;
-        padding: 0.35rem;
-        cursor: pointer;
-    }
-
     .cards_container form {
         margin-bottom: 0.3rem;
-    }
-
-    .cards_container .btn-new-character-sso {
-        padding: 0;
-        border: none;
-        cursor: pointer;
     }
 
     /* corp and alliance logo

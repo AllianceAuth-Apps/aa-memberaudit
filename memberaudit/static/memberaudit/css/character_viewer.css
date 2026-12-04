@@ -175,7 +175,7 @@
 
     .mail-title {
         margin-top: 0px;
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .mail-body {
@@ -245,64 +245,38 @@
     }
 
     /* sidebar */
-    .sidebar_characters {
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .sidebar_character {
-        margin: 0.2rem 0;
-        white-space: nowrap;
-    }
-
-    .sidebar_character_disabled {
-        margin: 0.2rem 0;
-        display: block;
-        padding: 0.2rem 0.4rem;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .sidebar_character>a {
-        display: block;
-        padding: 0.2rem 0.4rem;
-        text-decoration: none;
-    }
-
     .sidebar-character-list-item {
         display: flex;
         align-items: center;
         justify-content: flex-start;
+        max-width: 20rem;
     }
 
     .sidebar-character-list-item-name {
+        min-width: 0;
         text-overflow: ellipsis;
         white-space: nowrap;
         overflow: hidden;
     }
 
-    .template-light-mode .sidebar_character>a {
-        color: rgb(44, 62, 80);
+    /* Grey out unavailable characters in the character dropdown */
+    .dropdown-item.disabled .sidebar-character-list-item {
+        opacity: 0.6;
     }
 
-    .template-dark-mode .sidebar_character>a {
-        color: rgb(255, 255, 255);
-    }
-
-    .template-light-mode .sidebar_character:hover>a,
-    .template-light-mode .sidebar_character.active>a {
-        background-color: rgb(236, 240, 241);
-    }
-
-    .template-dark-mode .sidebar_character:hover>a,
-    .template-dark-mode .sidebar_character.active>a {
-        background-color: rgb(34, 34, 34);
+    .dropdown-item.disabled .sidebar-character-list-item img {
+        filter: grayscale(100%);
     }
 
     #history_divider {
-        margin-top: 5px;
-        margin-bottom: 5px;
+        margin-top: 0.3125rem;
+        margin-bottom: 0.3125rem;
+    }
+
+    /* External link icons in the character overview: scale with the text */
+    .external-link-icon {
+        width: 1em;
+        height: 1em;
     }
 
     .dotted-underline {
