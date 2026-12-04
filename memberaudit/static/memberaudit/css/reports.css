@@ -24,4 +24,23 @@
     #tab_corporation_compliance tbody td:nth-child(4) {
         text-align: right;
     }
+
+    /* Compliance status: colored stripe on the left edge of each row */
+    tr.compliance-full > td:first-child {
+        border-left: 4px solid var(--bs-success);
+    }
+
+    tr.compliance-partly > td:first-child {
+        border-left: 4px solid var(--bs-warning);
+    }
+
+    tr.compliance-none > td:first-child {
+        border-left: 4px solid var(--bs-danger);
+    }
+
+    /* Keep the first header cell aligned with the striped body cells */
+    #tab_user_compliance thead th:first-child,
+    #tab_corporation_compliance thead th:first-child {
+        border-left: 4px solid transparent;
+    }
 }

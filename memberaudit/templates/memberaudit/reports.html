@@ -97,13 +97,13 @@
                 createdRow: function( row, data, dataIndex )
                 {
                     if (data['is_compliant']){
-                        $(row).addClass('table-success');
+                        $(row).addClass('compliance-full');
                     }
                     else if (data['is_registered']){
-                        $(row).addClass('table-warning');
+                        $(row).addClass('compliance-partly');
                     }
                     else {
-                        $(row).addClass('table-danger');
+                        $(row).addClass('compliance-none');
                     }
                 }
             });
@@ -159,13 +159,13 @@
                 createdRow: function( row, data, dataIndex )
                 {
                     if (data['is_compliant']){
-                        $(row).addClass('table-success');
+                        $(row).addClass('compliance-full');
                     }
                     else if (data['is_partly_compliant']){
-                        $(row).addClass('table-warning');
+                        $(row).addClass('compliance-partly');
                     }
                     else {
-                        $(row).addClass('table-danger');
+                        $(row).addClass('compliance-none');
                     }
                 }
             });
