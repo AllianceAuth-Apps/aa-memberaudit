@@ -1,3 +1,4 @@
+from django.template import Context, Template
 from django.test import RequestFactory
 from django.urls import reverse
 
@@ -182,3 +183,26 @@ class TestTabStatusIndicator(NoSocketsTestCase):
         )
         # then
         self.assertEqual(result["tab_update_status"], Character.TotalUpdateStatus.OK)
+
+
+class TestNaturalNumber(NoSocketsTestCase):
+    @staticmethod
+    def _render(value) -> str:
+        template = Template("{% load memberaudit %}{% natural_number value %}")
+        return template.render(Context({"value": value}))
+
+    def test_should_render_humanized_number_with_exact_number_as_tooltip(self):
+        # when
+        result = self._render(1_234_567)
+
+        # then
+        self.assertIn('title="1,234,567"', result)
+        self.assertIn("1.2 million", result)
+
+    def test_should_render_unknown_value_without_tooltip_when_none(self):
+        # when
+        result = self._render(None)
+
+        # then
+        self.assertIn("?", result)
+        self.assertNotIn("title=", result)
