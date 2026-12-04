@@ -4,7 +4,6 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from esi.exceptions import (
     ESIBucketLimitException,
@@ -60,7 +59,7 @@ def admin_create_skillset_from_fitting(request):
                     msg = _("Skill Set %s has been created") % obj.name
                 else:
                     msg = _("Skill Set %s has been updated") % obj.name
-                messages.info(request, format_html("%s.", msg))
+                messages.info(request, f"{msg}.")
                 return redirect("admin:memberaudit_skillset_changelist")
 
     else:
@@ -96,7 +95,7 @@ def admin_create_skillset_from_skill_plan(request):
                 msg = _("Skill Set %s has been created") % obj.name
             else:
                 msg = _("Skill Set %s has been updated") % obj.name
-            messages.info(request, format_html("%s.", msg))
+            messages.info(request, f"{msg}.")
             return redirect("admin:memberaudit_skillset_changelist")
     else:
         form = ImportSkillPlanForm()

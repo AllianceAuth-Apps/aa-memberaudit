@@ -135,6 +135,19 @@ class TestCreateSkillSetFromFitting(NoSocketsTestCase):
         self.assertFalse(mock_tasks.update_characters_skill_checks.delay.called)
         self.assertEqual(SkillSet.objects.count(), 0)
 
+    def test_should_show_message_with_skill_set_name(self, mock_tasks, mock_messages):
+        # given
+        request = self.factory.post(
+            reverse("memberaudit:admin_create_skillset_from_fitting"),
+            data={"fitting_text": self.fitting_text, "skill_set_name": "My Tristan"},
+        )
+        request.user = self.superuser
+        # when
+        admin.admin_create_skillset_from_fitting(request)
+        # then
+        _, message = mock_messages.info.call_args.args
+        self.assertEqual(message, "Skill Set My Tristan has been created.")
+
     def test_should_create_new_skillset_with_custom_name(
         self, mock_tasks, mock_messages
     ):
@@ -202,6 +215,22 @@ class TestCreateSkillSetFromSkillPlan(NoSocketsTestCase):
         obj: SkillSet = SkillSet.objects.first()
         self.assertEqual(obj.last_modified_at, my_now)
         self.assertEqual(obj.last_modified_by, self.superuser)
+
+    def test_should_show_message_with_skill_set_name(self, mock_tasks, mock_messages):
+        # given
+        request = self.factory.post(
+            reverse("memberaudit:admin_create_skillset_from_skill_plan"),
+            data={
+                "skill_set_name": "My Skill Set",
+                "skill_plan_text": self.skill_plan_text,
+            },
+        )
+        request.user = self.superuser
+        # when
+        admin.admin_create_skillset_from_skill_plan(request)
+        # then
+        _, message = mock_messages.info.call_args.args
+        self.assertEqual(message, "Skill Set My Skill Set has been created.")
 
     def test_should_overwrite_existing_skillset_when_requested(
         self, mock_tasks, mock_messages
