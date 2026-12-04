@@ -268,6 +268,11 @@
         filter: grayscale(100%);
     }
 
+    /* Bootstrap disables pointer events on disabled items: re-enable them for the icons so their tooltips show */
+    .dropdown-item.disabled .sidebar-character-list-item-icon {
+        pointer-events: auto;
+    }
+
     #history_divider {
         margin-top: 0.3125rem;
         margin-bottom: 0.3125rem;

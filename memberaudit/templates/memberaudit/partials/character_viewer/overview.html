@@ -21,7 +21,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         {% for character in all_characters %}
-                            {% if character.memberaudit_character_pk and character.has_access %}
+                            {% if character.memberaudit_character_pk %}
                                 <li>
                                     <a class="dropdown-item" href="{% url 'memberaudit:character_viewer' character.memberaudit_character_pk %}">
                                         <span class="sidebar-character-list-item text-nowrap">
@@ -32,7 +32,7 @@
                             {% else %}
                                 <li>
                                     <a class="dropdown-item disabled" aria-disabled="true">
-                                       <span class="sidebar-character-list-item text-nowrap">
+                                        <span class="sidebar-character-list-item text-nowrap">
                                             {% include "memberaudit/partials/character_viewer/sidebar_character.html" %}&nbsp;
                                             <i class="sidebar-character-list-item-icon fas fa-exclamation-triangle text-muted" title="{% translate 'Unregistered character' %}"></i>
                                         </span>

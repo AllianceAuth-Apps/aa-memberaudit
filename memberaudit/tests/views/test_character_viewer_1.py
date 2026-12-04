@@ -16,8 +16,13 @@ from eveuniverse.tests.testdata.factories_2 import (
     ShipTypeFactory,
 )
 
-from app_utils.testdata_factories import UserMainFactory
-from app_utils.testing import NoSocketsTestCase, generate_invalid_pk, response_text
+from app_utils.testdata_factories import EveCharacterFactory, UserMainFactory
+from app_utils.testing import (
+    NoSocketsTestCase,
+    add_character_to_user,
+    generate_invalid_pk,
+    response_text,
+)
 
 from memberaudit.models import CharacterAsset, CharacterContract
 from memberaudit.tests.testdata.factories_2 import (
@@ -97,6 +102,53 @@ class TestCharacterViewer(NoSocketsTestCase):
         response = character_viewer(request, character.pk)
         # then
         self.assertEqual(response.status_code, 200)
+
+    def test_should_not_list_inaccessible_registered_character_in_dropdown(self):
+        # given
+        owner = UserMainFactory(
+            permissions__=[
+                "memberaudit.basic_access",
+                "memberaudit.share_characters",
+            ]
+        )
+        shared_character = CharacterFactory(user=owner, is_shared=True)
+        hidden_character = CharacterFactory(user=owner, is_main=False, is_shared=False)
+        viewer = UserMainFactory(
+            permissions__=[
+                "memberaudit.basic_access",
+                "memberaudit.view_shared_characters",
+            ]
+        )
+        request = self.factory.get(
+            reverse("memberaudit:character_viewer", args=[shared_character.pk])
+        )
+        request.user = viewer
+        # when
+        response = character_viewer(request, shared_character.pk)
+        # then
+        self.assertEqual(response.status_code, 200)
+        text = response_text(response)
+        self.assertIn(shared_character.eve_character.character_name, text)
+        self.assertNotIn(hidden_character.eve_character.character_name, text)
+        self.assertNotIn("Unregistered character", text)
+
+    def test_should_label_unregistered_character_in_dropdown(self):
+        # given
+        owner = UserMainBasicAccessFactory()
+        character = CharacterFactory(user=owner)
+        unregistered_character = EveCharacterFactory()
+        add_character_to_user(owner, unregistered_character, is_main=False)
+        request = self.factory.get(
+            reverse("memberaudit:character_viewer", args=[character.pk])
+        )
+        request.user = owner
+        # when
+        response = character_viewer(request, character.pk)
+        # then
+        self.assertEqual(response.status_code, 200)
+        text = response_text(response)
+        self.assertIn(unregistered_character.character_name, text)
+        self.assertIn("Unregistered character", text)
 
     def test_should_show_training_active_when_queue_has_gap_at_now(self):
         # given
