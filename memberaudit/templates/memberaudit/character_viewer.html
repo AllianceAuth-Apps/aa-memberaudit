@@ -911,15 +911,6 @@
                 autoSize: false,
                 bootstrap: true,
                 bootstrap_version: 5
-            },
-            createdRow: function (row, data, dataIndex) {
-                if (data['reason']) {
-                    $('td', row).eq(6).html(
-                        '<p title="'+ data['reason']+ '" class="dotted-underline">'
-                        + data['description']
-                        + '</p>'
-                    );
-                }
             }
         });
 

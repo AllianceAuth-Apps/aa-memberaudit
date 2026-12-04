@@ -160,6 +160,25 @@ class TestCharacterJumpClones(NoSocketsTestCase):
         self.assertEqual(row["location"], "Unknown location #123457890")
         self.assertEqual(row["implants"], "(none)")
 
+    def test_should_escape_html_in_location_name(self):
+        # given
+        location = LocationStructureFactory(name="<script>alert(1)</script>")
+        clone = CharacterJumpCloneFactory(character=self.character, location=location)
+        request = self.factory.get(
+            reverse("memberaudit:character_jump_clones_data", args=[self.character.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_jump_clones_data(request, self.character.pk)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        data = json_response_to_dict_2(response)
+        self.assertEqual(
+            data[clone.pk]["location"], "&lt;script&gt;alert(1)&lt;/script&gt;"
+        )
+
 
 class TestCharacterMiningLedgerData(NoSocketsTestCase):
     @classmethod
@@ -385,6 +404,63 @@ class TestMailData(NoSocketsTestCase):
         response = character_mail(request, self.character.pk, mail.pk)
         # then
         self.assertEqual(response.status_code, HTTPStatus.OK)
+
+    def _fetch_mail_headers(self):
+        request = self.factory.get(
+            reverse(
+                "memberaudit:character_mail_headers_by_label_data",
+                args=[self.character.pk, 0],
+            )
+        )
+        request.user = self.user
+        response = character_mail_headers_by_label_data(request, self.character.pk, 0)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        return {row["mail_id"]: row for row in json_response_to_python_2(response)}
+
+    def test_should_escape_html_in_mail_subject(self):
+        # given
+        mail = CharacterMailFactory(
+            character=self.character, subject="<script>alert(1)</script>"
+        )
+
+        # when
+        data = self._fetch_mail_headers()
+
+        # then
+        self.assertEqual(
+            data[mail.mail_id]["subject"], "&lt;script&gt;alert(1)&lt;/script&gt;"
+        )
+
+    def test_should_escape_html_in_mailing_list_names(self):
+        # given
+        mailing_list = MailEntityMailingListFactory(name="<script>alert(1)</script>")
+        mail = CharacterMailFactory(
+            character=self.character, sender=mailing_list, recipients=[mailing_list]
+        )
+
+        # when
+        data = self._fetch_mail_headers()
+
+        # then
+        row = data[mail.mail_id]
+        self.assertEqual(row["from"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+        self.assertEqual(row["to"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+    def test_should_show_mail_when_recipient_name_has_braces(self):
+        # given
+        mailing_list = MailEntityMailingListFactory(name="Alpha {0}")
+        mail = CharacterMailFactory(character=self.character, recipients=[mailing_list])
+        request = self.factory.get(
+            reverse("memberaudit:character_mail", args=[self.character.pk, mail.pk])
+        )
+        request.user = self.user
+
+        # when
+        response = character_mail(request, self.character.pk, mail.pk)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn("Alpha {0}", response.content.decode("utf-8"))
 
     def test_character_mail_data_error(self):
         invalid_mail_pk = generate_invalid_pk(CharacterMail)
@@ -951,6 +1027,44 @@ class TestCharacterTitlesData(NoSocketsTestCase):
         names = [obj["name"] for obj in data]
         self.assertListEqual(names, ["Alpha", "Bravo"])
 
+    def _fetch_titles(self):
+        request = self.factory.get(
+            reverse("memberaudit:character_titles_data", args=[self.character.pk])
+        )
+        request.user = self.user
+        response = character_titles_data(request, self.character.pk)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        return [obj["name"] for obj in json_response_to_python_2(response)]
+
+    def test_should_remove_unsafe_html_from_title_name(self):
+        # given
+        CharacterTitleFactory(
+            character=self.character, name="<script>alert(1)</script>", title_id=1
+        )
+        CharacterTitleFactory(
+            character=self.character, name="<img src=x onerror=alert(1)>", title_id=2
+        )
+        # when
+        names = self._fetch_titles()
+        # then
+        self.assertListEqual(names, ["alert(1)", ""])
+
+    def test_should_remove_eve_formatting_from_title_name(self):
+        # given
+        CharacterTitleFactory(
+            character=self.character, name="<b>Director</b>", title_id=1
+        )
+        CharacterTitleFactory(
+            character=self.character,
+            name="<color=0xff00ff00>Member</color>",
+            title_id=2,
+        )
+        CharacterTitleFactory(character=self.character, name="A & B", title_id=3)
+        # when
+        names = self._fetch_titles()
+        # then
+        self.assertListEqual(names, ["Director", "Member", "A &amp; B"])
+
     def test_should_return_nothing_when_no_data(self):
         # given
         request = self.factory.get(
@@ -1003,6 +1117,78 @@ class TestWalletJournal(NoSocketsTestCase):
         row = data[0]
         self.assertEqual(row["amount"], 1000000.00)
         self.assertEqual(row["balance"], 10000000.00)
+
+    def _fetch_wallet_journal(self):
+        request = self.factory.get(
+            reverse(
+                "memberaudit:character_wallet_journal_data", args=[self.character.pk]
+            )
+        )
+        request.user = self.user
+        response = character_wallet_journal_data(request, self.character.pk)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        return json_response_to_python_2(response)
+
+    def test_should_escape_html_in_description_and_reason(self):
+        # given
+        CharacterWalletJournalEntryFactory(
+            character=self.character,
+            description="<b>desc</b>",
+            reason='" onmouseover="alert(1)',
+        )
+
+        # when
+        data = self._fetch_wallet_journal()
+
+        # then
+        self.assertEqual(
+            data[0]["description"],
+            '<p title="&quot; onmouseover=&quot;alert(1)" class="dotted-underline">'
+            "&lt;b&gt;desc&lt;/b&gt;</p>",
+        )
+
+    def test_should_escape_html_in_description_without_reason(self):
+        # given
+        CharacterWalletJournalEntryFactory(
+            character=self.character, description="<b>desc</b>", reason=""
+        )
+
+        # when
+        data = self._fetch_wallet_journal()
+
+        # then
+        self.assertEqual(data[0]["description"], "&lt;b&gt;desc&lt;/b&gt;")
+
+    def test_should_escape_html_in_party_names(self):
+        # given
+        CharacterWalletJournalEntryFactory(
+            character=self.character,
+            first_party=EveEntityCharacterFactory(name="<script>alert(1)</script>"),
+            second_party=EveEntityCorporationFactory(name="<script>alert(1)</script>"),
+        )
+
+        # when
+        data = self._fetch_wallet_journal()
+
+        # then
+        self.assertEqual(
+            data[0]["first_party"], "&lt;script&gt;alert(1)&lt;/script&gt;"
+        )
+        self.assertEqual(
+            data[0]["second_party"], "&lt;script&gt;alert(1)&lt;/script&gt;"
+        )
+
+    def test_should_not_return_raw_reason(self):
+        # given
+        CharacterWalletJournalEntryFactory(
+            character=self.character, reason="<script>alert(1)</script>"
+        )
+
+        # when
+        data = self._fetch_wallet_journal()
+
+        # then
+        self.assertNotIn("reason", data[0])
 
 
 class TestWalletTransactions(NoSocketsTestCase):
@@ -1071,3 +1257,55 @@ class TestWalletTransactions(NoSocketsTestCase):
         self.assertEqual(
             row["location"], "Jita IV - Moon 4 - Caldari Navy Assembly Plant"
         )
+
+    def test_should_escape_html_in_location_name(self):
+        # given
+        location = LocationStructureFactory(name="<script>alert(1)</script>")
+        CharacterWalletTransactionFactory(
+            character=self.character,
+            client=self.entity_1002,
+            location=location,
+            eve_type=self.merlin_type,
+        )
+        request = self.factory.get(
+            reverse(
+                "memberaudit:character_wallet_transactions_data",
+                args=[self.character.pk],
+            )
+        )
+        request.user = self.user
+
+        # when
+        response = character_wallet_transactions_data(request, self.character.pk)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        data = json_response_to_python_2(response)
+        self.assertEqual(data[0]["location"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+    def _fetch_wallet_transactions(self):
+        request = self.factory.get(
+            reverse(
+                "memberaudit:character_wallet_transactions_data",
+                args=[self.character.pk],
+            )
+        )
+        request.user = self.user
+        response = character_wallet_transactions_data(request, self.character.pk)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        return json_response_to_python_2(response)
+
+    def test_should_escape_html_in_client_name(self):
+        # given
+        CharacterWalletTransactionFactory(
+            character=self.character,
+            client=EveEntityCharacterFactory(name="<script>alert(1)</script>"),
+            location=self.jita_44,
+            eve_type=self.merlin_type,
+        )
+
+        # when
+        data = self._fetch_wallet_transactions()
+
+        # then
+        self.assertEqual(data[0]["client"], "&lt;script&gt;alert(1)&lt;/script&gt;")
