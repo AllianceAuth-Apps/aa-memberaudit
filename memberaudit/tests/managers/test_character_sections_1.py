@@ -72,6 +72,58 @@ class TestCharacterAssetManager_AnnotatePricing(NoSocketsTestCase):
         self.assertIsNone(asset.total)
 
 
+class TestCharacterAssetQuerySet_TotalValue(NoSocketsTestCase):
+    def test_should_sum_value_of_all_assets(self):
+        # given
+        character = CharacterFactory()
+        ca_1 = CharacterAssetFactory(character=character, quantity=5)
+        EveMarketPriceFactory(eve_type=ca_1.eve_type, average_price=1000)
+        ca_2 = CharacterAssetFactory(character=character, quantity=2)
+        EveMarketPriceFactory(eve_type=ca_2.eve_type, average_price=300)
+
+        # when
+        result = CharacterAsset.objects.total_value()
+
+        # then
+        self.assertEqual(result, 5600)
+
+    def test_should_ignore_blueprint_copies(self):
+        # given
+        character = CharacterFactory()
+        ca_1 = CharacterAssetFactory(character=character, quantity=5)
+        EveMarketPriceFactory(eve_type=ca_1.eve_type, average_price=1000)
+        ca_2 = CharacterAssetFactory(
+            character=character, is_blueprint_copy=True, quantity=1
+        )
+        EveMarketPriceFactory(eve_type=ca_2.eve_type, average_price=500000)
+
+        # when
+        result = CharacterAsset.objects.total_value()
+
+        # then
+        self.assertEqual(result, 5000)
+
+    def test_should_ignore_assets_without_market_price(self):
+        # given
+        character = CharacterFactory()
+        ca_1 = CharacterAssetFactory(character=character, quantity=5)
+        EveMarketPriceFactory(eve_type=ca_1.eve_type, average_price=1000)
+        CharacterAssetFactory(character=character, quantity=2)
+
+        # when
+        result = CharacterAsset.objects.total_value()
+
+        # then
+        self.assertEqual(result, 5000)
+
+    def test_should_return_none_when_no_assets(self):
+        # when
+        result = CharacterAsset.objects.total_value()
+
+        # then
+        self.assertIsNone(result)
+
+
 class TestCharacterAssetManager_BulkCreateWithFallback(NoSocketsTestCase):
     def test_should_create_assets_in_bulk(self):
         # given

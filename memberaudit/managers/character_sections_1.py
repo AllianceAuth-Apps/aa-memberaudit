@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from django.db import DatabaseError, models, transaction
-from django.db.models import Case, ExpressionWrapper, F, Value, When
+from django.db.models import Case, ExpressionWrapper, F, Sum, Value, When
 from esi.models import Token
 from eveuniverse.models import EveEntity, EveType
 
@@ -65,6 +65,11 @@ class CharacterAssetQuerySet(models.QuerySet):
                 )
             )
         )
+
+    def total_value(self) -> int | None:
+        """Return estimated market value of these assets, rounded to whole ISK."""
+        total = self.annotate_pricing().aggregate(Sum("total"))["total__sum"]
+        return round(total) if total is not None else None
 
 
 class CharacterAssetManagerBase(models.Manager):

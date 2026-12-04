@@ -26,3 +26,24 @@ window.addEventListener("DOMContentLoaded", () => {
             elemPlayerCount.textContent = "ERROR";
         });
 });
+
+/* Fetch total asset value from endpoint and update DOM element. */
+window.addEventListener("DOMContentLoaded", () => {
+    const elemAssetValue = document.getElementById("dashboard-asset-value");
+
+    fetch(elemAssetValue.dataset.url)
+        .then((response) => {
+            // a redirect means the session has expired (login page)
+            if (response.ok && !response.redirected) {
+                return response.text();
+            }
+            throw new Error("Something went wrong");
+        })
+        .then((html) => {
+            elemAssetValue.innerHTML = html;
+        })
+        .catch((error) => {
+            console.log(error);
+            elemAssetValue.textContent = "ERROR";
+        });
+});

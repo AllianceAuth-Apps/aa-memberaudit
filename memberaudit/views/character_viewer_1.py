@@ -2,8 +2,7 @@
 
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import ObjectDoesNotExist
-from django.db import models
-from django.db.models import Count, F, Max, Q, Sum
+from django.db.models import Count, F, Max, Q
 from django.http import HttpResponse, HttpResponseNotFound, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -143,18 +142,7 @@ def character_viewer(request, character_pk: int, character: Character) -> HttpRe
 
 
 def _asset_total_for_character(character):
-    character_assets_total = (
-        character.assets.exclude(is_blueprint_copy=True)
-        .aggregate(
-            total=Sum(
-                F("quantity") * F("eve_type__market_price__average_price"),
-                output_field=models.FloatField(),
-            )
-        )
-        .get("total")
-    )
-
-    return character_assets_total
+    return character.assets.total_value()
 
 
 def _mail_for_character(character):

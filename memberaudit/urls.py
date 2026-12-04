@@ -35,6 +35,11 @@ urlpatterns = [
         name="unshare_character",
     ),
     path("player_count_data", launcher.player_count_data, name="player_count_data"),
+    path(
+        "dashboard_asset_value",
+        launcher.dashboard_asset_value,
+        name="dashboard_asset_value",
+    ),
     # character viewer
     path(
         "character_viewer/<int:character_pk>/",

@@ -6,6 +6,11 @@
         box-sizing: border-box;
     }
 
+    #memberaudit-dashboard .dashboard-tile {
+        width: 19.5rem;
+        max-width: 100%;
+    }
+
     #memberaudit-dashboard .dashboard-tile-text {
         min-width: 0;
     }
