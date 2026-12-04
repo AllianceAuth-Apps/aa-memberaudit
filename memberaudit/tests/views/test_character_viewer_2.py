@@ -527,6 +527,70 @@ class TestSkillSetsData(NoSocketsTestCase):
         )
         self.assertIn(url, row["action"])
 
+    def _fetch_skill_sets_data(self, character, user):
+        character.update_skill_sets()
+        request = self.factory.get(
+            reverse("memberaudit:character_skill_sets_data", args=[character.pk])
+        )
+        request.user = user
+        response = character_skill_sets_data(request, character.pk)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        return json_response_to_python_2(response)
+
+    def test_should_escape_html_in_skill_set_name(self):
+        # given
+        user = UserMainFactory(
+            permissions=["memberaudit.basic_access", "memberaudit.view_skill_sets"]
+        )
+        character = CharacterFactory(user=user)
+        SkillSetFactory(name="<script>alert(1)</script>")
+
+        # when
+        data = self._fetch_skill_sets_data(character, user)
+
+        # then
+        self.assertEqual(len(data), 1)
+        skill_set_html = data[0]["skill_set"]
+        self.assertNotIn("<script>", skill_set_html)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", skill_set_html)
+        self.assertIn('<img width="24" height="24" src="', skill_set_html)
+
+    def test_should_escape_html_in_active_group_name(self):
+        # given
+        user = UserMainFactory(
+            permissions=["memberaudit.basic_access", "memberaudit.view_skill_sets"]
+        )
+        character = CharacterFactory(user=user)
+        group = SkillSetGroupFactory(name="<script>alert(1)</script>", is_doctrine=True)
+        SkillSetFactory(groups=[group])
+
+        # when
+        data = self._fetch_skill_sets_data(character, user)
+
+        # then
+        self.assertEqual(len(data), 1)
+        self.assertEqual(
+            data[0]["group"], "Doctrine: &lt;script&gt;alert(1)&lt;/script&gt;"
+        )
+
+    def test_should_escape_html_in_inactive_group_name(self):
+        # given
+        user = UserMainFactory(
+            permissions=["memberaudit.basic_access", "memberaudit.view_skill_sets"]
+        )
+        character = CharacterFactory(user=user)
+        group = SkillSetGroupFactory(name="<script>alert(1)</script>", is_active=False)
+        SkillSetFactory(groups=[group])
+
+        # when
+        data = self._fetch_skill_sets_data(character, user)
+
+        # then
+        self.assertEqual(len(data), 1)
+        self.assertEqual(
+            data[0]["group"], "&lt;script&gt;alert(1)&lt;/script&gt; [Not active]"
+        )
+
     def test_need_permission_to_see_data(self):
         # given
         user = UserMainFactory(permissions=["memberaudit.basic_access"])

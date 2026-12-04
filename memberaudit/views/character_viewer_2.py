@@ -445,13 +445,16 @@ def _create_skill_set_data_row(
 
     def _skill_set_name_html(skill_set: SkillSet):
         url = skill_set.icon_url(ICON_SIZE_64)
-        ship_icon = f'<img width="24" height="24" src="{url}"/>'
-        return ship_icon + "&nbsp;&nbsp;" + skill_set.name
+        return format_html(
+            '<img width="24" height="24" src="{}"/>&nbsp;&nbsp;{}', url, skill_set.name
+        )
 
     def _group_name(group: SkillSetGroup):
         if not group:
             return UNGROUPED_SKILL_SET
-        return group.name_plus if group.is_active else group.name + " [Not active]"
+        if group.is_active:
+            return format_html("{}", group.name_plus)
+        return format_html("{} [Not active]", group.name)
 
     def _compile_failed_skills(
         skill_set_skills: list[SkillSetSkill], level_name: str
