@@ -20,7 +20,7 @@
 
     .cards_container {
         display: grid;
-        grid-template-columns: repeat(auto-fit, min(14.5rem, 100%));
+        grid-template-columns: repeat(auto-fit, min(15rem, 100%));
         justify-content: center;
         gap: 1rem;
         list-style: none;
