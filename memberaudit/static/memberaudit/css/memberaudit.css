@@ -1,10 +1,5 @@
 /* Common styles for all pages of this app */
 @media all {
-    .icon-plus-name {
-        padding-left: 2em;
-        text-indent: -2em;
-    }
-
     .text-high-sec {
         color: rgb(0, 128, 0);
     }
@@ -28,14 +23,6 @@
     /* fix to remove vertical slider when in response mode */
     .table-width-fix {
         width: 100% !important;
-    }
-}
-
-/* Skill Details Modal
-------------------------------------------------------------------------------------- */
-@media all {
-    .aa-memberaudit .skillset-description {
-        margin-bottom: 2rem;
     }
 }
 

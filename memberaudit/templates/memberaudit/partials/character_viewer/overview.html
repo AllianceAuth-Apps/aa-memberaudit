@@ -21,7 +21,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         {% for character in all_characters %}
-                            {% if character.memberaudit_character_pk and character.has_access %}
+                            {% if character.memberaudit_character_pk %}
                                 <li>
                                     <a class="dropdown-item" href="{% url 'memberaudit:character_viewer' character.memberaudit_character_pk %}">
                                         <span class="sidebar-character-list-item text-nowrap">
@@ -32,7 +32,7 @@
                             {% else %}
                                 <li>
                                     <a class="dropdown-item disabled" aria-disabled="true">
-                                       <span class="sidebar-character-list-item text-nowrap">
+                                        <span class="sidebar-character-list-item text-nowrap">
                                             {% include "memberaudit/partials/character_viewer/sidebar_character.html" %}&nbsp;
                                             <i class="sidebar-character-list-item-icon fas fa-exclamation-triangle text-muted" title="{% translate 'Unregistered character' %}"></i>
                                         </span>
@@ -61,24 +61,24 @@
 
                 <p class="text-center">
                     <a href="{{ auth_character|zkillboard_character_url }}" target="_blank">
-                        <img src="{% static 'memberaudit/images/zkillboard.png' %}"
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/zkillboard.png' %}"
                             title="{{ auth_character.character_name }} on zKillboard">
                     </a>
 
                     <a href="{{ auth_character|evewho_character_url }}" target="_blank">
-                        <img src="{{ 1|character_portrait_url:32 }}"
-                            title="{{ auth_character.character_name }} on EveWho" width="16px" height="16px">
+                        <img class="external-link-icon" src="{{ 1|character_portrait_url:32 }}"
+                            title="{{ auth_character.character_name }} on EveWho">
                     </a>
 
                     <a href="https://forums.eveonline.com/u/{{ auth_character.character_name.split|join:'_' }}/summary"
                         target="_blank">
-                        <img src="{% static 'memberaudit/images/evelogo.png' %}"
-                            title="{{ auth_character.character_name }} on Eve Forums" width="16px" height="16px">
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/evelogo.png' %}"
+                            title="{{ auth_character.character_name }} on Eve Forums">
                     </a>
 
                     <a href="https://eve-search.com/search/author/{{ auth_character.character_name }}" target="_blank">
-                        <img src="{% static 'memberaudit/images/evesearch.png' %}"
-                            title="{{ auth_character.character_name }} on Eve Search" width="16px" height="16px">
+                        <img class="external-link-icon" src="{% static 'memberaudit/images/evesearch.png' %}"
+                            title="{{ auth_character.character_name }} on Eve Search">
                     </a>
                 </p>
             </div>

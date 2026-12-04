@@ -239,7 +239,10 @@ def _mailing_lists_for_character(character):
 
 
 def _identify_user_characters(request, character):
-    """Identify all characters owned by this user for sidebar."""
+    """Identify all characters owned by this user for sidebar.
+
+    Registered characters the requesting user can not access are excluded.
+    """
     if not character.user:
         eve_characters_of_user = EveCharacter.objects.none()
     else:
@@ -259,14 +262,12 @@ def _identify_user_characters(request, character):
             "pk", flat=True
         )
     )
-    all_characters = [
-        {
-            **obj,
-            "has_access": (obj["memberaudit_character_pk"] in accessible_characters),
-        }
+    return [
+        obj
         for obj in all_characters
+        if not obj["memberaudit_character_pk"]
+        or obj["memberaudit_character_pk"] in accessible_characters
     ]
-    return all_characters
 
 
 @login_required
