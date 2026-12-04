@@ -847,7 +847,7 @@ def character_wallet_transactions_data(
                         row.unit_price * row.quantity * (-1 if row.is_buy else 1)
                     ),
                     "client": format_html("{}", row.client.name),
-                    "location": format_html("{}", row.location.name),
+                    "location": format_html("{}", row.location.name_plus),
                     "is_buy": row.is_buy,
                     "buy_or_sell": buy_or_sell,
                 }

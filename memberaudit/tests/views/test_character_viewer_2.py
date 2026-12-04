@@ -1309,3 +1309,19 @@ class TestWalletTransactions(NoSocketsTestCase):
 
         # then
         self.assertEqual(data[0]["client"], "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+    def test_should_show_placeholder_for_unknown_location(self):
+        # given
+        location = Location.objects.create(id=123457890)
+        CharacterWalletTransactionFactory(
+            character=self.character,
+            client=self.entity_1002,
+            location=location,
+            eve_type=self.merlin_type,
+        )
+
+        # when
+        data = self._fetch_wallet_transactions()
+
+        # then
+        self.assertEqual(data[0]["location"], "Unknown location #123457890")
