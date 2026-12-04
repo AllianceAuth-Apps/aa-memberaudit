@@ -84,6 +84,26 @@ class TestCharacterViewer(NoSocketsTestCase):
         # then
         self.assertEqual(response.status_code, 200)
 
+    def test_should_show_estimated_asset_value_in_overview(self):
+        # given
+        user = UserMainBasicAccessFactory()
+        character = CharacterFactory(user=user)
+        ca_1 = CharacterAssetFactory(character=character, quantity=5)
+        EveMarketPriceFactory(eve_type=ca_1.eve_type, average_price=1_000_000)
+        ca_2 = CharacterAssetFactory(
+            character=character, is_blueprint_copy=True, quantity=1
+        )
+        EveMarketPriceFactory(eve_type=ca_2.eve_type, average_price=9_000_000)
+        request = self.factory.get(
+            reverse("memberaudit:character_viewer", args=[character.pk])
+        )
+        request.user = user
+        # when
+        response = character_viewer(request, character.pk)
+        # then
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('title="5,000,000"', response_text(response))
+
     def test_can_open_character_main_view_for_orphan(self):
         # given
         user = UserMainFactory(

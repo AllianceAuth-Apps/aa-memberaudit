@@ -69,6 +69,29 @@
                     </div>
                 </div>
 
+                <!-- Total Asset Value -->
+                <div class="card" style="width: 19.5rem; max-width: 100%;">
+                    <div class="card-body d-flex flex-row align-items-center bg-secondary">
+                        <span class="me-3">
+                            <i class="fa-solid fa-boxes-stacked fa-3x"></i>
+                        </span>
+
+                        <span class="d-flex flex-column dashboard-tile-text">
+                            {% translate 'Estimated market value of all assets of registered characters.' as tooltip_line_1 %}
+                            {% translate 'Excludes blueprint copies, unpriced items, market orders and contracts.' as tooltip_line_2 %}
+                            <span class="h6 fw-bold text-truncate" title="{{ tooltip_line_1 }}&#10;{{ tooltip_line_2 }}">
+                                {% translate "Total Asset Value" %}
+                            </span>
+
+                            <span
+                                id="dashboard-asset-value"
+                                data-url="{% url 'memberaudit:dashboard_asset_value' %}">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
                 <!-- Total Mining ISK -->
                 <div class="card" style="width: 19.5rem; max-width: 100%;">
                     <div class="card-body d-flex flex-row align-items-center bg-secondary">

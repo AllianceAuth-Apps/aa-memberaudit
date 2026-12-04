@@ -3,6 +3,7 @@ from http import HTTPStatus
 from unittest.mock import Mock, patch
 
 from django.contrib.sessions.middleware import SessionMiddleware
+from django.core.cache import cache
 from django.test import RequestFactory, override_settings
 from django.urls import reverse
 from django.utils.timezone import now
@@ -14,11 +15,12 @@ from app_utils.testdata_factories import (
     UserMainFactory,
     add_character_to_user,
 )
-from app_utils.testing import NoSocketsTestCase, generate_invalid_pk
+from app_utils.testing import NoSocketsTestCase, generate_invalid_pk, response_text
 
 from memberaudit.core import player_count
 from memberaudit.models import Character
 from memberaudit.tests.testdata.factories_2 import (
+    CharacterAssetFactory,
     CharacterFactory,
     CharacterMiningLedgerEntryFactory,
     CharacterSkillpointsFactory,
@@ -28,8 +30,10 @@ from memberaudit.tests.testdata.factories_2 import (
     UserMainBasicAccessFactory,
 )
 from memberaudit.views.launcher import (
+    _dashboard_asset_value_cache_key,
     _dashboard_panel,
     add_character,
+    dashboard_asset_value,
     index,
     launcher,
     player_count_data,
@@ -58,6 +62,21 @@ class TestCharacterViews(NoSocketsTestCase):
         request.user = user
         response = launcher(request)
         self.assertEqual(response.status_code, HTTPStatus.OK)
+
+    def test_should_show_asset_value_tile_with_async_url(self):
+        # given
+        user = UserMainFactory(permissions__=["memberaudit.basic_access"])
+        request = self.factory.get(reverse("memberaudit:launcher"))
+        request.user = user
+        # when
+        response = launcher(request)
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        text = response_text(response)
+        self.assertIn('id="dashboard-asset-value"', text)
+        self.assertIn(
+            f'data-url="{reverse("memberaudit:dashboard_asset_value")}"', text
+        )
 
     def test_can_open_launcher_view_2(self):
         user = UserFactory(permissions__=["memberaudit.basic_access"])  # no main
@@ -559,6 +578,154 @@ class TestDashboardPanel(NoSocketsTestCase):
         # then
         self.assertEqual(context["total_mined_isk"], 300.0)
         self.assertEqual(context["total_ratted_isk"], 4_000)
+
+
+class TestDashboardAssetValue(NoSocketsTestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.factory = RequestFactory()
+
+    def setUp(self) -> None:
+        self.user = UserMainBasicAccessFactory()
+
+    @staticmethod
+    def _clear_cache(user):
+        # tests share Redis, so a key from an earlier run might still exist
+        character_pks = sorted(
+            Character.objects.owned_by_user(user).values_list("pk", flat=True)
+        )
+        cache.delete(_dashboard_asset_value_cache_key(user.pk, character_pks))
+
+    @staticmethod
+    def _create_priced_asset(character, quantity: int, average_price: float):
+        asset = CharacterAssetFactory(character=character, quantity=quantity)
+        EveMarketPriceFactory(eve_type=asset.eve_type, average_price=average_price)
+        return asset
+
+    def _call_endpoint(self, user):
+        request = self.factory.get(reverse("memberaudit:dashboard_asset_value"))
+        request.user = user
+        return dashboard_asset_value(request)
+
+    def test_should_sum_assets_of_all_characters_of_user(self):
+        # given
+        character_1 = CharacterFactory(user=self.user)
+        character_2 = CharacterFactory(user=self.user, is_main=False)
+        self._create_priced_asset(character_1, quantity=5, average_price=1_000_000)
+        self._create_priced_asset(character_2, quantity=2, average_price=500_000)
+        self._clear_cache(self.user)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        text = response_text(response)
+        self.assertIn('title="6,000,000"', text)
+        self.assertIn("6.0 million", text)
+
+    def test_should_ignore_assets_of_other_users(self):
+        # given
+        character = CharacterFactory(user=self.user)
+        self._create_priced_asset(character, quantity=5, average_price=1_000_000)
+        other_character = CharacterFactory()
+        self._create_priced_asset(other_character, quantity=2, average_price=500_000)
+        self._clear_cache(self.user)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn('title="5,000,000"', response_text(response))
+
+    def test_should_show_unknown_value_when_user_has_no_assets(self):
+        # given
+        CharacterFactory(user=self.user)
+        self._clear_cache(self.user)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        text = response_text(response)
+        self.assertIn("?", text)
+        self.assertNotIn("title=", text)
+
+    def test_should_return_cached_value_on_repeated_call(self):
+        # given
+        character = CharacterFactory(user=self.user)
+        self._create_priced_asset(character, quantity=5, average_price=1_000_000)
+        self._clear_cache(self.user)
+        self._call_endpoint(self.user)
+        self._create_priced_asset(character, quantity=2, average_price=500_000)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn('title="5,000,000"', response_text(response))
+
+    def test_should_not_use_cached_value_when_characters_changed(self):
+        # given
+        character_1 = CharacterFactory(user=self.user)
+        self._create_priced_asset(character_1, quantity=5, average_price=1_000_000)
+        self._clear_cache(self.user)
+        self._call_endpoint(self.user)
+        character_2 = CharacterFactory(user=self.user, is_main=False)
+        self._create_priced_asset(character_2, quantity=2, average_price=500_000)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn('title="6,000,000"', response_text(response))
+
+    def test_should_not_cache_empty_result(self):
+        # given
+        character = CharacterFactory(user=self.user)
+        self._clear_cache(self.user)
+        self._call_endpoint(self.user)
+        self._create_priced_asset(character, quantity=5, average_price=1_000_000)
+
+        # when
+        response = self._call_endpoint(self.user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn('title="5,000,000"', response_text(response))
+
+    def test_should_cache_value_per_user(self):
+        # given
+        character = CharacterFactory(user=self.user)
+        self._create_priced_asset(character, quantity=5, average_price=1_000_000)
+        self._clear_cache(self.user)
+        self._call_endpoint(self.user)
+        other_user = UserMainBasicAccessFactory()
+        other_character = CharacterFactory(user=other_user)
+        self._create_priced_asset(other_character, quantity=2, average_price=500_000)
+        self._clear_cache(other_user)
+
+        # when
+        response = self._call_endpoint(other_user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertIn('title="1,000,000"', response_text(response))
+
+    def test_should_redirect_user_without_basic_access(self):
+        # given
+        user = UserMainFactory()
+
+        # when
+        response = self._call_endpoint(user)
+
+        # then
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
 
 
 @patch(MODULE_PATH + ".player_count.get", spec=True)
