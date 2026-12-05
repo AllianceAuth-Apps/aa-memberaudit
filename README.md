@@ -19,9 +19,6 @@ Audit, vet and monitor EVE Online characters, from skills and assets to wallets 
 
 </div>
 
-> [!NOTE]
-> Member Audit is an app for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth), the popular community platform for managing EVE Online groups. You need a running Alliance Auth installation to use it.
-
 ## Features
 
 - **Character overview**: All your characters at a glance – affiliations, location and wallet balance per character, similar to the game launcher
@@ -40,6 +37,9 @@ Audit, vet and monitor EVE Online characters, from skills and assets to wallets 
 
 See the [documentation](https://aa-memberaudit.readthedocs.io/en/stable/) for all features, installation and configuration.
 
+> [!NOTE]
+> Member Audit is an app for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth), the popular community platform for managing EVE Online groups. You need a running Alliance Auth installation to use it.
+
 ## Extensions
 
 Add more features to Member Audit with these community apps:
@@ -49,7 +49,7 @@ Add more features to Member Audit with these community apps:
 - [Discord Notify](https://github.com/AllianceAuth-Apps/aa-discordnotify): Forward notifications to users on Discord
 - [Inactivity](https://github.com/AllianceAuth-Apps/aa-inactivity): Monitor the game activity of your members
 - [Mail Relay](https://github.com/AllianceAuth-Apps/aa-mailrelay): Relay EVE mails to Discord channels
-- [Secure Groups](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups): Manage group membership automatically with filters based on Member Audit data, e.g. skill sets, assets or compliance
+- [Secure Groups](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups): Manage group membership automatically with filters based on Member Audit data
 
 See [Alliance Auth Apps](https://apps.allianceauth.org/apps/detail/aa-memberaudit) for more.
 
