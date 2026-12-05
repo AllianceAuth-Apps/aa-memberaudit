@@ -3,6 +3,7 @@ SET FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS memberaudit_character;
 DROP TABLE IF EXISTS memberaudit_characterasset;
 DROP TABLE IF EXISTS memberaudit_characterattributes;
+DROP TABLE IF EXISTS memberaudit_charactercloneinfo;
 DROP TABLE IF EXISTS memberaudit_charactercontact;
 DROP TABLE IF EXISTS memberaudit_charactercontact_labels;
 DROP TABLE IF EXISTS memberaudit_charactercontactlabel;

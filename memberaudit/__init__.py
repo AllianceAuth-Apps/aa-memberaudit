@@ -1,6 +1,4 @@
-"""An Alliance Auth app that provides full access to Eve characters
-and related reports for auditing, vetting and monitoring.
-"""
+"""Audit, vet and monitor EVE Online characters. Built for Alliance Auth."""
 
 default_app_config = "memberaudit.apps.MemberAuditConfig"
 
