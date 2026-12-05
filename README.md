@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/master/docs/_static/img/icon.svg" width="42" alt="" align="absmiddle"> Member Audit</h1>
+<h1><img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/master/docs/_static/img/icon.svg" height="42" alt="" align="absmiddle"> Member Audit</h1>
 
 [![release](https://img.shields.io/pypi/v/aa-memberaudit?label=release)](https://pypi.org/project/aa-memberaudit/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit)](https://pypi.org/project/aa-memberaudit/)
