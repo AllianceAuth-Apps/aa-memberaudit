@@ -1,5 +1,7 @@
 # User Manual
 
+This page explains in detail how to use the features of Member Audit.
+
 ## Skill sets
 
 ### Introduction to skill sets
@@ -10,13 +12,19 @@ In detail, skill sets are a list of skills with minimum and (optionally) recomme
 
 Here is an example of a skill set for a Tristan fitting:
 
-![skill sets example](/_static/img/skill_set_change_list.png)
+```{image} /_static/img/skill_set_change_list.png
+:alt: skill sets example
+:target: _static/img/skill_set_change_list.png
+```
 
 You can define skill sets manually by adding skills with their levels. Or you can create them from existing fittings or skill plans. For example if you create them from a fitting, Member Audit will automatically determine which skills at which minimum levels are required to fly that fitting and create the skill set accordingly. If you want, you can then also add recommended levels for each skill.
 
 Here is an example for importing a Tristan fitting as skill set:
 
-![skill sets import](/_static/img/skill_set_fitting_import.png)
+```{image} /_static/img/skill_set_fitting_import.png
+:alt: skill sets import
+:target: _static/img/skill_set_fitting_import.png
+```
 
 ### How to use skill sets
 
@@ -24,15 +32,21 @@ Skill sets are shown for each character on the character viewer including the in
 
 Or an alliance member can see which skills he might need to train to fly a particular doctrine ship.
 
-For example this character can fly an Archon, but is missing some skills to fly the doctrine Apostle.
+For example this character has all required skills for the Caldari Transporter, but is missing some skills for the other skill sets.
 
-![skill sets character](/_static/img/skill_set_character.png)
+```{image} /_static/img/viewer_skill_sets.png
+:alt: skill sets character
+:target: _static/img/viewer_skill_sets.png
+```
 
 Another way to see which characters have specific skill sets is on the reports page. There all skill sets are shown that a character has the skills for.
 
-For example this character can fly these 3 ships for the listed doctrine:
+For example only one character has all required skills for a skill set of the Alliance Doctrine, the Caldari Transporter:
 
-![skill sets report](/_static/img/skill_set_report.png)
+```{image} /_static/img/skill_set_report.png
+:alt: skill sets report
+:target: _static/img/skill_set_report.png
+```
 
 ### How to organize skill sets
 
@@ -71,7 +85,7 @@ To require compliance for accessing a service, just add the respective permissio
 
 You can define multiple compliance groups. This can be useful if you want to configure individual service access for each state, e.g. by having a compliance group for each state.
 
-The feature is enabled as soon as at least one compliance group exists. Once enabled, a user will be notified when he gains are looses his compliance status. To disable the feature you can either delete all compliance group designations or the compliance groups themselves.
+The feature is enabled as soon as at least one compliance group exists. Once enabled, a user will be notified when they gain or lose their compliance status. To disable the feature you can either delete all compliance group designations or the compliance groups themselves.
 
 To create a compliance group please follow these steps:
 
