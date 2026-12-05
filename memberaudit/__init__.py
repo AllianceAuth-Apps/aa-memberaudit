@@ -2,5 +2,5 @@
 
 default_app_config = "memberaudit.apps.MemberAuditConfig"
 
-__version__ = "5.3.2"
+__version__ = "5.4.0"
 __title__ = "Member Audit"
