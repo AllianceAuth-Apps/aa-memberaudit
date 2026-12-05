@@ -44,6 +44,9 @@ dependencies = [
 [project.optional-dependencies]
 test = ["coverage", "factory_boy", "django-webtest", "pookx"]
 
+[dependency-groups]
+screenshots = ["playwright"]
+
 [project.urls]
 Homepage = "https://github.com/AllianceAuth-Apps/aa-memberaudit"
 Documentation = "https://aa-memberaudit.readthedocs.io/en/latest/"
@@ -139,3 +142,4 @@ allianceauth = ["allianceauth", "app_utils"]
 "memberaudit/views/*.py" = ["ARG001"]
 "memberaudit/managers/*.py" = ["D101"]
 "memberaudit/tools/*.py" = ["T20"]
+"tools/**" = ["T20"]

@@ -30,6 +30,10 @@ We are using [Python unittest](https://docs.python.org/3/library/unittest.html) 
 - [tox](https://tox.wiki/en/latest/) - Running the test suite
 - [coverage](https://coverage.readthedocs.io/en/6.4.1/) - Measuring the test coverage
 
+## Documentation
+
+The documentation is in `docs/` and built with Sphinx. If your change affects the UI, please update the screenshots. The scripts and procedure for taking them are in [tools/screenshots](tools/screenshots/README.md).
+
 ## Creating the merge request
 
 Before submitting the merge request we recommend to run these checks locally and make sure they pass.
