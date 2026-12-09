@@ -1,14 +1,12 @@
 <div align="center">
 
-<h1><img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/master/docs/_static/img/icon.svg" height="42" alt="" align="absmiddle"> Member Audit</h1>
+<h1>Member Audit</h1>
 
 [![release](https://img.shields.io/pypi/v/aa-memberaudit?label=release)](https://pypi.org/project/aa-memberaudit/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit)](https://pypi.org/project/aa-memberaudit/)
 [![alliance auth](https://img.shields.io/badge/alliance_auth-4.x_%7C_5.x-blue)](https://gitlab.com/allianceauth/allianceauth)
 [![CI/CD](https://github.com/AllianceAuth-Apps/aa-memberaudit/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit/graph/badge.svg?token=4vy5jXFKmH)](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit)
-[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/AllianceAuth-Apps/aa-memberaudit#MIT-1-ov-file)
-[![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
 Audit, vet and monitor EVE Online characters, from skills and assets to wallets and mails.<br>Built for Alliance Auth.
 
