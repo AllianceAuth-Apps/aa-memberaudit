@@ -42,7 +42,7 @@ dependencies = [
     "typing_extensions"
 ]
 [project.optional-dependencies]
-test = ["coverage", "factory_boy", "django-webtest", "pookx"]
+test = ["coverage", "factory_boy", "django-webtest", "pook>=2.2"]
 
 [dependency-groups]
 screenshots = ["playwright"]
