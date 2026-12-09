@@ -1,5 +1,5 @@
 [build-system]
-requires = ["flit_core >=3.2,<4"]
+requires = ["flit_core >=3.11,<4"]
 build-backend = "flit_core.buildapi"
 
 [project]
@@ -26,23 +26,25 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dependencies = [
-    "allianceauth-app-utils>=1.34.0",
+    "allianceauth-app-utils>=1.35",
     "allianceauth>=4,<6",
     "django-esi>=8,<11",
     "bleach",
     "dj-datatables-view",
-    "django-eveuniverse>=2.2",
+    "django-eveuniverse>=2.3",
     "humanize>=4.7.0",
     "unidecode",
     "tqdm>=4.66",
     "typing_extensions"
 ]
 [project.optional-dependencies]
-test = ["coverage", "factory_boy", "django-webtest", "pookx"]
+test = ["coverage", "factory_boy", "django-webtest", "pook>=2.2"]
 
 [dependency-groups]
 screenshots = ["playwright"]

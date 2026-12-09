@@ -23,7 +23,12 @@ jobs:
     strategy:
       matrix:
         django-version: ["42", "52"]
-        python-version: ["10", "11", "12"]
+        python-version: ["10", "11", "12", "13", "14"]
+        exclude:
+          - django-version: "42"
+            python-version: "13"
+          - django-version: "42"
+            python-version: "14"
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -91,11 +96,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Flit
-        run: pip install flit
+      - name: Install build tools
+        run: pip install flit twine
 
-      - name: Build and Publish
-        run: flit publish
+      - name: Build
+        run: flit build
+
+      - name: Publish
+        run: twine upload dist/*
         env:
-          FLIT_USERNAME: ${{ secrets.FLIT_USERNAME }}
-          FLIT_PASSWORD: ${{ secrets.FLIT_PASSWORD }}
+          TWINE_USERNAME: ${{ secrets.FLIT_USERNAME }}
+          TWINE_PASSWORD: ${{ secrets.FLIT_PASSWORD }}
