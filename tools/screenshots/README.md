@@ -62,7 +62,7 @@ Commands with `manage.py` run in the folder of your dev site, all other commands
 - **Viewer tabs** (`viewer_*`): only the tab content, as each tab starts with its own heading.
 - **Detail modals** (`viewer_assets_container`, `viewer_contracts_details`, `viewer_mails_mail`, `viewer_skill_sets_details`): only the modal, opened from the row named in `VIEWER_MODALS`.
 - **Whole pages** (launcher, finder, reports, data export): with the menu bar, cut off below the page content.
-- **`viewer`**: exactly one screen with the menu bar and the Assets tab. It is also the image in the README, which loads it from the master branch.
+- **`viewer`**: exactly one screen with the menu bar and the Assets tab. It is also the image in the README, which loads it from the main branch.
 - **Admin pages** (`skill_set_*` except the report): dark admin, cut off below the content. They need a skill set with "Tristan" in its name.
 - **Names**: the file name of each screenshot is the name used with `shoot.py`, e.g. `viewer_bio` becomes `viewer_bio.png`.
 

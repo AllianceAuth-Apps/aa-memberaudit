@@ -154,19 +154,23 @@ This configuration is for exactly two worker processes. If you have more or less
 
 The 512 MB is just an example and should be adjusted to fit your system configuration. Note that the total memory consumption is the sum of all thresholds per worker process, e.g. here we allow a maximum of 1 GB.
 
-### Step 4 - Update connection pool for ESI
+### Step 3 - Update connection pool for ESI (django-esi 8 only)
 
-If you have more than 10 worker threads you also need to increase the connection pool for django-esi accordingly. You can do this by adding the following line to your local settings (e.g. for a total of 20 worker threads):
+This step is only needed if you are using django-esi 8. Its connection pool allows only 10 connections by default, so if you have more than 10 worker threads you need to increase it accordingly. You can do this by adding the following line to your local settings (e.g. for a total of 20 worker threads):
 
 ```python
 ESI_CONNECTION_POOL_MAXSIZE = 20
 ```
 
-```{seealso}
-See [here](https://gitlab.com/allianceauth/django-esi/-/blob/master/esi/app_settings.py#L36) for the corresponding setting in django-esi.
+```{note}
+This configuration is no longer necessary with django-esi 9 or higher, where the connection pool allows up to 100 connections by default.
 ```
 
-### Step 5 - Enable changes
+```{seealso}
+See [app_settings.py](https://gitlab.com/allianceauth/django-esi/-/blob/8.4.0/esi/app_settings.py) for the connection pool setting of django-esi 8.
+```
+
+### Step 4 - Enable changes
 
 Finally, to enable all changes your will need to reload your supervisor.
 

@@ -12,7 +12,7 @@ Audit, vet and monitor EVE Online characters, from skills and assets to wallets 
 
 **[Demo](https://auth.kalkoken.net/dashboard/)** · **[Installation](https://aa-memberaudit.readthedocs.io/en/stable/installation.html)** · **[Documentation](https://aa-memberaudit.readthedocs.io/en/stable/)** · **[Discord](https://discord.gg/zmh52wnfvM)**
 
-<img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/master/docs/_static/img/viewer.png" width="700" alt="Member Audit character viewer">
+<img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/main/docs/_static/img/viewer.png" width="700" alt="Member Audit character viewer">
 <br><br>
 
 </div>
@@ -55,7 +55,7 @@ See [Alliance Auth Apps](https://apps.allianceauth.org/apps/detail/aa-memberaudi
 
 For bugs and feature requests, please open an [issue](https://github.com/AllianceAuth-Apps/aa-memberaudit/issues). For questions, join our [Discord](https://discord.gg/zmh52wnfvM) server.
 
-Contributions are welcome! See [CONTRIBUTING](https://github.com/AllianceAuth-Apps/aa-memberaudit/blob/master/CONTRIBUTING.md), or discuss your idea on Discord first.
+Contributions are welcome! See [CONTRIBUTING](https://github.com/AllianceAuth-Apps/aa-memberaudit/blob/main/CONTRIBUTING.md), or discuss your idea on Discord first.
 
 ## Credits
 

@@ -17,7 +17,7 @@ Our project follows the same coding style as the Django project: [Django Coding 
 
 ## Branching
 
-We strongly recommend creating a new branch for every new feature or change you plan to be submitting as a pull request. Please do not create pull requests from your master branch, as that may conflict with the master branch from the main repository.
+We strongly recommend creating a new branch for every new feature or change you plan to be submitting as a pull request. Please do not create pull requests from your main branch, as that may conflict with the main branch of the upstream repository.
 
 ## Tests
 
