@@ -120,7 +120,9 @@
             ]
             var order = [[0, "asc"]]
             var footerCallback = function () {
-                dataTableFooterSumColumn(this.api(), 5);
+                dataTableFooterSumColumn(
+                    this.api(), 5, {minimumFractionDigits: 2, maximumFractionDigits: 2}
+                );
             }
         {% endif %}
         {% if has_items_requested %}
