@@ -1,5 +1,4 @@
 {% load i18n %}
-{% load static %}
 {% load humanize %}
 {% load evelinks %}
 
@@ -15,11 +14,7 @@
 
             <div class="modal-body">
                 <div id="div_mail_body_loader">
-                    {% if NIGHT_MODE %}
-                        <img src="{% static 'memberaudit/images/Spinner-1s-64px-dark.gif' %}"/>
-                    {% else %}
-                        <img src="{% static 'memberaudit/images/Spinner-1s-64px-light.gif' %}"/>
-                    {% endif %}
+                    {% include "memberaudit/partials/spinner.html" %}
                 </div>
                 <div id="div_mail_body_main" style="display: none !important;"></div>
             </div>

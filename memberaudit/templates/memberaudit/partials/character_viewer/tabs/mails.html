@@ -1,5 +1,4 @@
 {% load i18n %}
-{% load static %}
 
 
 <div role="tabcard" class="tab-pane" id="mail">
@@ -38,11 +37,7 @@
         <!-- Mails for current label-->
         <div class="col-md-10">
             <div id="div_mails_loader">
-                {% if NIGHT_MODE %}
-                    <img src="{% static 'memberaudit/images/Spinner-1s-64px-dark.gif' %}"/>
-                {% else %}
-                    <img src="{% static 'memberaudit/images/Spinner-1s-64px-light.gif' %}"/>
-                {% endif %}
+                {% include "memberaudit/partials/spinner.html" %}
             </div>
 
             <div id="div_mails_main" style="display: none !important;">
