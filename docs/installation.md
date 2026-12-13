@@ -165,7 +165,7 @@ Important: You will lose all Member Audit related data. You cannot undo this ste
 First, fetch the SQL script:
 
 ```bash
-wget https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/master/memberaudit/tools/drop_tables.sql
+wget https://raw.githubusercontent.com/AllianceAuth-Apps/aa-memberaudit/main/memberaudit/tools/drop_tables.sql
 ```
 
 Next, log into mysql, switch to your database and then and run the script to drop all tables:
