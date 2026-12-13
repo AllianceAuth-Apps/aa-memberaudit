@@ -1,22 +1,9 @@
 # ruff: noqa: E402
 """This is a standalone scripts shows which models have permissions."""
 
-import inspect
-import os
-import sys
+from app_utils.scripts import start_django
 
-current_dir = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
-myauth_dir = (
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(current_dir))))
-    + "/myauth"
-)
-sys.path.insert(0, myauth_dir)
-import django
-
-# init and setup django project
-print("Initializing Django...")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myauth.settings.local")
-django.setup()
+start_django()
 
 from rich.pretty import pprint
 

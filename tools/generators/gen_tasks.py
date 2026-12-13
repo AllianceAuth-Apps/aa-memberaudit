@@ -1,24 +1,14 @@
 """Generate code for the character section update tasks."""
 
-import os
-import sys
-from pathlib import Path
 from string import Template
+
+from app_utils.scripts import start_django
 
 
 def main():
     """Print a celery task for each character section."""
-    myauth_dir = Path(__file__).parent.parent.parent.parent / "myauth"
-    sys.path.insert(0, str(myauth_dir))
+    start_django()
 
-    import django
-
-    # init and setup django project
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myauth.settings.local")
-    print("AA starting up...")
-    django.setup()
-
-    """MAIN"""
     from memberaudit.models import Character
 
     template = Template("""

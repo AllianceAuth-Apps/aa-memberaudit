@@ -3,28 +3,9 @@
 This is a standalone scripts that generates a test character
 """
 
-import inspect
-import os
-import sys
+from app_utils.scripts import start_django
 
-currentdir = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
-myauth_dir = (
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(currentdir))))
-    + "/myauth"
-)
-sys.path.insert(0, myauth_dir)
-
-
-import django
-from django.apps import apps
-
-# init and setup django project
-print("Initializing Django...")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myauth.settings.local")
-django.setup()
-
-if not apps.is_installed("memberaudit"):
-    raise RuntimeError("The app memberaudit is not installed")
+start_django()
 
 import contextlib
 import datetime as dt

@@ -1,21 +1,9 @@
 # ruff: noqa: E402
 """This is a standalone scripts that generates many test characters for Member Audit."""
 
-import os
-import sys
-from pathlib import Path
+from app_utils.scripts import start_django
 
-myauth_dir = Path(__file__).parent.parent.parent.parent.parent / "myauth"
-sys.path.insert(0, str(myauth_dir))
-
-import django
-
-# init and setup django project
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myauth.settings.local")
-print("AA starting up...")
-django.setup()
-
-"""MAIN"""
+start_django()
 
 import random
 from typing import Any
