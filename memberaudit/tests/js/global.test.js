@@ -201,6 +201,24 @@ describe("getCookie", () => {
         // then
         assert.equal(result, "hello world");
     });
+
+    test("should return value when another cookie has a bare %", () => {
+        // given
+        const ctx = loadGlobalJs("foo=100%; memberaudit_last_tab_id=assets");
+        // when
+        const result = ctx.getCookie("memberaudit_last_tab_id");
+        // then
+        assert.equal(result, "assets");
+    });
+
+    test("should return empty string when value can not be decoded", () => {
+        // given
+        const ctx = loadGlobalJs("memberaudit_last_tab_id=100%");
+        // when
+        const result = ctx.getCookie("memberaudit_last_tab_id");
+        // then
+        assert.equal(result, "");
+    });
 });
 
 describe("setCookie", () => {
