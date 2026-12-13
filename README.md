@@ -59,6 +59,4 @@ Contributions are welcome! See [CONTRIBUTING](https://github.com/AllianceAuth-Ap
 
 ## Credits
 
-Icon from [Font Awesome](https://fontawesome.com/) Free, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
 "EVE", "EVE Online", "CCP", and all related logos and images are trademarks or registered trademarks of CCP hf.

@@ -1,5 +1,4 @@
 {% load i18n %}
-{% load static %}
 {% load humanize %}
 
 <!-- Modal for Contracts -->
@@ -12,11 +11,7 @@
             </div>
 
             <div class="modal-body">
-                {% if NIGHT_MODE %}
-                    <img src="{% static 'memberaudit/images/Spinner-1s-64px-dark.gif' %}"/>
-                {% else %}
-                    <img src="{% static 'memberaudit/images/Spinner-1s-64px-light.gif' %}"/>
-                {% endif %}
+                {% include "memberaudit/partials/spinner.html" %}
             </div>
 
             <div class="modal-footer">

@@ -4,15 +4,13 @@ from typing_extensions import override
 
 from django.apps import AppConfig
 
-from memberaudit import __version__
-
 
 class MemberAuditConfig(AppConfig):
     """App config for Member Audit."""
 
     name = "memberaudit"
     label = "memberaudit"
-    verbose_name = f"Member Audit v{__version__}"
+    verbose_name = "Member Audit"
 
     @override
     def ready(self) -> None:
