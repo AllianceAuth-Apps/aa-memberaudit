@@ -44,7 +44,7 @@ dependencies = [
     "typing_extensions"
 ]
 [project.optional-dependencies]
-test = ["coverage", "factory_boy", "django-webtest", "pook>=2.2"]
+test = ["coverage", "factory_boy>=3.3,<4", "django-webtest", "pook>=2.2"]
 
 [dependency-groups]
 screenshots = ["playwright"]
@@ -143,5 +143,4 @@ allianceauth = ["allianceauth", "app_utils"]
 "docs/conf.py" = ["A"]
 "memberaudit/views/*.py" = ["ARG001"]
 "memberaudit/managers/*.py" = ["D101"]
-"memberaudit/tools/*.py" = ["T20"]
 "tools/**" = ["PLR0914", "PLR0915", "PLR2004", "D", "ARG", "N", "S", "T20"]
