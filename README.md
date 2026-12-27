@@ -2,13 +2,13 @@
 
 <h1>Member Audit</h1>
 
+Audit, vet and monitor EVE Online characters, from skills and assets to wallets and mails.<br>Built for Alliance Auth.
+
 [![release](https://img.shields.io/pypi/v/aa-memberaudit?label=release)](https://pypi.org/project/aa-memberaudit/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit)](https://pypi.org/project/aa-memberaudit/)
 [![alliance auth](https://img.shields.io/badge/alliance_auth-4.x_%7C_5.x-blue)](https://gitlab.com/allianceauth/allianceauth)
 [![CI/CD](https://github.com/AllianceAuth-Apps/aa-memberaudit/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit/graph/badge.svg?token=4vy5jXFKmH)](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit)
-
-Audit, vet and monitor EVE Online characters, from skills and assets to wallets and mails.<br>Built for Alliance Auth.
 
 **[Demo](https://auth.kalkoken.net/dashboard/)** · **[Installation](https://aa-memberaudit.readthedocs.io/en/stable/installation.html)** · **[Documentation](https://aa-memberaudit.readthedocs.io/en/stable/)** · **[Discord](https://discord.gg/zmh52wnfvM)**
 
